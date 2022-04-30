@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 
 /**
- * @author Tobias Maxham <git2020@maxham.de>
+ * @author Tobias Maxham <git@zhylon.net>
  */
 class Bitbucket
 {

@@ -1,0 +1,35 @@
+<?php
+
+namespace Tests\Feature;
+
+use Exception;
+use Tests\TestCase;
+
+class CreditsArePresentTest extends TestCase
+{
+    private function assertCredits(string $html): void
+    {
+        $this->assertStringContainsString('href="https://zhylon-systems.de"', $html);
+        $this->assertStringContainsString('href="https://github.com/sponsors/TobyMaxham"', $html);
+        $this->assertStringContainsString('href="https://buymeacoffee.com/tobymaxham"', $html);
+    }
+
+    public function test_the_login_page_shows_the_credits()
+    {
+        $this->assertCredits($this->get('/login')->assertOk()->getContent());
+    }
+
+    public function test_the_deploy_page_shows_the_credits()
+    {
+        $this->assertCredits($this->signIn()->get('/')->assertOk()->getContent());
+    }
+
+    public function test_the_error_pages_show_the_credits()
+    {
+        $this->assertCredits($this->get('/does-not-exist')->assertNotFound()->getContent());
+
+        foreach ([403, 419, 500, 503] as $code) {
+            $this->assertCredits(view("errors.$code", ['exception' => new Exception()])->render());
+        }
+    }
+}

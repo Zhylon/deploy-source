@@ -2,9 +2,9 @@
 
 namespace App\Http\Middleware;
 
-use App\User;
+use App\Models\User;
 use Closure;
-use Exception;
+use Illuminate\Support\Str;
 
 class SimpleAuth
 {
@@ -21,29 +21,21 @@ class SimpleAuth
             return redirect('login');
         }
 
-        if ('' == trim(config('deployment.user_domain'))) {
-            throw new Exception('User is not allowed to access this page');
-        }
+        $allowed = collect(explode(';', (string) config('deployment.user_domain')))
+            ->map(fn ($domain) => strtolower(trim($domain)))
+            ->filter();
 
-        $domain = explode('@', $user->email)[1];
-        $filtered = collect(explode(';', config('deployment.user_domain')))
-            ->filter(fn ($item) => $item == $domain);
+        // Nobody may access the page as long as no domain is configured.
+        abort_if($allowed->isEmpty(), 403, 'User is not allowed to access this page');
 
-        if (0 == $filtered->count()) {
-            throw new Exception('Domain of user is not allowed to access this page');
-        }
+        $domain = strtolower(Str::afterLast((string) $user->email, '@'));
+        abort_unless($allowed->contains($domain), 403, 'Domain of user is not allowed to access this page');
 
         return $next($request);
     }
 
-    protected function getUser()
+    protected function getUser(): ?User
     {
-        $user = session()->get('user');
-        if ($user) {
-            return $user;
-        }
-
-        return null;
-        //return cache()->get('user');
+        return session()->get('user');
     }
 }

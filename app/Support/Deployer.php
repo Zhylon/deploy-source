@@ -10,13 +10,22 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 /**
- * @author Tobias Maxham <git2020@maxham.de>
+ * @author Tobias Maxham <git@zhylon.net>
  */
 class Deployer
 {
     public static function getSources(): Collection
     {
         return self::getArrayFromConfig('deployment.sources');
+    }
+
+    /**
+     * Maps branch names to the script that is executed when a push arrives.
+     */
+    public static function getWebhookSources(): Collection
+    {
+        return self::getArrayFromConfig('deployment.webhook_sources')
+            ->reject(fn ($script, $branch) => 'null' == $branch || '' == $script);
     }
 
     public static function getScripts(): Collection
@@ -26,28 +35,38 @@ class Deployer
 
     private static function getArrayFromConfig($conf): Collection
     {
-        $confCol = collect(explode(';', config($conf)));
-        $newCol = collect();
-
-        $confCol->each(function ($item) use (&$newCol) {
-            $itemArr = explode(':', $item);
-            if (2 == count($itemArr)) {
-                $newCol->put($itemArr[0], $itemArr[1]);
-            }
-        });
-
-        return $newCol;
+        // Only the first colon separates key and value, so commands may contain colons.
+        return collect(explode(';', (string) config($conf)))
+            ->map(fn ($item) => explode(':', $item, 2))
+            ->filter(fn ($item) => 2 == count($item))
+            ->mapWithKeys(fn ($item) => [trim($item[0]) => trim($item[1])]);
     }
 
     public static function deploy(string $env): bool
     {
-        $script = self::getScripts()->keyBy($env)->first();
-        $output = exec($script);
+        $script = self::getScripts()->get($env);
+        if (! self::canDeploy() || ! $script) {
+            return false;
+        }
+
+        return self::executeScript($script);
+    }
+
+    public static function deployBranch(string $branch): bool
+    {
+        $script = self::getWebhookSources()->get($branch);
+
+        return $script && self::executeScript($script);
+    }
+
+    private static function executeScript(string $script): bool
+    {
+        $process = app(ScriptRunner::class)->run($script);
 
         Log::channel(config('deployment.logging_channel'))
-            ->info("Executed Script ... $script ... returned: $output");
+            ->info("Executed Script ... $script ... returned: ".trim($process->getOutput().$process->getErrorOutput()));
 
-        return true;
+        return $process->isSuccessful();
     }
 
     public static function currentPage(): int
@@ -88,7 +107,8 @@ class Deployer
     {
         $conf = self::allowedDays();
         $now = Carbon::now()->format('D');
-        return $conf->filter(fn($val) => strtolower($val) == strtolower($now))->count() > 0;
+
+        return $conf->filter(fn ($val) => strtolower(trim($val)) == strtolower($now))->count() > 0;
     }
 
     public static function allowedDays(): Collection

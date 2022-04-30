@@ -5,10 +5,11 @@ namespace App\Http\Controllers;
 use App\Http\Requests\DeployRequest;
 use App\Support\Deployer;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 /**
- * @author Tobias Maxham <git2020@maxham.de>
+ * @author Tobias Maxham <git@zhylon.net>
  */
 class DeployController
 {
@@ -22,7 +23,7 @@ class DeployController
         return view('deploy', compact('commits', 'currentPage', 'sources', 'prodCommit'));
     }
 
-    public function deploy(DeployRequest  $request)
+    public function deploy(DeployRequest $request): RedirectResponse
     {
         $bool = Deployer::deploy($request->get('environment'));
         if ($bool) {
@@ -45,7 +46,7 @@ class DeployController
                     'sizes' => '192x192',
                 ],
             ],
-            'start_url' => './index.html?homescreen=1',
+            'start_url' => './?homescreen=1',
             'display' => 'standalone',
         ]);
     }

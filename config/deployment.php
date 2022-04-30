@@ -17,7 +17,11 @@ return [
         'username' => env('DEPLOY_BITBUCKET_USERNAME'),
         'reponame' => env('DEPLOY_BITBUCKET_REPONAME'),
         'base_branch' => env('DEPLOY_BITBUCKET_BASEBRANCH'),
-        'pagelen' => env('DEPLOY_BITBUCKET_PAGELEN'),
+        'pagelen' => env('DEPLOY_BITBUCKET_PAGELEN', 6),
     ],
     'scripts' => env('DEPLOY_SCRIPTS'),
+    'script_timeout' => env('DEPLOY_SCRIPT_TIMEOUT', 300), // in seconds
+    'refresh_page' => env('DEPLOY_REFRESH_PAGE', 600), // in seconds
+    'webhook_sources' => env('DEPLOY_WEBHOOK_SOURCES', ''),
+    'webhook_secret' => env('DEPLOY_WEBHOOK_SECRET'),
 ];

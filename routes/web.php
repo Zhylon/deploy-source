@@ -1,23 +1,18 @@
 <?php
 
+use App\Http\Controllers\DeployController;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\WebhookController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+Route::get('/login', [LoginController::class, 'login'])->name('login');
+Route::get('/login/redirect', [LoginController::class, 'redirectToProvider'])->name('login.redirect');
+Route::get('/login/callback', [LoginController::class, 'callback']);
 
-//Route::get('/login', [LoginController::class, 'login'])->name('login');
-//Route::get('/login/callback', [LoginController::class, 'callback']);
-//
-//Route::group(['middleware' => 'auth.simple'], function() {
-//    Route::get('/', [DeployController::class, 'index'])->name('index');
-//    Route::post('/', [DeployController::class, 'deploy']);
-//    Route::get('log', [LogViewerController::class, 'index']);
-//});
+Route::get('/manifest.json', [DeployController::class, 'manifest'])->name('manifest');
+Route::post('/webhook/bitbucket', [WebhookController::class, 'bitbucket'])->name('webhook.bitbucket');
+
+Route::middleware('auth.simple')->group(function () {
+    Route::get('/', [DeployController::class, 'index'])->name('index');
+    Route::post('/', [DeployController::class, 'deploy'])->name('deploy');
+});
