@@ -6,6 +6,15 @@
         "laravel", "deploy", "deployment", "sourcecode"
     ],
     "license": "MIT",
+    "authors": [
+        {
+            "name": "Tobias Maxham",
+            "email": "git@zhylon.net"
+        }
+    ],
+    "support": {
+        "email": "git@zhylon.net"
+    },
     "require": {
         "php": "^8.0.2",
         "fruitcake/laravel-cors": "^2.0.5",

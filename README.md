@@ -1,28 +1,123 @@
 # PHP Source Deployer
 
-[![Latest Stable Version](https://poser.pugx.org/tobymaxham/deploy-source/v/stable)](https://packagist.org/packages/tobymaxham/deploy-source)
-[![Total Downloads](https://poser.pugx.org/tobymaxham/deploy-source/downloads)](https://packagist.org/packages/tobymaxham/deploy-source)
-[![Latest Unstable Version](https://poser.pugx.org/tobymaxham/deploy-source/v/unstable)](https://packagist.org/packages/tobymaxham/deploy-source)
-[![License](https://poser.pugx.org/tobymaxham/deploy-source/license)](https://packagist.org/packages/tobymaxham/deploy-source)
+A small Laravel web UI to trigger deployments on a remote machine.
 
-## Info
-You will need at least **PHP 7.4** and **Laravel 7** to use this.
+> The history from May 2022 onwards was reconstructed in 2026.
 
-## Notice
-<span style="color:blue">**This tool is helpful if you need to update your source code on a remote machine and have no access to your server shell. Since this tool will fire a shell command in the background, please be sure only authorized users have access to the page.**</span>
-**Alternatively, you should use webhooks or any deployment software like [Forge](https://forge.laravel.com/), [Envoyer](https://envoyer.io/), [Zhylon](https://zhylon.de/) or any other available software.**</span>
+## Description
+
+This tool is helpful if you need to update your source code on a remote machine and have no access to a
+shell on that server. An authorized user selects an environment and the application executes the script you
+configured for it. Scripts can also be triggered by a webhook of your repository provider.
+
+**The application executes shell commands. Make sure only authorized users have access to it.**
+If you need more than that, have a look at [Forge](https://forge.laravel.com/),
+[Envoyer](https://envoyer.io/) or [Zhylon](https://zhylon.de/).
+
+## Features
+
+- Run a predefined script per environment
+- Show the latest commits of a Bitbucket repository and highlight the deployed one
+- Limit deployments to certain weekdays
+- Sign in with Bitbucket, restricted to the email domains you allow
+- Deploy automatically with a Bitbucket webhook
+
+## Requirements
+
+- PHP 8.0
+- Laravel 9 (installed by Composer)
 
 ## Installation
 
-Simple run this command and create a new project.
-Just run `composer create-project tobymaxham/deploy-source`.
+```bash
+composer create-project tobymaxham/deploy-source
+cd deploy-source
+php artisan key:generate
+```
 
+Point the document root of your web server to the `public` directory and configure the `.env` file.
 
-## Security Vulnerabilities
+## Configuration
 
-If you discover a security vulnerability within this project, please send an e-mail to TobyMaxham via [git2019@maxham.de](mailto:git2019@maxham.de). All security vulnerabilities will be promptly addressed.
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `DEPLOY_SOURCES` | Environments shown in the UI: `key:Label;key:Label` | `null:Select Environment` |
+| `DEPLOY_SCRIPTS` | Command per environment: `key:command;key:command` | |
+| `DEPLOY_SCRIPT_TIMEOUT` | Maximum runtime of a script in seconds | `300` |
+| `DEPLOY_LIMITATION` | Weekdays on which users may deploy | `mon,tue,wed,thu,fri,sat,sun` |
+| `DEPLOY_ALLOWED_USERS` | Email domains that may sign in, separated by `;`. Nobody may sign in if it is empty. | |
+| `DEPLOY_LOGO` | URL of the logo | |
+| `DEPLOY_LOGGING_CHANNEL` | Log channel for executed scripts | `scripts` |
+| `DEPLOY_REFRESH_PAGE` | Reload the page after this many seconds | `600` |
+| `DEPLOY_REMOTE_VERSION_URL` | URL returning the deployed commit as JSON: `{"commit": "abc1234"}` | |
+| `DEPLOY_CACHE_REMOTE_VERSION` | Cache lifetime of the deployed commit in seconds | `100` |
+| `DEPLOY_CACHE_COMMITS` | Cache lifetime of the commit list in seconds | `30` |
+| `DEPLOY_BITBUCKET_USERNAME` | Workspace of the repository | |
+| `DEPLOY_BITBUCKET_REPONAME` | Name of the repository | |
+| `DEPLOY_BITBUCKET_BASEBRANCH` | Branch of the commit list | |
+| `DEPLOY_BITBUCKET_PAGELEN` | Commits per page | `6` |
+| `DEPLOY_BITBUCKET_AUTH_USERNAME` | Username for the Bitbucket API | |
+| `DEPLOY_BITBUCKET_AUTH_PASSWORD` | App password for the Bitbucket API | |
+| `DEPLOY_WEBHOOK_SOURCES` | Command per branch for webhooks: `branch:command;branch:command` | |
+| `DEPLOY_WEBHOOK_SECRET` | Shared secret of the webhook. The webhook is disabled if it is empty. | |
+
+Example:
+
+```dotenv
+DEPLOY_SOURCES="null:Select Environment;staging:Staging;production:Production"
+DEPLOY_SCRIPTS="staging:/var/www/staging/deploy.sh;production:/var/www/production/deploy.sh"
+DEPLOY_LIMITATION=mon,tue,wed,thu
+```
+
+## Usage
+
+Open the application, sign in, select an environment and press "Update Environment". The output of the
+script is written to `storage/logs/scripts-*.log`.
+
+## Webhooks
+
+### Bitbucket
+
+Create a webhook in *Repository settings → Webhooks* with the trigger "Repository push" and the URL
+`https://deploy.example.com/webhook/bitbucket?secret=<DEPLOY_WEBHOOK_SECRET>`.
+A push to a branch listed in `DEPLOY_WEBHOOK_SOURCES` executes the command of that branch.
+
+## Authentication
+
+### Bitbucket
+
+Create an OAuth consumer in *Workspace settings → OAuth consumers* with the callback URL
+`https://deploy.example.com/login/callback` and the permissions "Account: Email" and "Account: Read".
+
+```dotenv
+BITBUCKET_CLIENT_ID=
+BITBUCKET_CLIENT_SECRET=
+BITBUCKET_REDIRECT_URI="${APP_URL}/login/callback"
+DEPLOY_ALLOWED_USERS=example.com
+```
+
+## Upgrading
+
+See the [changelog](CHANGELOG.md). Update the code, run `composer install --no-dev` and compare your `.env`
+file with `.env.example`.
+
+### From 1.7.x or 2.0
+
+- `DEPLOY_ALLOWED_USERS` is required, otherwise nobody is allowed to sign in.
+- `/login` shows a login page, the redirect to Bitbucket moved to `/login/redirect`.
+- The log viewer at `/log` was removed.
+
+## Security
+
+If you discover a security vulnerability within this project, please send an e-mail to Tobias Maxham via
+[security@zhylon.net](mailto:security@zhylon.net). All security vulnerabilities will be promptly addressed.
+
+## Support
+
+- Built with ❤ by [Zhylon Systems](https://zhylon-systems.de)
+- [Sponsor on GitHub](https://github.com/sponsors/TobyMaxham)
+- [Buy me a coffee](https://buymeacoffee.com/tobymaxham)
 
 ## License
 
 This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-

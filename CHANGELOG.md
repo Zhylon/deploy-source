@@ -1,0 +1,57 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Bitbucket webhook, translations and automatic page reload from the Laravel 7 line
+- Login page, error pages and German translations of the credits
+- `DEPLOY_SCRIPT_TIMEOUT` and the `scripts` log channel
+- Zhylon credits on every page
+- Feature tests
+
+### Changed
+
+- New README
+- `DEPLOY_ALLOWED_USERS` ignores upper and lower case, rejected users see an error page (403)
+
+### Fixed
+
+- Routes and Bitbucket login, both were broken since 2.0
+- The script of the selected environment is executed
+- Commands may contain colons
+- Failing scripts are reported
+- The weekday limitation is checked on the server
+
+### Security
+
+- The webhook secret is compared in constant time
+
+## [2.0] - 2022-02-21
+
+Historical entry based on the original commits.
+
+### Changed
+
+- Upgrade to Laravel 9 and PHP 8.0
+
+## [1.7.1] - 2022-04-29
+
+Historical entry based on the original commits, Laravel 7 line.
+
+### Added
+
+- Bitbucket webhook
+
+## [1.7.0] - 2022-04-28
+
+Historical entry based on the original commits, Laravel 7 line.
+
+### Added
+
+- Translations and automatic page reload
