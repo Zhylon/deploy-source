@@ -7,13 +7,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.1.0] - 2022-05-14
+
 ### Added
 
 - Bitbucket webhook, translations and automatic page reload from the Laravel 7 line
 - Login page, error pages and German translations of the credits
 - `DEPLOY_SCRIPT_TIMEOUT` and the `scripts` log channel
 - Zhylon credits on every page
-- Feature tests
+- Feature tests, executed by GitHub Actions
 
 ### Changed
 
