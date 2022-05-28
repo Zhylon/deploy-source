@@ -24,7 +24,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 
 ## Requirements
 
-- PHP 8.0
+- PHP 8.0 or 8.1
 - Laravel 9 (installed by Composer)
 
 ## Installation
