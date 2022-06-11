@@ -26,6 +26,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 
 - PHP 8.0 or 8.1
 - Laravel 9 (installed by Composer)
+- A database supported by Laravel (SQLite is sufficient)
 
 ## Installation
 
@@ -33,6 +34,12 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 composer create-project tobymaxham/deploy-source
 cd deploy-source
 php artisan key:generate
+```
+
+Configure the database in the `.env` file and create the tables:
+
+```bash
+php artisan migrate
 ```
 
 Point the document root of your web server to the `public` directory and configure the `.env` file.
@@ -75,6 +82,15 @@ Open the application, sign in, select an environment and press "Update Environme
 script is written to `storage/logs/scripts-*.log`.
 
 ## Webhooks
+
+Webhooks are stored in the database. Create one with the key of a script from `DEPLOY_SCRIPTS`:
+
+```bash
+php artisan webhook:create <provider> staging --repository=zhylon/deploy-source --branch=main
+```
+
+The command prints the URL and the generated secret for the settings of your repository provider.
+`--repository` and `--branch` are optional and support wildcards such as `release/*`.
 
 ### Bitbucket
 

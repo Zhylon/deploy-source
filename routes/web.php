@@ -10,6 +10,10 @@ Route::get('/login/redirect', [LoginController::class, 'redirectToProvider'])->n
 Route::get('/login/callback', [LoginController::class, 'callback']);
 
 Route::get('/manifest.json', [DeployController::class, 'manifest'])->name('manifest');
+Route::post('/webhooks/{provider}/{webhook}', [WebhookController::class, 'handle'])
+    ->whereNumber('webhook')
+    ->middleware('throttle:60,1')
+    ->name('webhooks.handle');
 Route::post('/webhook/bitbucket', [WebhookController::class, 'bitbucket'])->name('webhook.bitbucket');
 
 Route::middleware('auth.simple')->group(function () {

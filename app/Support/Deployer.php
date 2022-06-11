@@ -52,6 +52,16 @@ class Deployer
         return self::executeScript($script);
     }
 
+    /**
+     * Execute a configured script on behalf of a webhook. The weekday limitation only applies to users.
+     */
+    public static function runAction(string $action): bool
+    {
+        $script = self::getScripts()->get($action);
+
+        return $script && self::executeScript($script);
+    }
+
     public static function deployBranch(string $branch): bool
     {
         $script = self::getWebhookSources()->get($branch);

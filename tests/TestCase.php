@@ -4,6 +4,7 @@ namespace Tests;
 
 use App\Models\User;
 use App\Support\ScriptRunner;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Support\Facades\Http;
 use Mockery\MockInterface;
@@ -11,7 +12,7 @@ use Symfony\Component\Process\Process;
 
 abstract class TestCase extends BaseTestCase
 {
-    use CreatesApplication;
+    use CreatesApplication, RefreshDatabase;
 
     protected function setUp(): void
     {

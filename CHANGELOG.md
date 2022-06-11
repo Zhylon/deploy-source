@@ -7,6 +7,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Webhook drivers: webhooks are stored in the database with an encrypted secret and have their own URL
+- `php artisan webhook:create`
+
+### Changed
+
+- A database is required, run `php artisan migrate`
+
 ## [2.2.0] - 2022-05-28
 
 ### Added
