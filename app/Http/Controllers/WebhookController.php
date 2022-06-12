@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\ProcessWebhookPush;
 use App\Models\Webhook;
 use App\Support\Deployer;
 use App\Webhooks\WebhookManager;
@@ -35,7 +36,7 @@ class WebhookController
             return response()->json(['message' => 'Ignored'], 202);
         }
 
-        Deployer::runAction($webhook->action);
+        ProcessWebhookPush::dispatch($webhook, $push);
 
         return response()->json(['message' => 'Accepted'], 202);
     }

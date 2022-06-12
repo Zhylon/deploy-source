@@ -92,6 +92,14 @@ php artisan webhook:create <provider> staging --repository=zhylon/deploy-source 
 The command prints the URL and the generated secret for the settings of your repository provider.
 `--repository` and `--branch` are optional and support wildcards such as `release/*`.
 
+Pushes are processed by the queue. With the default `QUEUE_CONNECTION=sync` the script runs before the
+webhook is answered, which exceeds the time limit of most providers. Use the `database` connection for
+longer scripts and keep a worker running:
+
+```bash
+php artisan queue:work
+```
+
 ### Bitbucket
 
 Create a webhook in *Repository settings → Webhooks* with the trigger "Repository push" and the URL

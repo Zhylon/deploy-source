@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - Webhook drivers: webhooks are stored in the database with an encrypted secret and have their own URL
 - `php artisan webhook:create`
+- Webhook pushes are processed by a queued job
 
 ### Changed
 

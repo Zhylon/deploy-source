@@ -2,12 +2,14 @@
 
 namespace Tests\Feature\Webhooks;
 
+use App\Jobs\ProcessWebhookPush;
 use App\Models\Webhook;
 use App\Webhooks\Contracts\WebhookProvider;
 use App\Webhooks\PushData;
 use App\Webhooks\WebhookManager;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Queue;
 use Tests\TestCase;
 
 class WebhookTest extends TestCase
@@ -48,6 +50,16 @@ class WebhookTest extends TestCase
         $this->expectScript('deploy.sh staging');
 
         $this->postJson($webhook->url(), ['secret' => 'secret', 'branches' => ['main', 'release/1', 'release/2']])->assertStatus(202);
+    }
+
+    public function test_the_push_is_processed_by_the_queue()
+    {
+        Queue::fake();
+        $webhook = Webhook::factory()->create(['provider' => 'fake']);
+
+        $this->postJson($webhook->url(), ['secret' => 'secret', 'branches' => ['main']])->assertStatus(202);
+
+        Queue::assertPushed(ProcessWebhookPush::class, fn ($job) => $job->webhook->is($webhook) && 'main' === $job->push->branch && $job->timeout > 300);
     }
 
     public function test_other_branches_and_repositories_are_ignored()
