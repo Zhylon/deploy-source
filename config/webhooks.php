@@ -13,7 +13,7 @@ return [
     */
 
     'providers' => [
-        //
+        'bitbucket' => 'Bitbucket Cloud',
     ],
 
 ];

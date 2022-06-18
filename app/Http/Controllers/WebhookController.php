@@ -41,6 +41,9 @@ class WebhookController
         return response()->json(['message' => 'Accepted'], 202);
     }
 
+    /**
+     * @deprecated 2.3.0 Create a webhook with the "bitbucket" provider. Will be removed in the next major version.
+     */
     public function bitbucket(Request $request): Response
     {
         $expected = (string) config('deployment.webhook_secret');

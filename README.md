@@ -65,8 +65,8 @@ Point the document root of your web server to the `public` directory and configu
 | `DEPLOY_BITBUCKET_PAGELEN` | Commits per page | `6` |
 | `DEPLOY_BITBUCKET_AUTH_USERNAME` | Username for the Bitbucket API | |
 | `DEPLOY_BITBUCKET_AUTH_PASSWORD` | App password for the Bitbucket API | |
-| `DEPLOY_WEBHOOK_SOURCES` | Command per branch for webhooks: `branch:command;branch:command` | |
-| `DEPLOY_WEBHOOK_SECRET` | Shared secret of the webhook. The webhook is disabled if it is empty. | |
+| `DEPLOY_WEBHOOK_SOURCES` | Deprecated. Command per branch for webhooks: `branch:command;branch:command` | |
+| `DEPLOY_WEBHOOK_SECRET` | Deprecated. Shared secret of the old Bitbucket webhook. The webhook is disabled if it is empty. | |
 
 Example:
 
@@ -102,9 +102,12 @@ php artisan queue:work
 
 ### Bitbucket
 
-Create a webhook in *Repository settings → Webhooks* with the trigger "Repository push" and the URL
-`https://deploy.example.com/webhook/bitbucket?secret=<DEPLOY_WEBHOOK_SECRET>`.
-A push to a branch listed in `DEPLOY_WEBHOOK_SOURCES` executes the command of that branch.
+Create the webhook with the provider `bitbucket`. Then add it in *Repository settings → Webhooks* with the
+trigger "Repository push". Bitbucket does not sign its requests, so append the secret to the URL:
+`https://deploy.example.com/webhooks/bitbucket/1?secret=<secret>`.
+
+The old URL `/webhook/bitbucket?secret=<DEPLOY_WEBHOOK_SECRET>` still executes the commands from
+`DEPLOY_WEBHOOK_SOURCES`, but it is deprecated and will be removed in the next major version.
 
 ## Authentication
 
@@ -122,7 +125,8 @@ DEPLOY_ALLOWED_USERS=example.com
 
 ## Upgrading
 
-See the [changelog](CHANGELOG.md). Update the code, run `composer install --no-dev` and compare your `.env`
+See the [changelog](CHANGELOG.md). Update the code, run `composer install --no-dev`,
+`php artisan migrate --force` and compare your `.env`
 file with `.env.example`.
 
 ### From 1.7.x or 2.0

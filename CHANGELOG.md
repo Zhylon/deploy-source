@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.3.0] - 2022-06-18
+
 ### Added
 
 - Webhook drivers: webhooks are stored in the database with an encrypted secret and have their own URL
@@ -16,6 +18,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Changed
 
 - A database is required, run `php artisan migrate`
+
+### Deprecated
+
+- `/webhook/bitbucket`, `DEPLOY_WEBHOOK_SOURCES` and `DEPLOY_WEBHOOK_SECRET`, use a webhook with the `bitbucket`
+  provider instead
 
 ## [2.2.0] - 2022-05-28
 

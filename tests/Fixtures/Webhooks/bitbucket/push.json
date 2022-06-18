@@ -1,0 +1,34 @@
+{
+    "actor": {"type": "user", "display_name": "Jane Doe", "nickname": "jane"},
+    "repository": {"type": "repository", "full_name": "zhylon/deploy-source", "name": "deploy-source", "is_private": true},
+    "push": {
+        "changes": [
+            {
+                "new": {"type": "tag", "name": "main", "target": {"type": "commit", "hash": "1111111111111111111111111111111111111111"}},
+                "old": null
+            },
+            {
+                "new": null,
+                "old": {"type": "branch", "name": "deleted"}
+            },
+            {
+                "new": {
+                    "type": "branch",
+                    "name": "main",
+                    "target": {
+                        "type": "commit",
+                        "hash": "709d658dc5b6d6afcd46049c2f332ee3f515a67d",
+                        "message": "Fix the build\n",
+                        "date": "2022-06-18T10:00:00+00:00",
+                        "author": {"type": "author", "raw": "Jane Doe <jane@example.com>"}
+                    }
+                },
+                "old": {"type": "branch", "name": "main", "target": {"type": "commit", "hash": "1e65c05c1d5171631d92438a13901ca7dae9618c"}},
+                "created": false,
+                "closed": false,
+                "forced": false,
+                "truncated": false
+            }
+        ]
+    }
+}

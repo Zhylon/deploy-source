@@ -2,6 +2,7 @@
 
 namespace App\Webhooks;
 
+use App\Webhooks\Providers\Bitbucket;
 use Illuminate\Support\Manager;
 use InvalidArgumentException;
 
@@ -18,6 +19,11 @@ class WebhookManager extends Manager
     public function providers(): array
     {
         return config('webhooks.providers');
+    }
+
+    protected function createBitbucketDriver(): Bitbucket
+    {
+        return new Bitbucket();
     }
 
     public function getDefaultDriver()

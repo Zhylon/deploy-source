@@ -1,10 +1,10 @@
 <?php
 
-namespace Tests\Feature;
+namespace Tests\Feature\Webhooks;
 
 use Tests\TestCase;
 
-class BitbucketWebhookTest extends TestCase
+class LegacyBitbucketTest extends TestCase
 {
     private array $payload = ['push' => ['changes' => [['new' => ['name' => 'main']], ['new' => null]]]];
 
