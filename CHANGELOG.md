@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Users and their social accounts are stored in the database
+- Sign out button
+
 ## [2.3.0] - 2022-06-18
 
 ### Added

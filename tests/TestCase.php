@@ -30,11 +30,7 @@ abstract class TestCase extends BaseTestCase
 
     protected function signIn(string $email = 'jane@example.com'): self
     {
-        $user = new User();
-        $user->name = 'Jane Doe';
-        $user->email = $email;
-
-        return $this->withSession(['user' => $user]);
+        return $this->actingAs(User::firstWhere('email', $email) ?? User::factory()->create(['name' => 'Jane Doe', 'email' => $email]));
     }
 
     protected function expectScript(string $command, bool $successful = true): void

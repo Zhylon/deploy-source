@@ -2,7 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\User;
 use Closure;
 use Illuminate\Support\Str;
 
@@ -17,8 +16,8 @@ class SimpleAuth
      */
     public function handle($request, Closure $next)
     {
-        if (null == ($user = $this->getUser())) {
-            return redirect('login');
+        if (null == ($user = $request->user())) {
+            return redirect()->guest(route('login'));
         }
 
         $allowed = collect(explode(';', (string) config('deployment.user_domain')))
@@ -32,10 +31,5 @@ class SimpleAuth
         abort_unless($allowed->contains($domain), 403, 'Domain of user is not allowed to access this page');
 
         return $next($request);
-    }
-
-    protected function getUser(): ?User
-    {
-        return session()->get('user');
     }
 }

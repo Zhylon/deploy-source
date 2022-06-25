@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
+use App\Login\UserResolver;
 use Exception;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 use Laravel\Socialite\Facades\Socialite;
 use Symfony\Component\HttpFoundation\Response;
@@ -24,20 +26,25 @@ class LoginController
         return Socialite::driver('bitbucket')->redirect();
     }
 
-    public function callback(): RedirectResponse
+    public function callback(UserResolver $users): RedirectResponse
     {
-        $data = Socialite::driver('bitbucket')->user();
-        if (null == $data || ! isset($data->token)) {
-            throw new Exception('Invalid Auth Token.');
+        $identity = Socialite::driver('bitbucket')->user();
+        if (! $identity->getId() || ! $identity->getEmail()) {
+            throw new Exception('Invalid user data.');
         }
 
-        $user = new User();
-        $user->name = $data->getName();
-        $user->email = $data->getEmail();
-
+        Auth::login($users->resolve('bitbucket', $identity));
         session()->regenerate();
-        session(['user' => $user]);
 
-        return redirect()->route('index');
+        return redirect()->intended(route('index'));
+    }
+
+    public function logout(Request $request): RedirectResponse
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login');
     }
 }

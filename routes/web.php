@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/login', [LoginController::class, 'login'])->name('login');
 Route::get('/login/redirect', [LoginController::class, 'redirectToProvider'])->name('login.redirect');
 Route::get('/login/callback', [LoginController::class, 'callback']);
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 Route::get('/manifest.json', [DeployController::class, 'manifest'])->name('manifest');
 Route::post('/webhooks/{provider}/{webhook}', [WebhookController::class, 'handle'])

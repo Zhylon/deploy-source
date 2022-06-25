@@ -129,6 +129,10 @@
     </div>
 </div>
 
+<form method="post" action="{{ route('logout') }}" class="text-center">
+    @csrf
+    <button type="submit" class="btn btn-link btn-sm">{{ __('Sign out') }} ({{ auth()->user()->name }})</button>
+</form>
 <x-zhylon-credits />
 
 <!-- Optional JavaScript -->
