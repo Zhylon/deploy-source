@@ -11,7 +11,16 @@
     <div class="py-5 text-center">
         <img class="d-block mx-auto mb-4" src="{{ config('deployment.app_logo') }}" alt="" width="72" height="72">
         <h2>{{ config('app.name') }}</h2>
-        <a class="btn btn-primary btn-lg mt-4" href="{{ route('login.redirect') }}">{{ __('Sign in with Bitbucket') }}</a>
+
+        @error('login')
+            <div class="alert alert-danger">{{ $message }}</div>
+        @enderror
+
+        @forelse($providers as $provider)
+            <a class="btn btn-primary btn-lg mt-3" href="{{ route('login.redirect', $provider->name()) }}">{{ __('Sign in with :provider', ['provider' => $provider->label()]) }}</a><br>
+        @empty
+            <p class="lead">{{ __('No login provider is enabled.') }}</p>
+        @endforelse
     </div>
 </div>
 <x-zhylon-credits />

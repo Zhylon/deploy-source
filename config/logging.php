@@ -74,6 +74,13 @@ return [
             'days' => 30,
         ],
 
+        'logins' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/logins.log'),
+            'level' => 'info',
+            'days' => 90,
+        ],
+
         'slack' => [
             'driver' => 'slack',
             'url' => env('LOG_SLACK_WEBHOOK_URL'),

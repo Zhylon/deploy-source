@@ -31,6 +31,7 @@ class UserResolver
             if (! $user->exists) {
                 // There is no password login, the column only has to be filled.
                 $user->password = Hash::make(Str::random(60));
+                $user->approved_at = config('login.require_approval') ? null : now();
             }
             $user->last_login_at = now();
             $user->save();

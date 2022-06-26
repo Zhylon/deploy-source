@@ -8,7 +8,6 @@ return [
         'remote_version' => env('DEPLOY_CACHE_REMOTE_VERSION', 100),
         'commits' => env('DEPLOY_CACHE_COMMITS', 30),
     ],
-    'user_domain' => env('DEPLOY_ALLOWED_USERS'),
     'logging_channel' => env('DEPLOY_LOGGING_CHANNEL', 'scripts'),
     'deploy_limitation' => env('DEPLOY_LIMITATION', 'mon,tue,wed,thu,fri,sat,sun'),
     'repository' => [

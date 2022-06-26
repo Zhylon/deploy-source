@@ -19,7 +19,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - Run a predefined script per environment
 - Show the latest commits of a Bitbucket repository and highlight the deployed one
 - Limit deployments to certain weekdays
-- Sign in with Bitbucket, restricted to the email domains you allow
+- Sign in with Bitbucket, restricted to the email domains or users you allow
 - Deploy automatically with a Bitbucket webhook
 
 ## Requirements
@@ -52,7 +52,11 @@ Point the document root of your web server to the `public` directory and configu
 | `DEPLOY_SCRIPTS` | Command per environment: `key:command;key:command` | |
 | `DEPLOY_SCRIPT_TIMEOUT` | Maximum runtime of a script in seconds | `300` |
 | `DEPLOY_LIMITATION` | Weekdays on which users may deploy | `mon,tue,wed,thu,fri,sat,sun` |
-| `DEPLOY_ALLOWED_USERS` | Email domains that may sign in, separated by `;`. Nobody may sign in if it is empty. | |
+| `AUTH_REQUIRE_APPROVAL` | New users have to be approved with `php artisan user:approve <email>` | `false` |
+| `AUTH_<PROVIDER>_ENABLED` | Show the provider on the login page | see `.env.example` |
+| `AUTH_<PROVIDER>_ALLOWED_DOMAINS` | Email domains that may sign in with the provider | |
+| `AUTH_<PROVIDER>_ALLOWED_USERS` | Email addresses that may always sign in with the provider | |
+| `DEPLOY_ALLOWED_USERS` | Old name of `AUTH_BITBUCKET_ALLOWED_DOMAINS`, still supported | |
 | `DEPLOY_LOGO` | URL of the logo | |
 | `DEPLOY_LOGGING_CHANNEL` | Log channel for executed scripts | `scripts` |
 | `DEPLOY_REFRESH_PAGE` | Reload the page after this many seconds | `600` |
@@ -111,17 +115,28 @@ The old URL `/webhook/bitbucket?secret=<DEPLOY_WEBHOOK_SECRET>` still executes t
 
 ## Authentication
 
+Users sign in with an OAuth provider and are stored in the database. One user can have several providers, they
+are linked by the verified email address.
+
+Every provider has its own allowlist. Listed users may always sign in, everybody else has to fulfill **all**
+configured restrictions. **Without any restriction nobody is allowed to sign in.** Lists are separated by commas
+or semicolons. Successful and rejected logins are written to `storage/logs/logins-*.log`.
+
 ### Bitbucket
 
 Create an OAuth consumer in *Workspace settings → OAuth consumers* with the callback URL
-`https://deploy.example.com/login/callback` and the permissions "Account: Email" and "Account: Read".
+`https://deploy.example.com/login/callback/bitbucket` and the permissions "Account: Email" and "Account: Read".
 
 ```dotenv
+AUTH_BITBUCKET_ENABLED=true
+AUTH_BITBUCKET_ALLOWED_DOMAINS=example.com
+AUTH_BITBUCKET_ALLOWED_USERS=
 BITBUCKET_CLIENT_ID=
 BITBUCKET_CLIENT_SECRET=
-BITBUCKET_REDIRECT_URI="${APP_URL}/login/callback"
-DEPLOY_ALLOWED_USERS=example.com
+BITBUCKET_REDIRECT_URI="${APP_URL}/login/callback/bitbucket"
 ```
+
+The previous callback URL `/login/callback` still works.
 
 ## Upgrading
 
@@ -132,7 +147,7 @@ file with `.env.example`.
 ### From 1.7.x or 2.0
 
 - `DEPLOY_ALLOWED_USERS` is required, otherwise nobody is allowed to sign in.
-- `/login` shows a login page, the redirect to Bitbucket moved to `/login/redirect`.
+- `/login` shows a login page, the redirect to Bitbucket moved to `/login/redirect/bitbucket`.
 - The log viewer at `/log` was removed.
 
 ## Security

@@ -2,7 +2,6 @@
 
 namespace App\Http;
 
-use App\Http\Middleware\SimpleAuth;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 
 class Kernel extends HttpKernel
@@ -55,8 +54,8 @@ class Kernel extends HttpKernel
      * @var array<string, class-string|string>
      */
     protected $routeMiddleware = [
+        'approved' => \App\Http\Middleware\EnsureUserIsApproved::class,
         'auth' => \App\Http\Middleware\Authenticate::class,
-        'auth.simple' => SimpleAuth::class,
         'auth.basic' => \Illuminate\Auth\Middleware\AuthenticateWithBasicAuth::class,
         'cache.headers' => \Illuminate\Http\Middleware\SetCacheHeaders::class,
         'can' => \Illuminate\Auth\Middleware\Authorize::class,

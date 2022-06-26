@@ -7,10 +7,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.4.0] - 2022-06-26
+
 ### Added
 
 - Users and their social accounts are stored in the database
 - Sign out button
+- Login providers can be enabled separately and have their own allowlist of domains and users
+- `AUTH_REQUIRE_APPROVAL` and `php artisan user:approve` to approve new users
+- Log channel `logins` with successful and rejected logins
+
+### Changed
+
+- The allowlist is checked during the login, rejected users return to the login page
+- `DEPLOY_ALLOWED_USERS` is now called `AUTH_BITBUCKET_ALLOWED_DOMAINS`, the old name still works
+- The callback URL is `/login/callback/bitbucket`, `/login/callback` still works
 
 ## [2.3.0] - 2022-06-18
 

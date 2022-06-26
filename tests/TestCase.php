@@ -19,7 +19,6 @@ abstract class TestCase extends BaseTestCase
         parent::setUp();
 
         config([
-            'deployment.user_domain' => 'example.com',
             'deployment.sources' => 'null:Select Environment;staging:Staging;production:Production;broken:No script',
             'deployment.scripts' => 'staging:deploy.sh staging;production:deploy.sh https://example.com',
             'deployment.deploy_limitation' => 'mon,tue,wed,thu,fri,sat,sun',
