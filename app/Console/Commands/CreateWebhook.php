@@ -26,7 +26,7 @@ class CreateWebhook extends Command
         $action = $this->argument('action');
 
         if (! array_key_exists($provider, $manager->providers())) {
-            $this->error("Unknown provider. Available: ".implode(', ', array_keys($manager->providers())));
+            $this->error('Unknown provider. Available: '.implode(', ', array_keys($manager->providers())));
 
             return self::FAILURE;
         }

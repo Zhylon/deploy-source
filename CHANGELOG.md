@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.4.1] - 2022-07-16
+
+### Changed
+
+- The code is formatted with Laravel Pint instead of PHP CS Fixer and StyleCI
+
 ## [2.4.0] - 2022-06-26
 
 ### Added
