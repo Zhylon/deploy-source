@@ -14,6 +14,21 @@ return [
 
     'providers' => [
         'bitbucket' => 'Bitbucket Cloud',
+        'github' => 'GitHub',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | GitHub
+    |--------------------------------------------------------------------------
+    |
+    | Old GitHub Enterprise servers only send the weak SHA-1 signature. Only
+    | allow it if your server does not support "X-Hub-Signature-256".
+    |
+    */
+
+    'github' => [
+        'allow_sha1' => env('WEBHOOK_GITHUB_ALLOW_SHA1', false),
     ],
 
 ];

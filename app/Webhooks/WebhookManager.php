@@ -3,6 +3,7 @@
 namespace App\Webhooks;
 
 use App\Webhooks\Providers\Bitbucket;
+use App\Webhooks\Providers\GitHub;
 use Illuminate\Support\Manager;
 use InvalidArgumentException;
 
@@ -24,6 +25,11 @@ class WebhookManager extends Manager
     protected function createBitbucketDriver(): Bitbucket
     {
         return new Bitbucket();
+    }
+
+    protected function createGithubDriver(): GitHub
+    {
+        return new GitHub();
     }
 
     public function getDefaultDriver()

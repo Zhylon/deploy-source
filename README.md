@@ -20,7 +20,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - Show the latest commits of a Bitbucket repository and highlight the deployed one
 - Limit deployments to certain weekdays
 - Sign in with Bitbucket, restricted to the email domains or users you allow
-- Deploy automatically with a Bitbucket webhook
+- Deploy automatically with webhooks from Bitbucket and GitHub
 
 ## Requirements
 
@@ -52,6 +52,7 @@ Point the document root of your web server to the `public` directory and configu
 | `DEPLOY_SCRIPTS` | Command per environment: `key:command;key:command` | |
 | `DEPLOY_SCRIPT_TIMEOUT` | Maximum runtime of a script in seconds | `300` |
 | `DEPLOY_LIMITATION` | Weekdays on which users may deploy | `mon,tue,wed,thu,fri,sat,sun` |
+| `WEBHOOK_GITHUB_ALLOW_SHA1` | Accept the SHA-1 signature of old GitHub Enterprise servers | `false` |
 | `AUTH_REQUIRE_APPROVAL` | New users have to be approved with `php artisan user:approve <email>` | `false` |
 | `AUTH_<PROVIDER>_ENABLED` | Show the provider on the login page | see `.env.example` |
 | `AUTH_<PROVIDER>_ALLOWED_DOMAINS` | Email domains that may sign in with the provider | |
@@ -112,6 +113,17 @@ trigger "Repository push". Bitbucket does not sign its requests, so append the s
 
 The old URL `/webhook/bitbucket?secret=<DEPLOY_WEBHOOK_SECRET>` still executes the commands from
 `DEPLOY_WEBHOOK_SOURCES`, but it is deprecated and will be removed in the next major version.
+
+### GitHub
+
+Create the webhook with the provider `github`. Then add it in *Settings → Webhooks* of the repository:
+
+- Payload URL: the printed URL
+- Content type: `application/json`
+- Secret: the printed secret
+- Events: "Just the push event"
+
+GitHub signs every request (`X-Hub-Signature-256`) and sends a ping that is answered with "pong".
 
 ## Authentication
 

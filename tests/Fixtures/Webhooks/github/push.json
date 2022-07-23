@@ -1,0 +1,19 @@
+{
+  "ref": "refs/heads/main",
+  "before": "6113728f27ae82c7b1a177c8d03f9e96e0adf246",
+  "after": "0d1a26e67d8f5eaf1f6ba5c57fc3c7d91ac0fd1c",
+  "created": false,
+  "deleted": false,
+  "forced": false,
+  "repository": {"id": 1, "name": "deploy-source", "full_name": "Zhylon/deploy-source", "private": false},
+  "pusher": {"name": "jane", "email": "jane@example.com"},
+  "commits": [
+    {"id": "0d1a26e67d8f5eaf1f6ba5c57fc3c7d91ac0fd1c", "message": "Fix the build", "author": {"name": "Jane Doe", "email": "jane@example.com", "username": "jane"}}
+  ],
+  "head_commit": {
+    "id": "0d1a26e67d8f5eaf1f6ba5c57fc3c7d91ac0fd1c",
+    "message": "Fix the build",
+    "timestamp": "2022-07-23T10:00:00+02:00",
+    "author": {"name": "Jane Doe", "email": "jane@example.com", "username": "jane"}
+  }
+}
