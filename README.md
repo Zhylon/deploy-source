@@ -27,6 +27,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - PHP 8.0 or 8.1
 - Laravel 9 (installed by Composer)
 - A database supported by Laravel (SQLite is sufficient)
+- Node.js 16 to build the assets
 
 ## Installation
 
@@ -34,6 +35,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 composer create-project tobymaxham/deploy-source
 cd deploy-source
 php artisan key:generate
+npm ci && npm run build
 ```
 
 Configure the database in the `.env` file and create the tables:
@@ -153,7 +155,7 @@ The previous callback URL `/login/callback` still works.
 ## Upgrading
 
 See the [changelog](CHANGELOG.md). Update the code, run `composer install --no-dev`,
-`php artisan migrate --force` and compare your `.env`
+`npm ci && npm run build`, `php artisan migrate --force` and compare your `.env`
 file with `.env.example`.
 
 ### From 1.7.x or 2.0

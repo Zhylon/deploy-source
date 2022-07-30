@@ -15,6 +15,7 @@
 
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="//cdn.elnu.de/libs/twitter-bootstrap/4.3.1/css/bootstrap.min.css" crossorigin="anonymous">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <title>{{ __('Update Sources', ['app_name' => config('app.name')]) }}</title>
 </head>

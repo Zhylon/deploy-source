@@ -1,0 +1,7 @@
+.zhylon-credits svg {
+    vertical-align: -0.125em;
+}
+
+button[type="submit"]:disabled {
+    cursor: progress;
+}

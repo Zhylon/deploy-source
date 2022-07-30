@@ -7,6 +7,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.6.0] - 2022-07-30
+
+### Added
+
+- Buttons are disabled while a form is submitted
+
+### Changed
+
+- The assets are built with Vite instead of Laravel Mix, run `npm ci && npm run build`
+
+### Removed
+
+- Unused JavaScript dependencies (axios, lodash)
+
 ## [2.5.0] - 2022-07-23
 
 ### Added

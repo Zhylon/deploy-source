@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <link rel="stylesheet" href="//cdn.elnu.de/libs/twitter-bootstrap/4.3.1/css/bootstrap.min.css" crossorigin="anonymous">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <title>{{ __('Login') }} - {{ config('app.name') }}</title>
 </head>
 <body>

@@ -25,6 +25,7 @@ abstract class TestCase extends BaseTestCase
         ]);
 
         Http::fake();
+        $this->withoutVite();
     }
 
     protected function signIn(string $email = 'jane@example.com'): self
