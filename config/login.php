@@ -35,6 +35,14 @@ return [
             'allowed_users' => env('AUTH_BITBUCKET_ALLOWED_USERS'),
         ],
 
+        'github' => [
+            'class' => App\Login\Providers\GitHubLogin::class,
+            'label' => 'GitHub',
+            'enabled' => env('AUTH_GITHUB_ENABLED', false),
+            'allowed_domains' => env('AUTH_GITHUB_ALLOWED_DOMAINS'),
+            'allowed_users' => env('AUTH_GITHUB_ALLOWED_USERS'),
+        ],
+
     ],
 
 ];

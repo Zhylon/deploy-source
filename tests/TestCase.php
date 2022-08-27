@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Support\ScriptRunner;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use Illuminate\Http\Client\Factory;
 use Illuminate\Support\Facades\Http;
 use Mockery\MockInterface;
 use Symfony\Component\Process\Process;
@@ -26,6 +27,17 @@ abstract class TestCase extends BaseTestCase
 
         Http::fake();
         $this->withoutVite();
+    }
+
+    /**
+     * Replace the fake that answers all requests.
+     *
+     * @param  array<string, mixed>  $responses
+     */
+    protected function fakeHttp(array $responses): void
+    {
+        Http::swap(new Factory());
+        Http::fake($responses + ['*' => Http::response([], 404)]);
     }
 
     protected function signIn(string $email = 'jane@example.com'): self

@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use Illuminate\Http\Client\Factory;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
@@ -19,8 +18,7 @@ class DeployTest extends TestCase
 
     public function test_the_page_lists_environments_and_commits()
     {
-        Http::swap(new Factory());
-        Http::fake(['api.bitbucket.org/*' => Http::response(['values' => [[
+        $this->fakeHttp(['api.bitbucket.org/*' => Http::response(['values' => [[
             'hash' => 'abc1234def', 'message' => 'Fix <b>it</b>', 'date' => '2022-04-01T10:00:00+00:00', 'parents' => [],
             'author' => ['raw' => 'Jane'], 'links' => ['html' => ['href' => 'https://bitbucket.org/commit']],
         ]]])]);

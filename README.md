@@ -19,7 +19,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - Run a predefined script per environment
 - Show the latest commits of a Bitbucket repository and highlight the deployed one
 - Limit deployments to certain weekdays
-- Sign in with Bitbucket, restricted to the email domains or users you allow
+- Sign in with Bitbucket or GitHub, restricted to the email domains or users you allow
 - Deploy automatically with webhooks from Bitbucket and GitHub
 
 ## Requirements
@@ -151,6 +151,20 @@ BITBUCKET_REDIRECT_URI="${APP_URL}/login/callback/bitbucket"
 ```
 
 The previous callback URL `/login/callback` still works.
+
+### GitHub
+
+Create an OAuth app in *Settings → Developer settings → OAuth Apps* with the callback URL
+`https://deploy.example.com/login/callback/github`. The scope `user:email` is requested automatically.
+
+```dotenv
+AUTH_GITHUB_ENABLED=true
+AUTH_GITHUB_ALLOWED_DOMAINS=example.com
+AUTH_GITHUB_ALLOWED_USERS=
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+GITHUB_REDIRECT_URI="${APP_URL}/login/callback/github"
+```
 
 ## Upgrading
 
