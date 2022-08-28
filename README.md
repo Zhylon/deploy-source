@@ -155,12 +155,16 @@ The previous callback URL `/login/callback` still works.
 ### GitHub
 
 Create an OAuth app in *Settings → Developer settings → OAuth Apps* with the callback URL
-`https://deploy.example.com/login/callback/github`. The scope `user:email` is requested automatically.
+`https://deploy.example.com/login/callback/github`. The scope `user:email` is requested automatically,
+`read:org` only if organizations or teams are configured. If the organization restricts third-party access, an
+owner has to approve the OAuth app.
 
 ```dotenv
 AUTH_GITHUB_ENABLED=true
 AUTH_GITHUB_ALLOWED_DOMAINS=example.com
 AUTH_GITHUB_ALLOWED_USERS=
+AUTH_GITHUB_ALLOWED_ORGANIZATIONS=zhylon
+AUTH_GITHUB_ALLOWED_TEAMS=zhylon/deployers
 GITHUB_CLIENT_ID=
 GITHUB_CLIENT_SECRET=
 GITHUB_REDIRECT_URI="${APP_URL}/login/callback/github"

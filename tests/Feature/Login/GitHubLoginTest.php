@@ -3,6 +3,7 @@
 namespace Tests\Feature\Login;
 
 use App\Models\User;
+use Illuminate\Support\Facades\Http;
 
 class GitHubLoginTest extends LoginTestCase
 {
@@ -52,5 +53,48 @@ class GitHubLoginTest extends LoginTestCase
 
         $this->assertLoginAccepted();
         $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_the_organization_scope_is_requested_if_needed()
+    {
+        $this->configure(['allowed_organizations' => 'zhylon']);
+
+        $this->assertStringContainsString('read%3Aorg', $this->get('/login/redirect/github')->headers->get('Location'));
+    }
+
+    public function test_active_members_of_an_organization_can_sign_in()
+    {
+        $this->configure(['allowed_organizations' => 'other, Zhylon']);
+        $this->fakeHttp(['api.github.com/user/memberships/orgs/zhylon' => Http::response(['state' => 'active'])]);
+        $this->fakeIdentity('jane@private.test');
+
+        $this->assertLoginAccepted();
+        Http::assertSent(fn ($request) => $request->hasHeader('Authorization', 'Bearer token'));
+    }
+
+    public function test_invited_and_unknown_users_are_rejected()
+    {
+        $this->configure(['allowed_organizations' => 'zhylon']);
+        $this->fakeHttp(['api.github.com/user/memberships/orgs/zhylon' => Http::response(['state' => 'pending'])]);
+        $this->fakeIdentity();
+        $this->assertLoginRejected();
+
+        $this->fakeHttp([]);
+        $this->assertLoginRejected();
+    }
+
+    public function test_all_restrictions_have_to_be_fulfilled()
+    {
+        $this->configure(['allowed_domains' => 'example.com', 'allowed_organizations' => 'zhylon', 'allowed_teams' => 'zhylon/deployers']);
+        $this->fakeIdentity();
+
+        $this->fakeHttp(['api.github.com/user/memberships/orgs/zhylon' => Http::response(['state' => 'active'])]);
+        $this->assertLoginRejected();
+
+        $this->fakeHttp([
+            'api.github.com/user/memberships/orgs/zhylon' => Http::response(['state' => 'active']),
+            'api.github.com/orgs/zhylon/teams/deployers/memberships/jane' => Http::response(['state' => 'active']),
+        ]);
+        $this->assertLoginAccepted();
     }
 }

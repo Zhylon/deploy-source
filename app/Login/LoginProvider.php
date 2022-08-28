@@ -4,8 +4,9 @@ namespace App\Login;
 
 use Illuminate\Support\Str;
 use Laravel\Socialite\Contracts\Provider;
-use Laravel\Socialite\Contracts\User as SocialiteUser;
 use Laravel\Socialite\Facades\Socialite;
+use Laravel\Socialite\Two\AbstractProvider;
+use Laravel\Socialite\Two\User as SocialiteUser;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -32,12 +33,20 @@ abstract class LoginProvider
 
     public function redirect(): Response
     {
-        return $this->driver()->redirect();
+        $driver = $this->driver();
+        if ($driver instanceof AbstractProvider && $scopes = $this->scopes()) {
+            $driver->scopes($scopes);
+        }
+
+        return $driver->redirect();
     }
 
     public function user(): SocialiteUser
     {
-        return $this->driver()->user();
+        /** @var SocialiteUser $user */
+        $user = $this->driver()->user();
+
+        return $user;
     }
 
     /**
@@ -77,6 +86,16 @@ abstract class LoginProvider
     }
 
     /**
+     * Scopes that are needed in addition to the defaults of Socialite.
+     *
+     * @return array<int, string>
+     */
+    protected function scopes(): array
+    {
+        return [];
+    }
+
+    /**
      * Whether the provider guarantees that the address belongs to the user.
      */
     protected function hasVerifiedEmail(SocialiteUser $user): bool
@@ -87,7 +106,7 @@ abstract class LoginProvider
     /**
      * Additional configured restrictions, e.g. the membership in an organization.
      *
-     * @return array<int, callable(SocialiteUser): bool>
+     * @return array<callable(SocialiteUser): bool>
      */
     protected function restrictions(): array
     {
