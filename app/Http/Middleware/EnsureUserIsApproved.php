@@ -12,7 +12,7 @@ class EnsureUserIsApproved
      */
     public function handle(Request $request, Closure $next)
     {
-        abort_unless($request->user()?->approved_at, 403, __('Your account has not been approved yet.'));
+        abort_if(null === $request->user()?->approved_at, 403, __('Your account has not been approved yet.'));
 
         return $next($request);
     }

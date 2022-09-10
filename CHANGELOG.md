@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The code is analysed with Larastan instead of Psalm
+
 ## [2.7.0] - 2022-08-28
 
 ### Added

@@ -11,9 +11,15 @@ class LoginProviders
      */
     public function enabled(): Collection
     {
-        return collect(config('login.providers'))
-            ->filter(fn (array $config) => filter_var($config['enabled'], FILTER_VALIDATE_BOOLEAN))
-            ->map(fn (array $config, string $name) => new $config['class']($name, $config));
+        $providers = new Collection();
+
+        foreach (config('login.providers') as $name => $config) {
+            if (filter_var($config['enabled'], FILTER_VALIDATE_BOOLEAN)) {
+                $providers->put($name, new $config['class']($name, $config));
+            }
+        }
+
+        return $providers;
     }
 
     public function find(string $name): ?LoginProvider
