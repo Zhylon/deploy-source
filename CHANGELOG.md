@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.7.1] - 2022-09-11
+
+### Added
+
+- Dependabot configuration for Composer, npm and GitHub Actions
+
 ### Changed
 
 - The code is analysed with Larastan instead of Psalm
