@@ -15,6 +15,7 @@ return [
     'providers' => [
         'bitbucket' => 'Bitbucket Cloud',
         'github' => 'GitHub',
+        'gitlab' => 'GitLab',
     ],
 
     /*

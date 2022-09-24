@@ -17,7 +17,7 @@ trait MapsRefPushes
         $commit = (string) $request->json('after');
 
         // Tags and deleted branches do not trigger a deployment.
-        if ('push' !== $this->event($request) || ! Str::startsWith($ref, 'refs/heads/') || '' === trim($commit, '0')) {
+        if ($this->event($request) !== $this->pushEvent() || ! Str::startsWith($ref, 'refs/heads/') || '' === trim($commit, '0')) {
             return [];
         }
 
@@ -27,12 +27,22 @@ trait MapsRefPushes
 
         return [new PushData(
             event: 'push',
-            repository: (string) $request->json('repository.full_name'),
+            repository: (string) $request->json($this->repositoryKey()),
             branch: Str::after($ref, 'refs/heads/'),
             commit: $commit,
             message: trim((string) data_get($head, 'message')),
             author: $this->formatAuthor((string) data_get($head, 'author.name'), (string) data_get($head, 'author.email')),
         )];
+    }
+
+    protected function pushEvent(): string
+    {
+        return 'push';
+    }
+
+    protected function repositoryKey(): string
+    {
+        return 'repository.full_name';
     }
 
     private function formatAuthor(string $name, string $email): string

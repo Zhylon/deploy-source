@@ -4,6 +4,7 @@ namespace App\Webhooks;
 
 use App\Webhooks\Providers\Bitbucket;
 use App\Webhooks\Providers\GitHub;
+use App\Webhooks\Providers\GitLab;
 use Illuminate\Support\Manager;
 use InvalidArgumentException;
 
@@ -30,6 +31,11 @@ class WebhookManager extends Manager
     protected function createGithubDriver(): GitHub
     {
         return new GitHub();
+    }
+
+    protected function createGitlabDriver(): GitLab
+    {
+        return new GitLab();
     }
 
     public function getDefaultDriver()
