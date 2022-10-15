@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.9.0] - 2022-10-15
+
+### Added
+
+- GitLab login for GitLab.com and self-managed instances, optionally restricted to groups
+
 ## [2.8.0] - 2022-09-24
 
 ### Added

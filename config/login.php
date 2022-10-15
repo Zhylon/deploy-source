@@ -45,6 +45,15 @@ return [
             'allowed_teams' => env('AUTH_GITHUB_ALLOWED_TEAMS'),
         ],
 
+        'gitlab' => [
+            'class' => App\Login\Providers\GitLabLogin::class,
+            'label' => 'GitLab',
+            'enabled' => env('AUTH_GITLAB_ENABLED', false),
+            'allowed_domains' => env('AUTH_GITLAB_ALLOWED_DOMAINS'),
+            'allowed_users' => env('AUTH_GITLAB_ALLOWED_USERS'),
+            'allowed_groups' => env('AUTH_GITLAB_ALLOWED_GROUPS'),
+        ],
+
     ],
 
 ];

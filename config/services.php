@@ -42,4 +42,11 @@ return [
         'redirect' => env('GITHUB_REDIRECT_URI', '/login/callback/github'),
     ],
 
+    'gitlab' => [
+        'client_id' => env('GITLAB_CLIENT_ID'),
+        'client_secret' => env('GITLAB_CLIENT_SECRET'),
+        'redirect' => env('GITLAB_REDIRECT_URI', '/login/callback/gitlab'),
+        'host' => env('GITLAB_HOST', 'https://gitlab.com'),
+    ],
+
 ];

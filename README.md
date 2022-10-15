@@ -19,7 +19,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - Run a predefined script per environment
 - Show the latest commits of a Bitbucket repository and highlight the deployed one
 - Limit deployments to certain weekdays
-- Sign in with Bitbucket or GitHub, restricted to the email domains or users you allow
+- Sign in with Bitbucket, GitHub or GitLab, restricted to the email domains or users you allow
 - Deploy automatically with webhooks from Bitbucket, GitHub and GitLab
 
 ## Requirements
@@ -173,6 +173,21 @@ AUTH_GITHUB_ALLOWED_TEAMS=zhylon/deployers
 GITHUB_CLIENT_ID=
 GITHUB_CLIENT_SECRET=
 GITHUB_REDIRECT_URI="${APP_URL}/login/callback/github"
+```
+
+### GitLab
+
+Create an application in *User settings → Applications*, in a group or on the instance with the callback URL
+`https://deploy.example.com/login/callback/gitlab` and the scopes `read_user` and `openid`. `openid` is only
+requested if groups are configured. Groups are written as full path, inherited memberships count.
+
+```dotenv
+AUTH_GITLAB_ENABLED=true
+AUTH_GITLAB_ALLOWED_GROUPS=zhylon/deployers
+GITLAB_CLIENT_ID=
+GITLAB_CLIENT_SECRET=
+GITLAB_HOST=https://gitlab.com
+GITLAB_REDIRECT_URI="${APP_URL}/login/callback/gitlab"
 ```
 
 ## Upgrading
