@@ -20,7 +20,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - Show the latest commits of a Bitbucket repository and highlight the deployed one
 - Limit deployments to certain weekdays
 - Sign in with Bitbucket, GitHub or GitLab, restricted to the email domains or users you allow
-- Deploy automatically with webhooks from Bitbucket, GitHub and GitLab
+- Deploy automatically with webhooks from Bitbucket, GitHub, GitLab and Gitea
 
 ## Requirements
 
@@ -131,6 +131,12 @@ GitHub signs every request (`X-Hub-Signature-256`) and sends a ping that is answ
 
 Create the webhook with the provider `gitlab`. Then add it in *Settings → Webhooks* of the project (GitLab.com or
 self-managed) with the printed URL, the printed secret as "Secret token" and the trigger "Push events".
+
+### Gitea
+
+Create the webhook with the provider `gitea`. Then add a webhook of the type "Gitea" in *Settings → Webhooks* of the
+repository with the printed URL, the method `POST`, the content type `application/json`, the printed secret and
+"Push Events". Gitea signs every request (`X-Gitea-Signature`).
 
 ## Authentication
 

@@ -16,6 +16,7 @@ return [
         'bitbucket' => 'Bitbucket Cloud',
         'github' => 'GitHub',
         'gitlab' => 'GitLab',
+        'gitea' => 'Gitea',
     ],
 
     /*

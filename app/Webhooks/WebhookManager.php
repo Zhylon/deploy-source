@@ -3,6 +3,7 @@
 namespace App\Webhooks;
 
 use App\Webhooks\Providers\Bitbucket;
+use App\Webhooks\Providers\Gitea;
 use App\Webhooks\Providers\GitHub;
 use App\Webhooks\Providers\GitLab;
 use Illuminate\Support\Manager;
@@ -36,6 +37,11 @@ class WebhookManager extends Manager
     protected function createGitlabDriver(): GitLab
     {
         return new GitLab();
+    }
+
+    protected function createGiteaDriver(): Gitea
+    {
+        return new Gitea();
     }
 
     public function getDefaultDriver()
