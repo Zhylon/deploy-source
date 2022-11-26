@@ -54,6 +54,15 @@ return [
             'allowed_groups' => env('AUTH_GITLAB_ALLOWED_GROUPS'),
         ],
 
+        'microsoft' => [
+            'class' => App\Login\Providers\MicrosoftLogin::class,
+            'label' => 'Microsoft',
+            'enabled' => env('AUTH_MICROSOFT_ENABLED', false),
+            'allowed_domains' => env('AUTH_MICROSOFT_ALLOWED_DOMAINS'),
+            'allowed_users' => env('AUTH_MICROSOFT_ALLOWED_USERS'),
+            'allowed_groups' => env('AUTH_MICROSOFT_ALLOWED_GROUPS'),
+        ],
+
     ],
 
 ];

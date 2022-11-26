@@ -19,7 +19,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - Run a predefined script per environment
 - Show the latest commits of a Bitbucket repository and highlight the deployed one
 - Limit deployments to certain weekdays
-- Sign in with Bitbucket, GitHub or GitLab, restricted to the email domains or users you allow
+- Sign in with Bitbucket, GitHub, GitLab or Microsoft, restricted to the email domains or users you allow
 - Deploy automatically with webhooks from Bitbucket, GitHub, GitLab and Gitea
 
 ## Requirements
@@ -194,6 +194,25 @@ GITLAB_CLIENT_ID=
 GITLAB_CLIENT_SECRET=
 GITLAB_HOST=https://gitlab.com
 GITLAB_REDIRECT_URI="${APP_URL}/login/callback/gitlab"
+```
+
+### Microsoft (Azure AD)
+
+Register an application in *Azure Active Directory → App registrations* for "Accounts in this organizational directory
+only" with the web redirect URI `https://deploy.example.com/login/callback/microsoft` and the delegated permission
+`User.Read`.
+
+All users of the tenant may sign in, including invited guests, unless you configure further restrictions. The
+multi-tenant endpoints `common`, `organizations` and `consumers` are rejected. To restrict the login to groups, add
+the "groups" claim to the ID token in *Token configuration* and configure the object IDs of the groups.
+
+```dotenv
+AUTH_MICROSOFT_ENABLED=true
+AUTH_MICROSOFT_ALLOWED_GROUPS=
+MICROSOFT_CLIENT_ID=
+MICROSOFT_CLIENT_SECRET=
+MICROSOFT_TENANT_ID=
+MICROSOFT_REDIRECT_URI="${APP_URL}/login/callback/microsoft"
 ```
 
 ## Upgrading

@@ -49,4 +49,11 @@ return [
         'host' => env('GITLAB_HOST', 'https://gitlab.com'),
     ],
 
+    'microsoft' => [
+        'client_id' => env('MICROSOFT_CLIENT_ID'),
+        'client_secret' => env('MICROSOFT_CLIENT_SECRET'),
+        'redirect' => env('MICROSOFT_REDIRECT_URI', '/login/callback/microsoft'),
+        'tenant' => env('MICROSOFT_TENANT_ID'),
+    ],
+
 ];

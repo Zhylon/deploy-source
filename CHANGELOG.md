@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.11.0] - 2022-11-26
+
+### Added
+
+- Microsoft login for a single Azure AD tenant, optionally restricted to groups
+
 ## [2.10.0] - 2022-11-05
 
 ### Added
