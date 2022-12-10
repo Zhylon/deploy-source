@@ -7,6 +7,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.11.1] - 2022-12-10
+
+### Changed
+
+- Update dependencies
+
+### Removed
+
+- fruitcake/laravel-cors, the middleware is part of Laravel
+
 ## [2.11.0] - 2022-11-26
 
 ### Added
