@@ -24,7 +24,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 
 ## Requirements
 
-- PHP 8.0 or 8.1
+- PHP 8.0, 8.1 or 8.2
 - Laravel 9 (installed by Composer)
 - A database supported by Laravel (SQLite is sufficient)
 - Node.js 16 or 18 to build the assets
