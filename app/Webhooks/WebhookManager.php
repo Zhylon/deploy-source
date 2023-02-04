@@ -6,6 +6,7 @@ use App\Webhooks\Providers\Bitbucket;
 use App\Webhooks\Providers\Gitea;
 use App\Webhooks\Providers\GitHub;
 use App\Webhooks\Providers\GitLab;
+use App\Webhooks\Providers\Gogs;
 use Illuminate\Support\Manager;
 use InvalidArgumentException;
 
@@ -42,6 +43,11 @@ class WebhookManager extends Manager
     protected function createGiteaDriver(): Gitea
     {
         return new Gitea();
+    }
+
+    protected function createGogsDriver(): Gogs
+    {
+        return new Gogs();
     }
 
     public function getDefaultDriver()

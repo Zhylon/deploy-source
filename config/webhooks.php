@@ -17,6 +17,7 @@ return [
         'github' => 'GitHub',
         'gitlab' => 'GitLab',
         'gitea' => 'Gitea',
+        'gogs' => 'Gogs',
     ],
 
     /*

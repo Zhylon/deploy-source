@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.13.0] - 2023-02-04
+
+### Added
+
+- Gogs webhooks
+
 ## [2.12.0] - 2023-01-14
 
 ### Added

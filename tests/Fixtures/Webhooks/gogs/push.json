@@ -1,0 +1,12 @@
+{
+  "ref": "refs/heads/main",
+  "before": "28e1879d029cb852e4844d9c718537df08844e03",
+  "after": "5ac5be3e4f0b0e4e2cb3e4b1c7e6f2f0a4e6a9d1",
+  "compare_url": "https://gogs.example.com/zhylon/deploy-source/compare/28e1879...bffeb74",
+  "commits": [
+    {"id": "5ac5be3e4f0b0e4e2cb3e4b1c7e6f2f0a4e6a9d1", "message": "Fix the build\n", "author": {"name": "Jane Doe", "email": "jane@example.com", "username": "jane"}}
+  ],
+  "repository": {"id": 140, "name": "deploy-source", "full_name": "zhylon/deploy-source", "private": false},
+  "pusher": {"id": 1, "login": "jane", "email": "jane@example.com", "username": "jane"},
+  "sender": {"id": 1, "login": "jane", "email": "jane@example.com", "username": "jane"}
+}

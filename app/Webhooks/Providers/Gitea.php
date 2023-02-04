@@ -12,14 +12,16 @@ class Gitea extends HmacProvider
 {
     use MapsRefPushes;
 
+    protected string $header = 'Gitea';
+
     public function verify(Request $request, Webhook $webhook): bool
     {
-        return $this->verifySignature($request, $webhook->secret, 'X-Gitea-Signature');
+        return $this->verifySignature($request, $webhook->secret, "X-$this->header-Signature");
     }
 
     public function event(Request $request): string
     {
-        return (string) $request->header('X-Gitea-Event');
+        return (string) $request->header("X-$this->header-Event");
     }
 
     /**
