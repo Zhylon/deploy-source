@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [2.14.0] - 2023-02-25
+
+### Added
+
+- Google login restricted to Google Workspace domains
+
 ## [2.13.0] - 2023-02-04
 
 ### Added

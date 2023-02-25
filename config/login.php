@@ -63,6 +63,14 @@ return [
             'allowed_groups' => env('AUTH_MICROSOFT_ALLOWED_GROUPS'),
         ],
 
+        'google' => [
+            'class' => App\Login\Providers\GoogleLogin::class,
+            'label' => 'Google',
+            'enabled' => env('AUTH_GOOGLE_ENABLED', false),
+            'allowed_domains' => env('AUTH_GOOGLE_ALLOWED_DOMAINS'),
+            'allowed_users' => env('AUTH_GOOGLE_ALLOWED_USERS'),
+        ],
+
     ],
 
 ];

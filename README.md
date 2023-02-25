@@ -19,7 +19,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - Run a predefined script per environment
 - Show the latest commits of a Bitbucket repository and highlight the deployed one
 - Limit deployments to certain weekdays
-- Sign in with Bitbucket, GitHub, GitLab or Microsoft, restricted to the email domains or users you allow
+- Sign in with Bitbucket, GitHub, GitLab, Microsoft or Google, restricted to the email domains or users you allow
 - Deploy automatically with webhooks from Bitbucket, GitHub, GitLab, Gitea and Gogs
 
 ## Requirements
@@ -218,6 +218,23 @@ MICROSOFT_CLIENT_ID=
 MICROSOFT_CLIENT_SECRET=
 MICROSOFT_TENANT_ID=
 MICROSOFT_REDIRECT_URI="${APP_URL}/login/callback/microsoft"
+```
+
+### Google
+
+Create an OAuth client ID of the type "Web application" in the
+[Google Cloud Console](https://console.cloud.google.com/apis/credentials) with the redirect URI
+`https://deploy.example.com/login/callback/google`. The default scopes `openid`, `profile` and `email` are sufficient.
+
+`AUTH_GOOGLE_ALLOWED_DOMAINS` contains the domains of your Google Workspace. Private Google accounts with an address
+of the domain are rejected, add them to `AUTH_GOOGLE_ALLOWED_USERS` if necessary.
+
+```dotenv
+AUTH_GOOGLE_ENABLED=true
+AUTH_GOOGLE_ALLOWED_DOMAINS=example.com
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_REDIRECT_URI="${APP_URL}/login/callback/google"
 ```
 
 ## Upgrading

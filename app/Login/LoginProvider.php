@@ -34,8 +34,8 @@ abstract class LoginProvider
     public function redirect(): Response
     {
         $driver = $this->driver();
-        if ($driver instanceof AbstractProvider && $scopes = $this->scopes()) {
-            $driver->scopes($scopes);
+        if ($driver instanceof AbstractProvider) {
+            $driver->scopes($this->scopes())->with($this->parameters());
         }
 
         return $driver->redirect();
@@ -91,6 +91,16 @@ abstract class LoginProvider
      * @return array<int, string>
      */
     protected function scopes(): array
+    {
+        return [];
+    }
+
+    /**
+     * Additional parameters of the authorization request.
+     *
+     * @return array<string, string>
+     */
+    protected function parameters(): array
     {
         return [];
     }
