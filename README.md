@@ -24,8 +24,8 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 
 ## Requirements
 
-- PHP 8.0, 8.1 or 8.2
-- Laravel 9 (installed by Composer)
+- PHP 8.1 or 8.2
+- Laravel 10 (installed by Composer)
 - A database supported by Laravel (SQLite is sufficient)
 - Node.js 16 or 18 to build the assets
 
@@ -242,6 +242,15 @@ GOOGLE_REDIRECT_URI="${APP_URL}/login/callback/google"
 See the [changelog](CHANGELOG.md). Update the code, run `composer install --no-dev`,
 `npm ci && npm run build`, `php artisan migrate --force` and compare your `.env`
 file with `.env.example`.
+
+### From 2.x to 3.0
+
+- PHP 8.1 is required, support for PHP 8.0 was removed.
+- The application uses Laravel 10. If you changed the code, follow the
+  [upgrade guide](https://laravel.com/docs/10.x/upgrade).
+- `/webhook/bitbucket`, `DEPLOY_WEBHOOK_SOURCES` and `DEPLOY_WEBHOOK_SECRET` were removed. Create a webhook for every
+  branch with `php artisan webhook:create bitbucket <action> --branch=<branch>`, add the command to `DEPLOY_SCRIPTS`
+  and replace the URL in the repository settings.
 
 ### From 1.7.x or 2.0
 
