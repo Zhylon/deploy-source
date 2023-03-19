@@ -17,7 +17,7 @@ class GitHubTest extends ProviderTestCase
         ];
     }
 
-    public function test_a_push_is_accepted()
+    public function test_a_push_is_accepted(): void
     {
         $body = $this->fixture('push');
 
@@ -30,7 +30,7 @@ class GitHubTest extends ProviderTestCase
             && 'Jane Doe <jane@example.com>' === $job->push->author);
     }
 
-    public function test_an_invalid_or_missing_signature_is_rejected()
+    public function test_an_invalid_or_missing_signature_is_rejected(): void
     {
         $body = $this->fixture('push');
 
@@ -41,7 +41,7 @@ class GitHubTest extends ProviderTestCase
         Queue::assertNothingPushed();
     }
 
-    public function test_sha1_signatures_are_only_accepted_if_enabled()
+    public function test_sha1_signatures_are_only_accepted_if_enabled(): void
     {
         $body = $this->fixture('push');
         $headers = ['X-GitHub-Event' => 'push', 'X-Hub-Signature' => 'sha1='.hash_hmac('sha1', $body, 'secret')];
@@ -53,14 +53,14 @@ class GitHubTest extends ProviderTestCase
         $this->deliver($body, $headers + ['X-Hub-Signature-256' => 'sha256=wrong'])->assertForbidden();
     }
 
-    public function test_a_ping_is_answered()
+    public function test_a_ping_is_answered(): void
     {
         $body = $this->fixture('ping');
 
         $this->deliver($body, $this->headers($body, 'ping'))->assertOk()->assertJson(['message' => 'pong']);
     }
 
-    public function test_other_events_tags_and_deleted_branches_are_ignored()
+    public function test_other_events_tags_and_deleted_branches_are_ignored(): void
     {
         $body = $this->fixture('push');
         $this->deliver($body, $this->headers($body, 'issues'))->assertStatus(202)->assertJson(['message' => 'Ignored']);

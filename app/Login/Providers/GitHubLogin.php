@@ -20,8 +20,8 @@ class GitHubLogin extends LoginProvider
     protected function restrictions(): array
     {
         return array_filter([
-            $this->list('allowed_organizations') ? fn (SocialiteUser $user) => $this->isInOrganization($user) : null,
-            $this->list('allowed_teams') ? fn (SocialiteUser $user) => $this->isInTeam($user) : null,
+            $this->list('allowed_organizations') ? $this->isInOrganization(...) : null,
+            $this->list('allowed_teams') ? $this->isInTeam(...) : null,
         ]);
     }
 

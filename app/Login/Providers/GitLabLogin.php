@@ -27,7 +27,7 @@ class GitLabLogin extends LoginProvider
             return [];
         }
 
-        return [fn (SocialiteUser $user) => $this->isInGroup($user)];
+        return [$this->isInGroup(...)];
     }
 
     /**

@@ -14,17 +14,17 @@ class CreditsArePresentTest extends TestCase
         $this->assertStringContainsString('href="https://buymeacoffee.com/tobymaxham"', $html);
     }
 
-    public function test_the_login_page_shows_the_credits()
+    public function test_the_login_page_shows_the_credits(): void
     {
         $this->assertCredits($this->get('/login')->assertOk()->getContent());
     }
 
-    public function test_the_deploy_page_shows_the_credits()
+    public function test_the_deploy_page_shows_the_credits(): void
     {
         $this->assertCredits($this->signIn()->get('/')->assertOk()->getContent());
     }
 
-    public function test_the_error_pages_show_the_credits()
+    public function test_the_error_pages_show_the_credits(): void
     {
         $this->assertCredits($this->get('/does-not-exist')->assertNotFound()->getContent());
 

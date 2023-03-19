@@ -15,7 +15,6 @@ Route::post('/webhooks/{provider}/{webhook}', [WebhookController::class, 'handle
     ->whereNumber('webhook')
     ->middleware('throttle:60,1')
     ->name('webhooks.handle');
-Route::post('/webhook/bitbucket', [WebhookController::class, 'bitbucket'])->name('webhook.bitbucket');
 
 Route::middleware(['auth', 'approved'])->group(function () {
     Route::get('/', [DeployController::class, 'index'])->name('index');

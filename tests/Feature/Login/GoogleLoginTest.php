@@ -14,7 +14,7 @@ class GoogleLoginTest extends LoginTestCase
         $this->configure(['allowed_domains' => 'example.com']);
     }
 
-    public function test_the_workspace_domain_is_preselected()
+    public function test_the_workspace_domain_is_preselected(): void
     {
         $location = $this->get('/login/redirect/google')->assertRedirect()->headers->get('Location');
         $this->assertStringStartsWith('https://accounts.google.com/o/oauth2/auth', $location);
@@ -27,7 +27,7 @@ class GoogleLoginTest extends LoginTestCase
         $this->assertStringNotContainsString('hd=', $this->get('/login/redirect/google')->headers->get('Location'));
     }
 
-    public function test_users_of_the_workspace_can_sign_in()
+    public function test_users_of_the_workspace_can_sign_in(): void
     {
         $this->fakeIdentity('jane@example.com', ['email_verified' => true, 'hd' => 'example.com']);
 
@@ -35,7 +35,7 @@ class GoogleLoginTest extends LoginTestCase
     }
 
     /** @dataProvider rejectedIdentities */
-    public function test_other_users_are_rejected(string $email, array $raw)
+    public function test_other_users_are_rejected(string $email, array $raw): void
     {
         $this->fakeIdentity($email, $raw);
 
@@ -51,7 +51,7 @@ class GoogleLoginTest extends LoginTestCase
         ];
     }
 
-    public function test_the_provider_can_be_disabled()
+    public function test_the_provider_can_be_disabled(): void
     {
         $this->configure(['enabled' => false]);
 

@@ -44,7 +44,7 @@ class WebhookTest extends TestCase
         });
     }
 
-    public function test_a_matching_push_executes_the_action_once()
+    public function test_a_matching_push_executes_the_action_once(): void
     {
         $webhook = Webhook::factory()->create(['provider' => 'fake', 'branch' => 'release/*']);
         $this->expectScript('deploy.sh staging');
@@ -52,7 +52,7 @@ class WebhookTest extends TestCase
         $this->postJson($webhook->url(), ['secret' => 'secret', 'branches' => ['main', 'release/1', 'release/2']])->assertStatus(202);
     }
 
-    public function test_the_push_is_processed_by_the_queue()
+    public function test_the_push_is_processed_by_the_queue(): void
     {
         Queue::fake();
         $webhook = Webhook::factory()->create(['provider' => 'fake']);
@@ -62,7 +62,7 @@ class WebhookTest extends TestCase
         Queue::assertPushed(ProcessWebhookPush::class, fn ($job) => $job->webhook->is($webhook) && 'main' === $job->push->branch && $job->timeout > 300);
     }
 
-    public function test_other_branches_and_repositories_are_ignored()
+    public function test_other_branches_and_repositories_are_ignored(): void
     {
         $this->expectNoScript();
         $payload = ['secret' => 'secret', 'branches' => ['main']];
@@ -71,7 +71,7 @@ class WebhookTest extends TestCase
         $this->postJson(Webhook::factory()->create(['provider' => 'fake', 'repository' => 'other/*'])->url(), $payload)->assertStatus(202);
     }
 
-    public function test_pings_are_answered()
+    public function test_pings_are_answered(): void
     {
         $this->expectNoScript();
 
@@ -79,7 +79,7 @@ class WebhookTest extends TestCase
             ->assertOk()->assertJson(['message' => 'pong']);
     }
 
-    public function test_invalid_requests_are_rejected()
+    public function test_invalid_requests_are_rejected(): void
     {
         $this->expectNoScript();
         $payload = ['secret' => 'secret', 'branches' => ['main']];
@@ -93,7 +93,7 @@ class WebhookTest extends TestCase
         $this->postJson($webhook->url(), $payload)->assertNotFound();
     }
 
-    public function test_webhooks_are_created_with_an_encrypted_secret()
+    public function test_webhooks_are_created_with_an_encrypted_secret(): void
     {
         $this->artisan('webhook:create', ['provider' => 'fake', 'action' => 'staging', '--secret' => 'top-secret'])
             ->expectsOutputToContain('/webhooks/fake/')->assertSuccessful();

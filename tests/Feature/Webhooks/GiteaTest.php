@@ -17,7 +17,7 @@ class GiteaTest extends ProviderTestCase
         return ["X-$this->header-Event" => $event, "X-$this->header-Signature" => hash_hmac('sha256', $body, $secret)];
     }
 
-    public function test_a_push_is_accepted()
+    public function test_a_push_is_accepted(): void
     {
         $body = $this->fixture('push');
 
@@ -26,7 +26,7 @@ class GiteaTest extends ProviderTestCase
         $this->assertPushed($this->commit);
     }
 
-    public function test_an_invalid_or_missing_signature_is_rejected()
+    public function test_an_invalid_or_missing_signature_is_rejected(): void
     {
         $body = $this->fixture('push');
 
@@ -36,7 +36,7 @@ class GiteaTest extends ProviderTestCase
         Queue::assertNothingPushed();
     }
 
-    public function test_other_events_are_ignored()
+    public function test_other_events_are_ignored(): void
     {
         $body = $this->fixture('push');
 

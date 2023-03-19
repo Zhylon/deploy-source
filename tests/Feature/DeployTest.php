@@ -8,7 +8,7 @@ use Tests\TestCase;
 
 class DeployTest extends TestCase
 {
-    public function test_guests_are_redirected_to_the_login()
+    public function test_guests_are_redirected_to_the_login(): void
     {
         $this->expectNoScript();
 
@@ -16,7 +16,7 @@ class DeployTest extends TestCase
         $this->post('/', ['environment' => 'staging'])->assertRedirect('/login');
     }
 
-    public function test_the_page_lists_environments_and_commits()
+    public function test_the_page_lists_environments_and_commits(): void
     {
         $this->fakeHttp(['api.bitbucket.org/*' => Http::response(['values' => [[
             'hash' => 'abc1234def', 'message' => 'Fix <b>it</b>', 'date' => '2022-04-01T10:00:00+00:00', 'parents' => [],
@@ -26,21 +26,21 @@ class DeployTest extends TestCase
         $this->signIn()->get('/')->assertOk()->assertSee('Production')->assertSee('abc1234')->assertSee('Fix <b>it</b>');
     }
 
-    public function test_the_selected_script_is_executed()
+    public function test_the_selected_script_is_executed(): void
     {
         $this->expectScript('deploy.sh staging');
 
         $this->signIn()->post('/', ['environment' => 'staging'])->assertRedirect('/')->assertSessionHas('success');
     }
 
-    public function test_commands_may_contain_colons()
+    public function test_commands_may_contain_colons(): void
     {
         $this->expectScript('deploy.sh https://example.com');
 
         $this->signIn()->post('/', ['environment' => 'production'])->assertSessionHas('success');
     }
 
-    public function test_a_failing_script_is_reported()
+    public function test_a_failing_script_is_reported(): void
     {
         $this->expectScript('deploy.sh staging', false);
 
@@ -48,7 +48,7 @@ class DeployTest extends TestCase
     }
 
     /** @dataProvider invalidEnvironments */
-    public function test_invalid_environments_are_rejected($environment)
+    public function test_invalid_environments_are_rejected($environment): void
     {
         $this->expectNoScript();
 
@@ -60,7 +60,7 @@ class DeployTest extends TestCase
         return [[null], ['null'], ['unknown'], ['broken']];
     }
 
-    public function test_the_weekday_limitation_blocks_deployments()
+    public function test_the_weekday_limitation_blocks_deployments(): void
     {
         config(['deployment.deploy_limitation' => 'mon, tue']);
         Carbon::setTestNow('2022-04-29 12:00:00'); // Friday
@@ -70,7 +70,7 @@ class DeployTest extends TestCase
         $this->signIn()->post('/', ['environment' => 'staging'])->assertSessionHasErrors('deploy');
     }
 
-    public function test_the_weekday_limitation_allows_configured_days()
+    public function test_the_weekday_limitation_allows_configured_days(): void
     {
         config(['deployment.deploy_limitation' => 'mon, tue']);
         Carbon::setTestNow('2022-04-26 12:00:00'); // Tuesday

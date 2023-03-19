@@ -72,8 +72,6 @@ Point the document root of your web server to the `public` directory and configu
 | `DEPLOY_BITBUCKET_PAGELEN` | Commits per page | `6` |
 | `DEPLOY_BITBUCKET_AUTH_USERNAME` | Username for the Bitbucket API | |
 | `DEPLOY_BITBUCKET_AUTH_PASSWORD` | App password for the Bitbucket API | |
-| `DEPLOY_WEBHOOK_SOURCES` | Deprecated. Command per branch for webhooks: `branch:command;branch:command` | |
-| `DEPLOY_WEBHOOK_SECRET` | Deprecated. Shared secret of the old Bitbucket webhook. The webhook is disabled if it is empty. | |
 
 Example:
 
@@ -112,9 +110,6 @@ php artisan queue:work
 Create the webhook with the provider `bitbucket`. Then add it in *Repository settings → Webhooks* with the
 trigger "Repository push". Bitbucket does not sign its requests, so append the secret to the URL:
 `https://deploy.example.com/webhooks/bitbucket/1?secret=<secret>`.
-
-The old URL `/webhook/bitbucket?secret=<DEPLOY_WEBHOOK_SECRET>` still executes the commands from
-`DEPLOY_WEBHOOK_SOURCES`, but it is deprecated and will be removed in the next major version.
 
 ### GitHub
 

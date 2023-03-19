@@ -17,7 +17,7 @@ abstract class LoginProvider
     /**
      * @param  array<string, mixed>  $config
      */
-    final public function __construct(protected string $name, protected array $config)
+    final public function __construct(protected readonly string $name, protected readonly array $config)
     {
     }
 

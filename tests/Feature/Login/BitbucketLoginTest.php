@@ -20,7 +20,7 @@ class BitbucketLoginTest extends LoginTestCase
         $this->configure(['allowed_domains' => 'example.com;zhylon.test']);
     }
 
-    public function test_the_login_page_only_shows_enabled_providers()
+    public function test_the_login_page_only_shows_enabled_providers(): void
     {
         $this->get('/login')->assertOk()->assertSee(route('login.redirect', 'bitbucket'));
 
@@ -31,7 +31,7 @@ class BitbucketLoginTest extends LoginTestCase
         $this->get('/login/redirect/unknown')->assertNotFound();
     }
 
-    public function test_the_user_is_redirected_to_bitbucket()
+    public function test_the_user_is_redirected_to_bitbucket(): void
     {
         config(['services.bitbucket' => ['client_id' => 'id', 'client_secret' => 'secret', 'redirect' => '/login/callback']]);
 
@@ -40,7 +40,7 @@ class BitbucketLoginTest extends LoginTestCase
         $this->assertStringStartsWith('https://bitbucket.org/site/oauth2/authorize', $response->headers->get('Location'));
     }
 
-    public function test_users_of_an_allowed_domain_can_sign_in()
+    public function test_users_of_an_allowed_domain_can_sign_in(): void
     {
         $this->fakeIdentity('jane@Example.com');
 
@@ -48,7 +48,7 @@ class BitbucketLoginTest extends LoginTestCase
         $this->assertDatabaseHas('users', ['name' => 'Jane Doe', 'email' => 'jane@example.com']);
     }
 
-    public function test_the_old_callback_url_still_works()
+    public function test_the_old_callback_url_still_works(): void
     {
         $this->fakeIdentity();
 
@@ -56,7 +56,7 @@ class BitbucketLoginTest extends LoginTestCase
         $this->assertAuthenticated();
     }
 
-    public function test_listed_users_can_sign_in()
+    public function test_listed_users_can_sign_in(): void
     {
         $this->configure(['allowed_domains' => 'other.test', 'allowed_users' => 'joe@example.com, Jane@example.com']);
         $this->fakeIdentity();
@@ -64,7 +64,7 @@ class BitbucketLoginTest extends LoginTestCase
         $this->assertLoginAccepted();
     }
 
-    public function test_other_users_are_rejected_and_logged()
+    public function test_other_users_are_rejected_and_logged(): void
     {
         Log::shouldReceive('channel')->once()->with('logins')->andReturnSelf();
         Log::shouldReceive('warning')->once()->withArgs(fn ($message, $context) => 'jane@example.com.evil.test' === $context['email']);
@@ -73,7 +73,7 @@ class BitbucketLoginTest extends LoginTestCase
         $this->assertLoginRejected();
     }
 
-    public function test_nobody_can_sign_in_without_a_restriction()
+    public function test_nobody_can_sign_in_without_a_restriction(): void
     {
         $this->configure(['allowed_domains' => ' ; ']);
         $this->fakeIdentity();
@@ -81,7 +81,7 @@ class BitbucketLoginTest extends LoginTestCase
         $this->assertLoginRejected();
     }
 
-    public function test_a_failed_login_returns_to_the_login_page()
+    public function test_a_failed_login_returns_to_the_login_page(): void
     {
         $driver = Mockery::mock(Provider::class);
         $driver->shouldReceive('user')->andThrow(new InvalidStateException());
@@ -90,7 +90,7 @@ class BitbucketLoginTest extends LoginTestCase
         $this->assertLoginRejected();
     }
 
-    public function test_the_identity_is_recognized_after_the_email_address_changed()
+    public function test_the_identity_is_recognized_after_the_email_address_changed(): void
     {
         $user = User::factory()->create(['email' => 'old@example.com']);
         $user->socialAccounts()->create(['provider' => 'bitbucket', 'provider_user_id' => '1234']);
@@ -101,7 +101,7 @@ class BitbucketLoginTest extends LoginTestCase
         $this->assertSame(1, User::count());
     }
 
-    public function test_an_existing_user_with_the_same_email_address_is_linked()
+    public function test_an_existing_user_with_the_same_email_address_is_linked(): void
     {
         $user = User::factory()->create(['email' => 'jane@example.com']);
         $user->socialAccounts()->create(['provider' => 'github', 'provider_user_id' => '99']);
@@ -112,7 +112,7 @@ class BitbucketLoginTest extends LoginTestCase
         $this->assertSame(2, $user->socialAccounts()->count());
     }
 
-    public function test_new_users_can_require_an_approval()
+    public function test_new_users_can_require_an_approval(): void
     {
         config(['login.require_approval' => true]);
         $this->fakeIdentity();
@@ -128,7 +128,7 @@ class BitbucketLoginTest extends LoginTestCase
         $this->artisan('user:approve', ['email' => 'nobody@example.com'])->assertFailed();
     }
 
-    public function test_users_can_sign_out()
+    public function test_users_can_sign_out(): void
     {
         $this->signIn()->post('/logout')->assertRedirect('/login');
 

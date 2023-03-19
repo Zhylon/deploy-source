@@ -19,15 +19,6 @@ class Deployer
         return self::getArrayFromConfig('deployment.sources');
     }
 
-    /**
-     * Maps branch names to the script that is executed when a push arrives.
-     */
-    public static function getWebhookSources(): Collection
-    {
-        return self::getArrayFromConfig('deployment.webhook_sources')
-            ->reject(fn ($script, $branch) => 'null' == $branch || '' == $script);
-    }
-
     public static function getScripts(): Collection
     {
         return self::getArrayFromConfig('deployment.scripts');
@@ -58,13 +49,6 @@ class Deployer
     public static function runAction(string $action): bool
     {
         $script = self::getScripts()->get($action);
-
-        return $script && self::executeScript($script);
-    }
-
-    public static function deployBranch(string $branch): bool
-    {
-        $script = self::getWebhookSources()->get($branch);
 
         return $script && self::executeScript($script);
     }

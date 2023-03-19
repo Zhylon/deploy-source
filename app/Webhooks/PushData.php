@@ -8,12 +8,12 @@ namespace App\Webhooks;
 class PushData
 {
     public function __construct(
-        public string $event,
-        public string $repository,
-        public string $branch,
-        public string $commit = '',
-        public string $message = '',
-        public string $author = '',
+        public readonly string $event,
+        public readonly string $repository,
+        public readonly string $branch,
+        public readonly string $commit = '',
+        public readonly string $message = '',
+        public readonly string $author = '',
     ) {
     }
 }

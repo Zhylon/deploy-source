@@ -7,13 +7,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [3.0.0] - 2023-03-19
+
 ### Changed
 
 - Upgrade to Laravel 10
+- Adopt the skeleton of Laravel 10 with native types
 
 ### Removed
 
 - Support for PHP 8.0
+- `/webhook/bitbucket`, `DEPLOY_WEBHOOK_SOURCES` and `DEPLOY_WEBHOOK_SECRET`, see the upgrade guide in the README
 
 ## [2.14.0] - 2023-02-25
 
