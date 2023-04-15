@@ -3,6 +3,7 @@
 namespace App\Webhooks;
 
 use App\Webhooks\Providers\Bitbucket;
+use App\Webhooks\Providers\BitbucketServer;
 use App\Webhooks\Providers\Gitea;
 use App\Webhooks\Providers\GitHub;
 use App\Webhooks\Providers\GitLab;
@@ -48,6 +49,11 @@ class WebhookManager extends Manager
     protected function createGogsDriver(): Gogs
     {
         return new Gogs();
+    }
+
+    protected function createBitbucketServerDriver(): BitbucketServer
+    {
+        return new BitbucketServer();
     }
 
     public function getDefaultDriver()

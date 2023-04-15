@@ -18,6 +18,7 @@ return [
         'gitlab' => 'GitLab',
         'gitea' => 'Gitea',
         'gogs' => 'Gogs',
+        'bitbucket-server' => 'Bitbucket Data Center',
     ],
 
     /*

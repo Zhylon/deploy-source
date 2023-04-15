@@ -20,7 +20,8 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - Show the latest commits of a Bitbucket repository and highlight the deployed one
 - Limit deployments to certain weekdays
 - Sign in with Bitbucket, GitHub, GitLab, Microsoft or Google, restricted to the email domains or users you allow
-- Deploy automatically with webhooks from Bitbucket, GitHub, GitLab, Gitea and Gogs
+- Deploy automatically with webhooks from Bitbucket (Cloud and Data Center), GitHub, GitLab, Gitea
+  and Gogs
 
 ## Requirements
 
@@ -137,6 +138,12 @@ repository with the printed URL, the method `POST`, the content type `applicatio
 
 Create the webhook with the provider `gogs`. Then add a webhook of the type "Gogs" in *Settings → Webhooks* of the
 repository with the printed URL, the content type `application/json`, the printed secret and "Just the push event".
+
+### Bitbucket Server and Data Center
+
+Create the webhook with the provider `bitbucket-server`. Then add it in *Repository settings → Webhooks* with the
+printed URL, the printed secret and the event "Repository: Push". The repository is written as `project-key/slug`.
+Some versions do not sign the request of the button "Test connection", which is answered with the status 403.
 
 ## Authentication
 

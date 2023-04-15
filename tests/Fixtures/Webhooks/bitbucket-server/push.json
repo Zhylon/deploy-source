@@ -1,0 +1,12 @@
+{
+  "eventKey": "repo:refs_changed",
+  "date": "2023-04-15T10:00:00+0200",
+  "actor": {"name": "jane", "emailAddress": "jane@example.com", "id": 1, "displayName": "Jane Doe", "active": true, "slug": "jane", "type": "NORMAL"},
+  "repository": {"slug": "deploy-source", "id": 84, "name": "deploy-source", "project": {"key": "ZHYLON", "id": 84, "name": "Zhylon"}},
+  "changes": [
+    {"ref": {"id": "refs/tags/main", "displayId": "main", "type": "TAG"}, "refId": "refs/tags/main", "fromHash": "0000000000000000000000000000000000000000", "toHash": "1111111111111111111111111111111111111111", "type": "ADD"},
+    {"ref": {"id": "refs/heads/old", "displayId": "old", "type": "BRANCH"}, "refId": "refs/heads/old", "fromHash": "2222222222222222222222222222222222222222", "toHash": "0000000000000000000000000000000000000000", "type": "DELETE"},
+    {"ref": {"id": "refs/heads/main", "displayId": "main", "type": "BRANCH"}, "refId": "refs/heads/main", "fromHash": "ecddabb624f6f5ba43816f5926e580a5f680a932", "toHash": "178864a7d521b6f5e720b386b2c2b0ef8563e0dc", "type": "UPDATE"}
+  ],
+  "toCommit": {"id": "178864a7d521b6f5e720b386b2c2b0ef8563e0dc", "displayId": "178864a7d52", "message": "Fix the build\n"}
+}
