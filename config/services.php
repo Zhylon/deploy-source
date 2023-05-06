@@ -62,4 +62,11 @@ return [
         'redirect' => env('GOOGLE_REDIRECT_URI', '/login/callback/google'),
     ],
 
+    'gitea' => [
+        'client_id' => env('GITEA_CLIENT_ID'),
+        'client_secret' => env('GITEA_CLIENT_SECRET'),
+        'redirect' => env('GITEA_REDIRECT_URI', '/login/callback/gitea'),
+        'instance_uri' => rtrim(env('GITEA_INSTANCE_URL', 'https://gitea.com'), '/').'/',
+    ],
+
 ];

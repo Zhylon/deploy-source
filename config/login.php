@@ -71,6 +71,15 @@ return [
             'allowed_users' => env('AUTH_GOOGLE_ALLOWED_USERS'),
         ],
 
+        'gitea' => [
+            'class' => App\Login\Providers\GiteaLogin::class,
+            'label' => env('AUTH_GITEA_LABEL', 'Gitea'),
+            'enabled' => env('AUTH_GITEA_ENABLED', false),
+            'allowed_domains' => env('AUTH_GITEA_ALLOWED_DOMAINS'),
+            'allowed_users' => env('AUTH_GITEA_ALLOWED_USERS'),
+            'allowed_organizations' => env('AUTH_GITEA_ALLOWED_ORGANIZATIONS'),
+        ],
+
     ],
 
 ];

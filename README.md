@@ -19,7 +19,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - Run a predefined script per environment
 - Show the latest commits of a Bitbucket repository and highlight the deployed one
 - Limit deployments to certain weekdays
-- Sign in with Bitbucket, GitHub, GitLab, Microsoft or Google, restricted to the email domains or users you allow
+- Sign in with Bitbucket, GitHub, GitLab, Gitea, Forgejo, Microsoft or Google, restricted to the email domains or users you allow
 - Deploy automatically with webhooks from Bitbucket (Cloud and Data Center), GitHub, GitLab, Gitea
   and Gogs
 
@@ -237,6 +237,21 @@ AUTH_GOOGLE_ALLOWED_DOMAINS=example.com
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
 GOOGLE_REDIRECT_URI="${APP_URL}/login/callback/google"
+```
+
+### Gitea and Forgejo
+
+Create an OAuth2 application in *Settings → Applications* with the redirect URI
+`https://deploy.example.com/login/callback/gitea`. The label is shown on the login page, e.g. "Codeberg".
+
+```dotenv
+AUTH_GITEA_ENABLED=true
+AUTH_GITEA_LABEL=Gitea
+AUTH_GITEA_ALLOWED_ORGANIZATIONS=zhylon
+GITEA_CLIENT_ID=
+GITEA_CLIENT_SECRET=
+GITEA_INSTANCE_URL=https://gitea.com
+GITEA_REDIRECT_URI="${APP_URL}/login/callback/gitea"
 ```
 
 ## Upgrading
