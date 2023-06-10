@@ -20,8 +20,8 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - Show the latest commits of a Bitbucket repository and highlight the deployed one
 - Limit deployments to certain weekdays
 - Sign in with Bitbucket, GitHub, GitLab, Gitea, Forgejo, Microsoft or Google, restricted to the email domains or users you allow
-- Deploy automatically with webhooks from Bitbucket (Cloud and Data Center), GitHub, GitLab, Gitea
-  and Gogs
+- Deploy automatically with webhooks from Bitbucket (Cloud and Data Center), GitHub, GitLab, Gitea,
+  Gogs and Azure DevOps
 
 ## Requirements
 
@@ -144,6 +144,13 @@ repository with the printed URL, the content type `application/json`, the printe
 Create the webhook with the provider `bitbucket-server`. Then add it in *Repository settings → Webhooks* with the
 printed URL, the printed secret and the event "Repository: Push". The repository is written as `project-key/slug`.
 Some versions do not sign the request of the button "Test connection", which is answered with the status 403.
+
+### Azure DevOps
+
+Create the webhook with the provider `azure-devops`. Then add a subscription of the type "Web Hooks" in
+*Project settings → Service hooks* with the trigger "Code pushed" and the printed URL. Azure DevOps does not sign its
+requests. Either enter the printed secret as password of the basic authentication (the username is ignored) or add
+the HTTP header `X-Webhook-Secret:<secret>`. The repository is written as `project/repository`.
 
 ## Authentication
 

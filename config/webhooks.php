@@ -19,6 +19,7 @@ return [
         'gitea' => 'Gitea',
         'gogs' => 'Gogs',
         'bitbucket-server' => 'Bitbucket Data Center',
+        'azure-devops' => 'Azure DevOps',
     ],
 
     /*

@@ -1,0 +1,20 @@
+{
+  "subscriptionId": "00000000-0000-0000-0000-000000000000",
+  "notificationId": 1,
+  "id": "03c164c2-8912-4d5e-8009-3707d5f83734",
+  "eventType": "git.push",
+  "publisherId": "tfs",
+  "resource": {
+    "commits": [
+      {"commitId": "33b55f7cb7e7e245323987634f960cf4a6e6bc74", "author": {"name": "Jane Doe", "email": "jane@example.com", "date": "2023-06-10T10:00:00Z"}, "comment": "Fix the build"}
+    ],
+    "refUpdates": [
+      {"name": "refs/heads/old", "oldObjectId": "aad331d8d3b131fa9ae03cf5e53965b51942618a", "newObjectId": "0000000000000000000000000000000000000000"},
+      {"name": "refs/heads/main", "oldObjectId": "aad331d8d3b131fa9ae03cf5e53965b51942618a", "newObjectId": "33b55f7cb7e7e245323987634f960cf4a6e6bc74"}
+    ],
+    "repository": {"id": "278d5cd2-584d-4b63-824a-2ba458937249", "name": "deploy-source", "project": {"id": "6ce954b1-ce1f-45d1-b94d-e6bf2464ba2c", "name": "zhylon"}, "defaultBranch": "refs/heads/main"},
+    "pushedBy": {"id": "1", "displayName": "Jane Doe", "uniqueName": "jane@example.com"},
+    "pushId": 14
+  },
+  "resourceVersion": "1.0"
+}

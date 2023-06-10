@@ -38,6 +38,10 @@ abstract class ProviderTestCase extends TestCase
     {
         $server = $this->transformHeadersToServerVars($headers + ['Content-Type' => 'application/json', 'Accept' => 'application/json']);
 
+        if (preg_match('/^Basic (.+)$/', $headers['Authorization'] ?? '', $matches)) {
+            [$server['PHP_AUTH_USER'], $server['PHP_AUTH_PW']] = explode(':', base64_decode($matches[1]), 2);
+        }
+
         return $this->call('POST', $this->webhook->url().$query, [], [], [], $server, $body);
     }
 
