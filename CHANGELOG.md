@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Login with every OpenID Connect provider that supports discovery, optionally restricted to groups or roles
+
 ## [3.3.0] - 2023-06-10
 
 ### Added

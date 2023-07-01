@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
+use App\Login\OidcProvider;
 use App\Webhooks\WebhookManager;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Socialite\Facades\Socialite;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -20,6 +22,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Socialite does not support OpenID Connect Discovery out of the box.
+        Socialite::extend('oidc', function () {
+            $config = config('services.oidc');
+
+            /** @var OidcProvider $provider */
+            $provider = Socialite::buildProvider(OidcProvider::class, $config);
+
+            return $provider->setIssuer((string) $config['issuer']);
+        });
     }
 }

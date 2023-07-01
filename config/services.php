@@ -69,4 +69,11 @@ return [
         'instance_uri' => rtrim(env('GITEA_INSTANCE_URL', 'https://gitea.com'), '/').'/',
     ],
 
+    'oidc' => [
+        'client_id' => env('OIDC_CLIENT_ID'),
+        'client_secret' => env('OIDC_CLIENT_SECRET'),
+        'redirect' => env('OIDC_REDIRECT_URI', '/login/callback/oidc'),
+        'issuer' => env('OIDC_ISSUER'),
+    ],
+
 ];

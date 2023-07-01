@@ -80,6 +80,17 @@ return [
             'allowed_organizations' => env('AUTH_GITEA_ALLOWED_ORGANIZATIONS'),
         ],
 
+        'oidc' => [
+            'class' => App\Login\Providers\OidcLogin::class,
+            'label' => env('AUTH_OIDC_LABEL', 'Single Sign-On'),
+            'enabled' => env('AUTH_OIDC_ENABLED', false),
+            'allowed_domains' => env('AUTH_OIDC_ALLOWED_DOMAINS'),
+            'allowed_users' => env('AUTH_OIDC_ALLOWED_USERS'),
+            'allowed_groups' => env('AUTH_OIDC_ALLOWED_GROUPS'),
+            'groups_claim' => env('AUTH_OIDC_GROUPS_CLAIM', 'groups'),
+            'scopes' => env('AUTH_OIDC_SCOPES'),
+        ],
+
     ],
 
 ];

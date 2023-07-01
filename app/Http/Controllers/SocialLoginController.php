@@ -29,7 +29,16 @@ class SocialLoginController
 
     public function redirect(string $provider): Response
     {
-        return $this->provider($provider)->redirect();
+        $provider = $this->provider($provider);
+
+        try {
+            return $provider->redirect();
+        } catch (Throwable $exception) {
+            // The configuration of the identity provider could not be discovered.
+            report($exception);
+
+            return $this->failed(__('The login failed. Please try again.'));
+        }
     }
 
     /**

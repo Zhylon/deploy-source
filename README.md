@@ -19,7 +19,8 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - Run a predefined script per environment
 - Show the latest commits of a Bitbucket repository and highlight the deployed one
 - Limit deployments to certain weekdays
-- Sign in with Bitbucket, GitHub, GitLab, Gitea, Forgejo, Microsoft or Google, restricted to the email domains or users you allow
+- Sign in with Bitbucket, GitHub, GitLab, Gitea, Forgejo, Microsoft, Google or OpenID Connect,
+  restricted to the email domains or users you allow
 - Deploy automatically with webhooks from Bitbucket (Cloud and Data Center), GitHub, GitLab, Gitea,
   Gogs and Azure DevOps
 
@@ -259,6 +260,28 @@ GITEA_CLIENT_ID=
 GITEA_CLIENT_SECRET=
 GITEA_INSTANCE_URL=https://gitea.com
 GITEA_REDIRECT_URI="${APP_URL}/login/callback/gitea"
+```
+
+### OpenID Connect
+
+Every identity provider with OpenID Connect Discovery is supported. Register a confidential client for the
+authorization code flow with the callback URL `https://deploy.example.com/login/callback/oidc`. The issuer is the URL
+in front of `/.well-known/openid-configuration`.
+
+The provider has to send the claim `email_verified`, otherwise the login is rejected. Groups or roles are read from
+the claim in `AUTH_OIDC_GROUPS_CLAIM`, nested claims are separated by dots. If a scope is needed to receive the claim,
+add it to `AUTH_OIDC_SCOPES` (separated by spaces).
+
+```dotenv
+AUTH_OIDC_ENABLED=true
+AUTH_OIDC_LABEL="Single Sign-On"
+AUTH_OIDC_ALLOWED_GROUPS=deployers
+AUTH_OIDC_GROUPS_CLAIM=groups
+AUTH_OIDC_SCOPES=
+OIDC_CLIENT_ID=
+OIDC_CLIENT_SECRET=
+OIDC_ISSUER=https://id.example.com
+OIDC_REDIRECT_URI="${APP_URL}/login/callback/oidc"
 ```
 
 ## Upgrading
