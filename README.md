@@ -19,8 +19,8 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - Run a predefined script per environment
 - Show the latest commits of a Bitbucket repository and highlight the deployed one
 - Limit deployments to certain weekdays
-- Sign in with Bitbucket, GitHub, GitLab, Gitea, Forgejo, Microsoft, Google or OpenID Connect,
-  restricted to the email domains or users you allow
+- Sign in with Bitbucket, GitHub, GitLab, Gitea, Forgejo, Microsoft, Google, Keycloak, authentik or
+  any other OpenID Connect provider, restricted to the email domains or users you allow
 - Deploy automatically with webhooks from Bitbucket (Cloud and Data Center), GitHub, GitLab, Gitea,
   Gogs and Azure DevOps
 
@@ -282,6 +282,39 @@ OIDC_CLIENT_ID=
 OIDC_CLIENT_SECRET=
 OIDC_ISSUER=https://id.example.com
 OIDC_REDIRECT_URI="${APP_URL}/login/callback/oidc"
+```
+
+### Keycloak
+
+Create an OpenID Connect client in your realm with "Client authentication" enabled, the "Standard flow" and the
+redirect URI `https://deploy.example.com/login/callback/keycloak`. To restrict the login to groups, add a mapper of
+the type "Group Membership" with the claim name `groups`. To use realm roles instead, set
+`AUTH_KEYCLOAK_GROUPS_CLAIM=realm_access.roles` and add the roles to the ID token.
+
+```dotenv
+AUTH_KEYCLOAK_ENABLED=true
+AUTH_KEYCLOAK_ALLOWED_GROUPS=deployers
+KEYCLOAK_CLIENT_ID=
+KEYCLOAK_CLIENT_SECRET=
+KEYCLOAK_BASE_URL=https://id.example.com
+KEYCLOAK_REALM=zhylon
+KEYCLOAK_REDIRECT_URI="${APP_URL}/login/callback/keycloak"
+```
+
+### authentik
+
+Create an OAuth2/OpenID provider with the client type "Confidential" and the redirect URI
+`https://deploy.example.com/login/callback/authentik` and an application that uses it. The groups are part of the
+default scope `profile`.
+
+```dotenv
+AUTH_AUTHENTIK_ENABLED=true
+AUTH_AUTHENTIK_ALLOWED_GROUPS=deployers
+AUTHENTIK_CLIENT_ID=
+AUTHENTIK_CLIENT_SECRET=
+AUTHENTIK_BASE_URL=https://id.example.com
+AUTHENTIK_APPLICATION=deploy-source
+AUTHENTIK_REDIRECT_URI="${APP_URL}/login/callback/authentik"
 ```
 
 ## Upgrading

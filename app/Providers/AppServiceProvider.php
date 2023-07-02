@@ -23,13 +23,15 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // Socialite does not support OpenID Connect Discovery out of the box.
-        Socialite::extend('oidc', function () {
-            $config = config('services.oidc');
+        foreach (['oidc', 'keycloak', 'authentik'] as $name) {
+            Socialite::extend($name, function () use ($name) {
+                $config = config("services.$name");
 
-            /** @var OidcProvider $provider */
-            $provider = Socialite::buildProvider(OidcProvider::class, $config);
+                /** @var OidcProvider $provider */
+                $provider = Socialite::buildProvider(OidcProvider::class, $config);
 
-            return $provider->setIssuer((string) $config['issuer']);
-        });
+                return $provider->setIssuer((string) $config['issuer']);
+            });
+        }
     }
 }

@@ -91,6 +91,28 @@ return [
             'scopes' => env('AUTH_OIDC_SCOPES'),
         ],
 
+        'keycloak' => [
+            'class' => App\Login\Providers\OidcLogin::class,
+            'label' => 'Keycloak',
+            'enabled' => env('AUTH_KEYCLOAK_ENABLED', false),
+            'allowed_domains' => env('AUTH_KEYCLOAK_ALLOWED_DOMAINS'),
+            'allowed_users' => env('AUTH_KEYCLOAK_ALLOWED_USERS'),
+            'allowed_groups' => env('AUTH_KEYCLOAK_ALLOWED_GROUPS'),
+            'groups_claim' => env('AUTH_KEYCLOAK_GROUPS_CLAIM', 'groups'),
+            'scopes' => env('AUTH_KEYCLOAK_SCOPES'),
+        ],
+
+        'authentik' => [
+            'class' => App\Login\Providers\OidcLogin::class,
+            'label' => 'authentik',
+            'enabled' => env('AUTH_AUTHENTIK_ENABLED', false),
+            'allowed_domains' => env('AUTH_AUTHENTIK_ALLOWED_DOMAINS'),
+            'allowed_users' => env('AUTH_AUTHENTIK_ALLOWED_USERS'),
+            'allowed_groups' => env('AUTH_AUTHENTIK_ALLOWED_GROUPS'),
+            'groups_claim' => 'groups',
+            'scopes' => null,
+        ],
+
     ],
 
 ];

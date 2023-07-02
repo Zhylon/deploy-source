@@ -76,4 +76,18 @@ return [
         'issuer' => env('OIDC_ISSUER'),
     ],
 
+    'keycloak' => [
+        'client_id' => env('KEYCLOAK_CLIENT_ID'),
+        'client_secret' => env('KEYCLOAK_CLIENT_SECRET'),
+        'redirect' => env('KEYCLOAK_REDIRECT_URI', '/login/callback/keycloak'),
+        'issuer' => env('KEYCLOAK_BASE_URL') ? rtrim(env('KEYCLOAK_BASE_URL'), '/').'/realms/'.env('KEYCLOAK_REALM', 'master') : null,
+    ],
+
+    'authentik' => [
+        'client_id' => env('AUTHENTIK_CLIENT_ID'),
+        'client_secret' => env('AUTHENTIK_CLIENT_SECRET'),
+        'redirect' => env('AUTHENTIK_REDIRECT_URI', '/login/callback/authentik'),
+        'issuer' => env('AUTHENTIK_BASE_URL') ? rtrim(env('AUTHENTIK_BASE_URL'), '/').'/application/o/'.env('AUTHENTIK_APPLICATION') : null,
+    ],
+
 ];
