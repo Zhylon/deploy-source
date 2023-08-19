@@ -1,0 +1,13 @@
+{
+  "ref": "refs/heads/main",
+  "before": "28e1879d029cb852e4844d9c718537df08844e03",
+  "after": "c3d0be41ecbe669545ee3e94d31ed9a4bc91ee3c",
+  "compare_url": "https://codeberg.example.com/zhylon/deploy-source/compare/28e1879...bffeb74",
+  "commits": [
+    {"id": "c3d0be41ecbe669545ee3e94d31ed9a4bc91ee3c", "message": "Fix the build\n", "author": {"name": "Jane Doe", "email": "jane@example.com", "username": "jane"}}
+  ],
+  "head_commit": null,
+  "repository": {"id": 140, "name": "deploy-source", "full_name": "zhylon/deploy-source", "private": false},
+  "pusher": {"id": 1, "login": "jane", "email": "jane@example.com", "username": "jane"},
+  "sender": {"id": 1, "login": "jane", "email": "jane@example.com", "username": "jane"}
+}

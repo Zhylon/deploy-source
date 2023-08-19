@@ -5,6 +5,7 @@ namespace App\Webhooks;
 use App\Webhooks\Providers\AzureDevOps;
 use App\Webhooks\Providers\Bitbucket;
 use App\Webhooks\Providers\BitbucketServer;
+use App\Webhooks\Providers\Forgejo;
 use App\Webhooks\Providers\Gitea;
 use App\Webhooks\Providers\GitHub;
 use App\Webhooks\Providers\GitLab;
@@ -60,6 +61,11 @@ class WebhookManager extends Manager
     protected function createAzureDevopsDriver(): AzureDevOps
     {
         return new AzureDevOps();
+    }
+
+    protected function createForgejoDriver(): Forgejo
+    {
+        return new Forgejo();
     }
 
     public function getDefaultDriver()

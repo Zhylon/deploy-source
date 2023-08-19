@@ -22,7 +22,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - Sign in with Bitbucket, GitHub, GitLab, Gitea, Forgejo, Microsoft, Google, Keycloak, authentik or
   any other OpenID Connect provider, restricted to the email domains or users you allow
 - Deploy automatically with webhooks from Bitbucket (Cloud and Data Center), GitHub, GitLab, Gitea,
-  Gogs and Azure DevOps
+  Forgejo, Gogs and Azure DevOps
 
 ## Requirements
 
@@ -152,6 +152,12 @@ Create the webhook with the provider `azure-devops`. Then add a subscription of 
 *Project settings → Service hooks* with the trigger "Code pushed" and the printed URL. Azure DevOps does not sign its
 requests. Either enter the printed secret as password of the basic authentication (the username is ignored) or add
 the HTTP header `X-Webhook-Secret:<secret>`. The repository is written as `project/repository`.
+
+### Forgejo and Codeberg
+
+Create the webhook with the provider `forgejo`. Then add a webhook of the type "Forgejo" in *Settings → Webhooks* of
+the repository with the printed URL, the content type `application/json`, the printed secret and the trigger "Push
+events". Forgejo versions before 1.19 only send the headers of Gitea, they are supported as well.
 
 ## Authentication
 

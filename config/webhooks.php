@@ -20,6 +20,7 @@ return [
         'gogs' => 'Gogs',
         'bitbucket-server' => 'Bitbucket Data Center',
         'azure-devops' => 'Azure DevOps',
+        'forgejo' => 'Forgejo',
     ],
 
     /*
