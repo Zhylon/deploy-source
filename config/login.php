@@ -113,6 +113,15 @@ return [
             'scopes' => null,
         ],
 
+        'slack' => [
+            'class' => App\Login\Providers\SlackLogin::class,
+            'label' => 'Slack',
+            'enabled' => env('AUTH_SLACK_ENABLED', false),
+            'allowed_domains' => env('AUTH_SLACK_ALLOWED_DOMAINS'),
+            'allowed_users' => env('AUTH_SLACK_ALLOWED_USERS'),
+            'allowed_teams' => env('AUTH_SLACK_ALLOWED_TEAMS'),
+        ],
+
     ],
 
 ];

@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [3.6.0] - 2023-09-09
+
+### Added
+
+- Slack login restricted to workspaces
+
 ## [3.5.0] - 2023-08-19
 
 ### Added

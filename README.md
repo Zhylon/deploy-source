@@ -19,7 +19,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - Run a predefined script per environment
 - Show the latest commits of a Bitbucket repository and highlight the deployed one
 - Limit deployments to certain weekdays
-- Sign in with Bitbucket, GitHub, GitLab, Gitea, Forgejo, Microsoft, Google, Keycloak, authentik or
+- Sign in with Bitbucket, GitHub, GitLab, Gitea, Forgejo, Microsoft, Google, Slack, Keycloak, authentik or
   any other OpenID Connect provider, restricted to the email domains or users you allow
 - Deploy automatically with webhooks from Bitbucket (Cloud and Data Center), GitHub, GitLab, Gitea,
   Forgejo, Gogs and Azure DevOps
@@ -321,6 +321,21 @@ AUTHENTIK_CLIENT_SECRET=
 AUTHENTIK_BASE_URL=https://id.example.com
 AUTHENTIK_APPLICATION=deploy-source
 AUTHENTIK_REDIRECT_URI="${APP_URL}/login/callback/authentik"
+```
+
+### Slack
+
+Create an app on [api.slack.com/apps](https://api.slack.com/apps) and add the redirect URL
+`https://deploy.example.com/login/callback/slack` as well as the user token scopes `identity.basic`, `identity.email`,
+`identity.team` and `identity.avatar` in *OAuth & Permissions*. The ID of your workspace starts with `T` and is part
+of the URL if you open Slack in the browser. It is required, users of other workspaces are always rejected.
+
+```dotenv
+AUTH_SLACK_ENABLED=true
+AUTH_SLACK_ALLOWED_TEAMS=T0G9PQBBK
+SLACK_CLIENT_ID=
+SLACK_CLIENT_SECRET=
+SLACK_REDIRECT_URI="${APP_URL}/login/callback/slack"
 ```
 
 ## Upgrading
