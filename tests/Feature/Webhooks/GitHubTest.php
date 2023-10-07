@@ -23,11 +23,11 @@ class GitHubTest extends ProviderTestCase
 
         $this->deliver($body, $this->headers($body))->assertStatus(202)->assertJson(['message' => 'Accepted']);
 
-        Queue::assertPushed(fn (\App\Jobs\ProcessWebhookPush $job) => 'Zhylon/deploy-source' === $job->push->repository
-            && 'main' === $job->push->branch
-            && '0d1a26e67d8f5eaf1f6ba5c57fc3c7d91ac0fd1c' === $job->push->commit
-            && 'Fix the build' === $job->push->message
-            && 'Jane Doe <jane@example.com>' === $job->push->author);
+        Queue::assertPushed(fn (\App\Jobs\ProcessWebhookPush $job) => $job->push->repository === 'Zhylon/deploy-source'
+            && $job->push->branch === 'main'
+            && $job->push->commit === '0d1a26e67d8f5eaf1f6ba5c57fc3c7d91ac0fd1c'
+            && $job->push->message === 'Fix the build'
+            && $job->push->author === 'Jane Doe <jane@example.com>');
     }
 
     public function test_an_invalid_or_missing_signature_is_rejected(): void

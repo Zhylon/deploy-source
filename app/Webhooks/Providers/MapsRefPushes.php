@@ -17,7 +17,7 @@ trait MapsRefPushes
         $commit = (string) $request->json('after');
 
         // Tags and deleted branches do not trigger a deployment.
-        if ($this->event($request) !== $this->pushEvent() || ! Str::startsWith($ref, 'refs/heads/') || '' === trim($commit, '0')) {
+        if ($this->event($request) !== $this->pushEvent() || ! Str::startsWith($ref, 'refs/heads/') || trim($commit, '0') === '') {
             return [];
         }
 
@@ -47,6 +47,6 @@ trait MapsRefPushes
 
     private function formatAuthor(string $name, string $email): string
     {
-        return '' === $email ? $name : trim("$name <$email>");
+        return $email === '' ? $name : trim("$name <$email>");
     }
 }

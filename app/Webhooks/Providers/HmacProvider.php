@@ -14,7 +14,7 @@ abstract class HmacProvider implements WebhookProvider
     {
         $given = (string) $request->header($header);
 
-        if ('' === $secret || '' === $given) {
+        if ($secret === '' || $given === '') {
             return false;
         }
 

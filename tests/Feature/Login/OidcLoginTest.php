@@ -32,7 +32,7 @@ class OidcLoginTest extends LoginTestCase
         config(['services.oidc' => ['client_id' => 'client', 'client_secret' => 'secret', 'redirect' => '/callback', 'issuer' => $this->issuer]]);
     }
 
-    protected function fakeIdentityProvider(array $userInfo = [], array $idToken = [], ?string $issuer = null): void
+    protected function fakeIdentityProvider(array $userInfo = [], array $idToken = [], string $issuer = null): void
     {
         $claims = $idToken + ['iss' => $this->issuer, 'aud' => 'client', 'exp' => now()->addMinutes(5)->getTimestamp(), 'sub' => '1234'];
         $jwt = 'e30.'.rtrim(strtr(base64_encode(json_encode($claims)), '+/', '-_'), '=').'.signature';

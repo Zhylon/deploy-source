@@ -20,7 +20,7 @@ class Bitbucket implements WebhookProvider
     {
         $given = $request->query('secret');
 
-        return is_string($given) && '' !== $webhook->secret && hash_equals($webhook->secret, $given);
+        return is_string($given) && $webhook->secret !== '' && hash_equals($webhook->secret, $given);
     }
 
     public function event(Request $request): string
@@ -30,17 +30,17 @@ class Bitbucket implements WebhookProvider
 
     public function isPing(Request $request): bool
     {
-        return 'diagnostics:ping' === $this->event($request);
+        return $this->event($request) === 'diagnostics:ping';
     }
 
     public function toPushes(Request $request): array
     {
-        if ('repo:push' !== $this->event($request)) {
+        if ($this->event($request) !== 'repo:push') {
             return [];
         }
 
         return collect($request->json('push.changes'))
-            ->filter(fn ($change) => 'branch' === data_get($change, 'new.type'))
+            ->filter(fn ($change) => data_get($change, 'new.type') === 'branch')
             ->map(fn ($change) => new PushData(
                 event: 'repo:push',
                 repository: (string) $request->json('repository.full_name'),

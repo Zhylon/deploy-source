@@ -51,7 +51,7 @@ class GitHubLogin extends LoginProvider
     {
         $response = $this->api($user)->get($path);
 
-        return $response->successful() && 'active' === $response->json('state');
+        return $response->successful() && $response->json('state') === 'active';
     }
 
     private function api(SocialiteUser $user): PendingRequest

@@ -77,7 +77,7 @@ abstract class LoginProvider
             $results[] = $restriction($user);
         }
 
-        return [] !== $results && ! in_array(false, $results, true);
+        return $results !== [] && ! in_array(false, $results, true);
     }
 
     protected function driver(): Provider

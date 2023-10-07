@@ -29,7 +29,7 @@ class Deployer
         // Only the first colon separates key and value, so commands may contain colons.
         return collect(explode(';', (string) config($conf)))
             ->map(fn ($item) => explode(':', $item, 2))
-            ->filter(fn ($item) => 2 == count($item))
+            ->filter(fn ($item) => count($item) == 2)
             ->mapWithKeys(fn ($item) => [trim($item[0]) => trim($item[1])]);
     }
 

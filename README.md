@@ -217,9 +217,9 @@ GITLAB_HOST=https://gitlab.com
 GITLAB_REDIRECT_URI="${APP_URL}/login/callback/gitlab"
 ```
 
-### Microsoft (Azure AD)
+### Microsoft Entra ID (Azure AD)
 
-Register an application in *Azure Active Directory → App registrations* for "Accounts in this organizational directory
+Register an application in *Microsoft Entra ID → App registrations* for "Accounts in this organizational directory
 only" with the web redirect URI `https://deploy.example.com/login/callback/microsoft` and the delegated permission
 `User.Read`.
 

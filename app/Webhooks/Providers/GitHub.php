@@ -28,6 +28,6 @@ class GitHub extends HmacProvider
 
     public function isPing(Request $request): bool
     {
-        return 'ping' === $this->event($request);
+        return $this->event($request) === 'ping';
     }
 }

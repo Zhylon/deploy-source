@@ -8,8 +8,8 @@ use Illuminate\Support\Str;
 use Laravel\Socialite\Two\User as SocialiteUser;
 
 /**
- * Azure AD with a single tenant. The user principal name is used as email address, it can
- * only contain domains that were verified by the tenant.
+ * Microsoft Entra ID (formerly Azure AD) with a single tenant. The user principal name is used
+ * as email address, it can only contain domains that were verified by the tenant.
  */
 class MicrosoftLogin extends LoginProvider
 {

@@ -67,7 +67,7 @@ class BitbucketLoginTest extends LoginTestCase
     public function test_other_users_are_rejected_and_logged(): void
     {
         Log::shouldReceive('channel')->once()->with('logins')->andReturnSelf();
-        Log::shouldReceive('warning')->once()->withArgs(fn ($message, $context) => 'jane@example.com.evil.test' === $context['email']);
+        Log::shouldReceive('warning')->once()->withArgs(fn ($message, $context) => $context['email'] === 'jane@example.com.evil.test');
         $this->fakeIdentity('jane@example.com.evil.test');
 
         $this->assertLoginRejected();
