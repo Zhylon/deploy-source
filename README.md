@@ -110,8 +110,11 @@ php artisan queue:work
 ### Bitbucket
 
 Create the webhook with the provider `bitbucket`. Then add it in *Repository settings → Webhooks* with the
-trigger "Repository push". Bitbucket does not sign its requests, so append the secret to the URL:
-`https://deploy.example.com/webhooks/bitbucket/1?secret=<secret>`.
+printed URL, the printed secret and the trigger "Repository push".
+
+Webhooks that were created before Bitbucket Cloud supported secrets still work with the secret in the URL. This is
+deprecated and will be removed in the next major version: enter the secret in the repository settings and remove
+`?secret=<secret>` from the URL.
 
 ### GitHub
 

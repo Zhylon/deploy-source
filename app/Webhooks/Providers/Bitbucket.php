@@ -3,21 +3,24 @@
 namespace App\Webhooks\Providers;
 
 use App\Models\Webhook;
-use App\Webhooks\Contracts\WebhookProvider;
 use App\Webhooks\PushData;
 use Illuminate\Http\Request;
 
 /**
  * Bitbucket Cloud.
  *
- * Bitbucket Cloud does not sign its webhooks, the secret is part of the URL.
- *
+ * @see https://support.atlassian.com/bitbucket-cloud/docs/manage-webhooks/#Secure-webhooks
  * @see https://support.atlassian.com/bitbucket-cloud/docs/event-payloads/
  */
-class Bitbucket implements WebhookProvider
+class Bitbucket extends HmacProvider
 {
     public function verify(Request $request, Webhook $webhook): bool
     {
+        if ($request->hasHeader('X-Hub-Signature')) {
+            return $this->verifySignature($request, $webhook->secret, 'X-Hub-Signature', 'sha256', 'sha256=');
+        }
+
+        // Deprecated: webhooks from the time before Bitbucket Cloud supported secrets.
         $given = $request->query('secret');
 
         return is_string($given) && $webhook->secret !== '' && hash_equals($webhook->secret, $given);
