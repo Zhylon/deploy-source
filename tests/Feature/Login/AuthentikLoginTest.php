@@ -16,7 +16,7 @@ class AuthentikLoginTest extends OidcLoginTest
     /**
      * The issuer of authentik ends with a slash.
      */
-    protected function fakeIdentityProvider(array $userInfo = [], array $idToken = [], string $issuer = null): void
+    protected function fakeIdentityProvider(array $userInfo = [], array $idToken = [], ?string $issuer = null): void
     {
         parent::fakeIdentityProvider($userInfo, $idToken + ['iss' => $this->issuer.'/'], $issuer ?? $this->issuer.'/');
     }
