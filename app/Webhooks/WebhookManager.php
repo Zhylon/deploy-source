@@ -6,6 +6,7 @@ use App\Webhooks\Providers\AzureDevOps;
 use App\Webhooks\Providers\Bitbucket;
 use App\Webhooks\Providers\BitbucketServer;
 use App\Webhooks\Providers\Forgejo;
+use App\Webhooks\Providers\Generic;
 use App\Webhooks\Providers\Gitea;
 use App\Webhooks\Providers\GitHub;
 use App\Webhooks\Providers\GitLab;
@@ -66,6 +67,11 @@ class WebhookManager extends Manager
     protected function createForgejoDriver(): Forgejo
     {
         return new Forgejo();
+    }
+
+    protected function createGenericDriver(): Generic
+    {
+        return new Generic();
     }
 
     public function getDefaultDriver()

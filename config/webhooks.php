@@ -21,6 +21,7 @@ return [
         'bitbucket-server' => 'Bitbucket Data Center',
         'azure-devops' => 'Azure DevOps',
         'forgejo' => 'Forgejo',
+        'generic' => 'Generic',
     ],
 
     /*
@@ -35,6 +36,26 @@ return [
 
     'github' => [
         'allow_sha1' => env('WEBHOOK_GITHUB_ALLOW_SHA1', false),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Generic Webhooks
+    |--------------------------------------------------------------------------
+    |
+    | For services without an own driver that sign the raw body with a shared
+    | secret. The paths use dot notation to find the values in the JSON body.
+    | Supported algorithms: "sha1", "sha256", "sha512"
+    |
+    */
+
+    'generic' => [
+        'header' => env('WEBHOOK_GENERIC_HEADER', 'X-Signature'),
+        'algorithm' => env('WEBHOOK_GENERIC_ALGORITHM', 'sha256'),
+        'prefix' => env('WEBHOOK_GENERIC_PREFIX', ''),
+        'repository' => env('WEBHOOK_GENERIC_REPOSITORY_PATH', 'repository.full_name'),
+        'branch' => env('WEBHOOK_GENERIC_BRANCH_PATH', 'ref'),
+        'commit' => env('WEBHOOK_GENERIC_COMMIT_PATH', 'after'),
     ],
 
 ];

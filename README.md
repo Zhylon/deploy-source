@@ -22,14 +22,15 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - Sign in with Bitbucket, GitHub, GitLab, Gitea, Forgejo, Microsoft, Google, Slack, Keycloak, authentik or
   any other OpenID Connect provider, restricted to the email domains or users you allow
 - Deploy automatically with webhooks from Bitbucket (Cloud and Data Center), GitHub, GitLab, Gitea,
-  Forgejo, Gogs and Azure DevOps
+  Forgejo, Gogs, Azure DevOps
+  and every other service that signs its requests
 
 ## Requirements
 
 - PHP 8.1, 8.2 or 8.3
 - Laravel 10 (installed by Composer)
 - A database supported by Laravel (SQLite is sufficient)
-- Node.js 16 or 18 to build the assets
+- Node.js 18 or 20 to build the assets
 
 ## Installation
 
@@ -161,6 +162,21 @@ the HTTP header `X-Webhook-Secret:<secret>`. The repository is written as `proje
 Create the webhook with the provider `forgejo`. Then add a webhook of the type "Forgejo" in *Settings → Webhooks* of
 the repository with the printed URL, the content type `application/json`, the printed secret and the trigger "Push
 events". Forgejo versions before 1.19 only send the headers of Gitea, they are supported as well.
+
+### Generic webhooks
+
+Create the webhook with the provider `generic` for services without an own driver. The service has to send a JSON body
+and a header with the hexadecimal HMAC of the raw body, calculated with the printed secret. The settings apply to all
+generic webhooks:
+
+| Variable                          | Default                | Description                                        |
+|-----------------------------------|------------------------|----------------------------------------------------|
+| `WEBHOOK_GENERIC_HEADER`          | `X-Signature`          | Header with the signature                          |
+| `WEBHOOK_GENERIC_ALGORITHM`       | `sha256`               | `sha1`, `sha256` or `sha512`                       |
+| `WEBHOOK_GENERIC_PREFIX`          |                        | Text in front of the signature, e.g. `sha256=`     |
+| `WEBHOOK_GENERIC_REPOSITORY_PATH` | `repository.full_name` | Path of the repository in the body                 |
+| `WEBHOOK_GENERIC_BRANCH_PATH`     | `ref`                  | Path of the branch, `refs/heads/` is removed       |
+| `WEBHOOK_GENERIC_COMMIT_PATH`     | `after`                | Path of the commit hash                            |
 
 ## Authentication
 
