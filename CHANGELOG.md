@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [3.9.1] - 2024-03-09
+
+### Changed
+
+- Update dependencies
+
 ## [3.9.0] - 2024-02-17
 
 ### Added
