@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Login;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class GoogleLoginTest extends LoginTestCase
 {
     protected string $provider = 'google';
@@ -34,7 +36,7 @@ class GoogleLoginTest extends LoginTestCase
         $this->assertLoginAccepted();
     }
 
-    /** @dataProvider rejectedIdentities */
+    #[DataProvider('rejectedIdentities')]
     public function test_other_users_are_rejected(string $email, array $raw): void
     {
         $this->fakeIdentity($email, $raw);

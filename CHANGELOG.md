@@ -7,6 +7,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Upgrade to Laravel 11 and PHPUnit 11
+
+### Removed
+
+- Support for PHP 8.1
+
 ## [3.9.1] - 2024-03-09
 
 ### Changed

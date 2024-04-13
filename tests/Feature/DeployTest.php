@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Http;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class DeployTest extends TestCase
@@ -47,7 +48,7 @@ class DeployTest extends TestCase
         $this->signIn()->post('/', ['environment' => 'staging'])->assertSessionHasErrors('deploy');
     }
 
-    /** @dataProvider invalidEnvironments */
+    #[DataProvider('invalidEnvironments')]
     public function test_invalid_environments_are_rejected($environment): void
     {
         $this->expectNoScript();

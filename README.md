@@ -27,8 +27,8 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 
 ## Requirements
 
-- PHP 8.1, 8.2 or 8.3
-- Laravel 10 (installed by Composer)
+- PHP 8.2 or 8.3
+- Laravel 11 (installed by Composer)
 - A database supported by Laravel (SQLite is sufficient)
 - Node.js 18 or 20 to build the assets
 
@@ -362,6 +362,12 @@ SLACK_REDIRECT_URI="${APP_URL}/login/callback/slack"
 See the [changelog](CHANGELOG.md). Update the code, run `composer install --no-dev`,
 `npm ci && npm run build`, `php artisan migrate --force` and compare your `.env`
 file with `.env.example`.
+
+### From 3.x to 4.0
+
+- PHP 8.2 is required, support for PHP 8.1 was removed.
+- The application uses Laravel 11. If you changed the code, follow the
+  [upgrade guide](https://laravel.com/docs/11.x/upgrade).
 
 ### From 2.x to 3.0
 
