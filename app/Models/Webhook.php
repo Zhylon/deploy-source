@@ -25,10 +25,16 @@ class Webhook extends Model
 
     protected $hidden = ['secret'];
 
-    protected $casts = [
-        'secret' => 'encrypted',
-        'active' => 'boolean',
-    ];
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'secret' => 'encrypted',
+            'active' => 'boolean',
+        ];
+    }
 
     protected $attributes = [
         'active' => true,

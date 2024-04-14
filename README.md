@@ -113,10 +113,6 @@ php artisan queue:work
 Create the webhook with the provider `bitbucket`. Then add it in *Repository settings → Webhooks* with the
 printed URL, the printed secret and the trigger "Repository push".
 
-Webhooks that were created before Bitbucket Cloud supported secrets still work with the secret in the URL. This is
-deprecated and will be removed in the next major version: enter the secret in the repository settings and remove
-`?secret=<secret>` from the URL.
-
 ### GitHub
 
 Create the webhook with the provider `github`. Then add it in *Settings → Webhooks* of the repository:
@@ -367,7 +363,12 @@ file with `.env.example`.
 
 - PHP 8.2 is required, support for PHP 8.1 was removed.
 - The application uses Laravel 11. If you changed the code, follow the
-  [upgrade guide](https://laravel.com/docs/11.x/upgrade).
+  [upgrade guide](https://laravel.com/docs/11.x/upgrade). The application uses the new slim structure, middleware and
+  routing are configured in `bootstrap/app.php`.
+- Rename the following variables in your `.env`: `CACHE_DRIVER` to `CACHE_STORE`, `DATABASE_URL` to `DB_URL`.
+- Bitbucket Cloud webhooks with the secret in the URL are rejected. Enter the secret in the repository settings and
+  remove `?secret=<secret>` from the URL.
+- The unused API route `/api/user` and Laravel Sanctum were removed. The table `personal_access_tokens` can be dropped.
 
 ### From 2.x to 3.0
 

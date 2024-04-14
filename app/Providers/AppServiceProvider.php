@@ -4,8 +4,12 @@ namespace App\Providers;
 
 use App\Login\OidcProvider;
 use App\Webhooks\WebhookManager;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Socialite\Facades\Socialite;
+use SocialiteProviders\Gitea\GiteaExtendSocialite;
+use SocialiteProviders\Manager\SocialiteWasCalled;
+use SocialiteProviders\Microsoft\MicrosoftExtendSocialite;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -22,6 +26,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Event::listen(SocialiteWasCalled::class, [GiteaExtendSocialite::class, 'handle']);
+        Event::listen(SocialiteWasCalled::class, [MicrosoftExtendSocialite::class, 'handle']);
+
         // Socialite does not support OpenID Connect Discovery out of the box.
         foreach (['oidc', 'keycloak', 'authentik'] as $name) {
             Socialite::extend($name, function () use ($name) {

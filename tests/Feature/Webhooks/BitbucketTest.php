@@ -33,31 +33,22 @@ class BitbucketTest extends ProviderTestCase
         Queue::assertNothingPushed();
     }
 
-    public function test_a_push_with_the_secret_in_the_url_is_accepted(): void
+    public function test_the_secret_in_the_url_is_not_sufficient(): void
     {
-        $this->deliver($this->fixture('push'), ['X-Event-Key' => 'repo:push'], '?secret=secret')->assertStatus(202);
-
-        $this->assertPushed('709d658dc5b6d6afcd46049c2f332ee3f515a67d');
-    }
-
-    public function test_a_wrong_or_missing_secret_is_rejected(): void
-    {
-        foreach (['?secret=wrong', '?secret=', '?secret[]=secret', ''] as $query) {
-            $this->deliver($this->fixture('push'), ['X-Event-Key' => 'repo:push'], $query)->assertForbidden();
-        }
+        $this->deliver($this->fixture('push'), ['X-Event-Key' => 'repo:push'], '?secret=secret')->assertForbidden();
 
         Queue::assertNothingPushed();
     }
 
     public function test_unknown_events_are_ignored(): void
     {
-        $this->deliver($this->fixture('push'), ['X-Event-Key' => 'repo:fork'], '?secret=secret')->assertStatus(202)->assertJson(['message' => 'Ignored']);
+        $this->deliver($this->fixture('push'), ['X-Event-Key' => 'repo:fork'] + $this->sign($this->fixture('push')))->assertStatus(202)->assertJson(['message' => 'Ignored']);
 
         Queue::assertNothingPushed();
     }
 
     public function test_a_ping_is_answered(): void
     {
-        $this->deliver('{}', ['X-Event-Key' => 'diagnostics:ping'], '?secret=secret')->assertOk()->assertJson(['message' => 'pong']);
+        $this->deliver('{}', ['X-Event-Key' => 'diagnostics:ping'] + $this->sign('{}'))->assertOk()->assertJson(['message' => 'pong']);
     }
 }

@@ -7,13 +7,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [4.0.0] - 2024-04-14
+
 ### Changed
 
 - Upgrade to Laravel 11 and PHPUnit 11
+- Adopt the slim application structure of Laravel 11
 
 ### Removed
 
 - Support for PHP 8.1
+- Bitbucket Cloud webhooks with the secret in the URL
+- The unused API route `/api/user` and Laravel Sanctum
 
 ## [3.9.1] - 2024-03-09
 

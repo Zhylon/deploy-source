@@ -16,14 +16,7 @@ class Bitbucket extends HmacProvider
 {
     public function verify(Request $request, Webhook $webhook): bool
     {
-        if ($request->hasHeader('X-Hub-Signature')) {
-            return $this->verifySignature($request, $webhook->secret, 'X-Hub-Signature', 'sha256', 'sha256=');
-        }
-
-        // Deprecated: webhooks from the time before Bitbucket Cloud supported secrets.
-        $given = $request->query('secret');
-
-        return is_string($given) && $webhook->secret !== '' && hash_equals($webhook->secret, $given);
+        return $this->verifySignature($request, $webhook->secret, 'X-Hub-Signature', 'sha256', 'sha256=');
     }
 
     public function event(Request $request): string
