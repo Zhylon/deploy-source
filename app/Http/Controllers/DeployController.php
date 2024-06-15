@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\DeployRequest;
+use App\Login\LoginSession;
 use App\Support\Deployer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -25,7 +26,14 @@ class DeployController
 
     public function deploy(DeployRequest $request): RedirectResponse
     {
-        $bool = Deployer::deploy($request->get('environment'));
+        $environment = $request->get('environment');
+        if (Deployer::isCritical($environment) && ! LoginSession::isConfirmed($request)) {
+            redirect()->setIntendedUrl(route('index', ['environment' => $environment]));
+
+            return redirect()->route('login.confirm');
+        }
+
+        $bool = Deployer::deploy($environment);
         if ($bool) {
             return redirect()->route('index')->withInput()->with('success', __('Deploy Job executed'));
         }

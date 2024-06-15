@@ -42,6 +42,8 @@ abstract class TestCase extends BaseTestCase
 
     protected function signIn(string $email = 'jane@example.com'): self
     {
+        $this->withSession(['login.at' => now()->getTimestamp(), 'login.provider' => 'bitbucket']);
+
         return $this->actingAs(User::firstWhere('email', $email) ?? User::factory()->create(['name' => 'Jane Doe', 'email' => $email]));
     }
 

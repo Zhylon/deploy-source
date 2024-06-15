@@ -24,6 +24,11 @@ class CreditsArePresentTest extends TestCase
         $this->assertCredits($this->signIn()->get('/')->assertOk()->getContent());
     }
 
+    public function test_the_confirmation_page_shows_the_credits(): void
+    {
+        $this->assertCredits($this->signIn()->get('/login/confirm')->assertOk()->getContent());
+    }
+
     public function test_the_error_pages_show_the_credits(): void
     {
         $this->assertCredits($this->get('/does-not-exist')->assertNotFound()->getContent());

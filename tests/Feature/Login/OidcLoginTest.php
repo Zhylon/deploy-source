@@ -81,6 +81,8 @@ class OidcLoginTest extends LoginTestCase
         $this->assertStringStartsWith('https://id.example.com/authorize?client_id=client', $location);
         $this->assertStringContainsString('scope=openid+profile+email', $location);
         $this->assertStringContainsString('code_challenge_method=S256', $location);
+        $this->assertStringNotContainsString('prompt=', $location);
+        $this->assertStringContainsString('prompt=login', $this->get("/login/redirect/$this->provider?confirm=1")->headers->get('Location'));
     }
 
     public function test_allowed_users_can_sign_in(): void

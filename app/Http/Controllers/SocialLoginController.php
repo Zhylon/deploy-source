@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Login\LoginProvider;
 use App\Login\LoginProviders;
+use App\Login\LoginSession;
 use App\Login\UserResolver;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -27,12 +28,12 @@ class SocialLoginController
         return view('login', ['providers' => $this->providers->enabled()]);
     }
 
-    public function redirect(string $provider): Response
+    public function redirect(Request $request, string $provider): Response
     {
         $provider = $this->provider($provider);
 
         try {
-            return $provider->redirect();
+            return $provider->redirect($request->boolean('confirm'));
         } catch (Throwable $exception) {
             // The configuration of the identity provider could not be discovered.
             report($exception);
@@ -67,9 +68,21 @@ class SocialLoginController
 
         Auth::login($users->resolve($provider->name(), $identity));
         $request->session()->regenerate();
+        LoginSession::start($request, $provider->name());
         Log::channel('logins')->info('Login succeeded', $context);
 
         return redirect()->intended(route('index'));
+    }
+
+    /**
+     * Ask the user to sign in again before a critical action.
+     */
+    public function confirm(Request $request): View|RedirectResponse
+    {
+        $provider = $this->providers->find(LoginSession::provider($request));
+
+        // The provider was disabled in the meantime.
+        return $provider ? view('confirm', ['provider' => $provider]) : $this->failed(__('The login failed. Please try again.'));
     }
 
     public function logout(Request $request): RedirectResponse

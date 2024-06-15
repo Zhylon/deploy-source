@@ -16,6 +16,21 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Session Lifetime
+    |--------------------------------------------------------------------------
+    |
+    | Users have to sign in again after the maximum lifetime (in minutes), even
+    | if they are active, 0 disables the limit. Critical actions require that
+    | the last login is not older than the confirmation timeout (in minutes).
+    |
+    */
+
+    'session_max_lifetime' => env('AUTH_SESSION_MAX_LIFETIME', 720),
+
+    'confirmation_timeout' => env('AUTH_CONFIRMATION_TIMEOUT', 15),
+
+    /*
+    |--------------------------------------------------------------------------
     | Login Providers
     |--------------------------------------------------------------------------
     |

@@ -93,7 +93,7 @@
                             <label for="environment">Environment</label>
                             <select class="custom-select d-block w-100" name="environment" id="environment" required>
                                 @foreach($sources as $key => $source)
-                                    <option value="{{ $key }}" {{ old('environment') == $key ? 'selected' : '' }}>{{ $source }}</option>
+                                    <option value="{{ $key }}" {{ old('environment', request('environment')) == $key ? 'selected' : '' }}>{{ $source }}</option>
                                 @endforeach
                             </select>
                         </div>

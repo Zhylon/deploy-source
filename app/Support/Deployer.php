@@ -33,6 +33,14 @@ class Deployer
             ->mapWithKeys(fn ($item) => [trim($item[0]) => trim($item[1])]);
     }
 
+    /**
+     * Critical actions require a recent login.
+     */
+    public static function isCritical(string $action): bool
+    {
+        return in_array($action, array_map('trim', explode(',', (string) config('deployment.critical_actions'))), true);
+    }
+
     public static function deploy(string $env): bool
     {
         $script = self::getScripts()->get($env);

@@ -20,6 +20,11 @@ class MicrosoftLogin extends LoginProvider
         return $this->list('allowed_groups') ? ['openid'] : [];
     }
 
+    protected function confirmationParameters(): array
+    {
+        return ['prompt' => 'login'];
+    }
+
     /**
      * Everybody can create a tenant with arbitrary users, so multi-tenant endpoints are rejected.
      */

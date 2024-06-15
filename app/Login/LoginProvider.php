@@ -31,11 +31,14 @@ abstract class LoginProvider
         return $this->config['label'];
     }
 
-    public function redirect(): Response
+    /**
+     * @param  bool  $confirm  Whether a signed in user has to confirm the identity
+     */
+    public function redirect(bool $confirm = false): Response
     {
         $driver = $this->driver();
         if ($driver instanceof AbstractProvider) {
-            $driver->scopes($this->scopes())->with($this->parameters());
+            $driver->scopes($this->scopes())->with($this->parameters() + ($confirm ? $this->confirmationParameters() : []));
         }
 
         return $driver->redirect();
@@ -101,6 +104,16 @@ abstract class LoginProvider
      * @return array<string, string>
      */
     protected function parameters(): array
+    {
+        return [];
+    }
+
+    /**
+     * Parameters that force the provider to ask for the credentials again, if it supports that.
+     *
+     * @return array<string, string>
+     */
+    protected function confirmationParameters(): array
     {
         return [];
     }

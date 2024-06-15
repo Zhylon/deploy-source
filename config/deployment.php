@@ -19,6 +19,7 @@ return [
         'pagelen' => env('DEPLOY_BITBUCKET_PAGELEN', 6),
     ],
     'scripts' => env('DEPLOY_SCRIPTS'),
+    'critical_actions' => env('DEPLOY_CRITICAL_ACTIONS'),
     'script_timeout' => env('DEPLOY_SCRIPT_TIMEOUT', 300), // in seconds
     'refresh_page' => env('DEPLOY_REFRESH_PAGE', 600), // in seconds
 ];

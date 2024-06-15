@@ -19,11 +19,11 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - Run a predefined script per environment
 - Show the latest commits of a Bitbucket repository and highlight the deployed one
 - Limit deployments to certain weekdays
+- Require a recent login for critical actions
 - Sign in with Bitbucket, GitHub, GitLab, Gitea, Forgejo, Microsoft, Google, Slack, Keycloak, authentik or
   any other OpenID Connect provider, restricted to the email domains or users you allow
 - Deploy automatically with webhooks from Bitbucket (Cloud and Data Center), GitHub, GitLab, Gitea,
-  Forgejo, Gogs, Azure DevOps
-  and every other service that signs its requests
+  Forgejo, Gogs, Azure DevOps and every other service that signs its requests
 
 ## Requirements
 
@@ -55,10 +55,15 @@ Point the document root of your web server to the `public` directory and configu
 |----------|-------------|---------|
 | `DEPLOY_SOURCES` | Environments shown in the UI: `key:Label;key:Label` | `null:Select Environment` |
 | `DEPLOY_SCRIPTS` | Command per environment: `key:command;key:command` | |
+| `DEPLOY_CRITICAL_ACTIONS` | Keys that require a recent login, separated by commas, e.g. `production` | |
 | `DEPLOY_SCRIPT_TIMEOUT` | Maximum runtime of a script in seconds | `300` |
 | `DEPLOY_LIMITATION` | Weekdays on which users may deploy | `mon,tue,wed,thu,fri,sat,sun` |
 | `WEBHOOK_GITHUB_ALLOW_SHA1` | Accept the SHA-1 signature of old GitHub Enterprise servers | `false` |
 | `AUTH_REQUIRE_APPROVAL` | New users have to be approved with `php artisan user:approve <email>` | `false` |
+| `AUTH_SESSION_MAX_LIFETIME` | Users have to sign in again after this many minutes, even if they are active | `720` |
+| `AUTH_CONFIRMATION_TIMEOUT` | Maximum age of the login in minutes to execute a critical action | `15` |
+| `SESSION_LIFETIME` | Users are signed out after this many minutes without activity | `120` |
+| `SESSION_SECURE_COOKIE` | Set it to `true` to send the session cookie only over HTTPS | |
 | `AUTH_<PROVIDER>_ENABLED` | Show the provider on the login page | see `.env.example` |
 | `AUTH_<PROVIDER>_ALLOWED_DOMAINS` | Email domains that may sign in with the provider | |
 | `AUTH_<PROVIDER>_ALLOWED_USERS` | Email addresses that may always sign in with the provider | |
@@ -88,6 +93,10 @@ DEPLOY_LIMITATION=mon,tue,wed,thu
 
 Open the application, sign in, select an environment and press "Update Environment". The output of the
 script is written to `storage/logs/scripts-*.log`.
+
+Scripts listed in `DEPLOY_CRITICAL_ACTIONS` can only be executed shortly after a login. If the login is older than
+`AUTH_CONFIRMATION_TIMEOUT`, you have to sign in with your provider again. Microsoft and OpenID Connect providers are
+instructed to ask for the credentials, other providers may confirm an existing session without a password.
 
 ## Webhooks
 

@@ -7,6 +7,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [4.1.0] - 2024-06-15
+
+### Added
+
+- Maximum lifetime of sessions
+- Critical actions require a recent login (`DEPLOY_CRITICAL_ACTIONS`)
+
+### Security
+
+- Encrypt sessions in new installations
+
 ## [4.0.0] - 2024-04-14
 
 ### Changed

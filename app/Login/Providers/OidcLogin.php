@@ -13,6 +13,11 @@ class OidcLogin extends LoginProvider
         return array_filter(explode(' ', (string) ($this->config['scopes'] ?? '')));
     }
 
+    protected function confirmationParameters(): array
+    {
+        return ['prompt' => 'login'];
+    }
+
     protected function hasVerifiedEmail(SocialiteUser $user): bool
     {
         return filter_var($user->getRaw()['email_verified'] ?? false, FILTER_VALIDATE_BOOLEAN);
