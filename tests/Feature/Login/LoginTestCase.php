@@ -29,7 +29,7 @@ abstract class LoginTestCase extends TestCase
      */
     protected function fakeIdentity(string $email = 'jane@example.com', array $raw = [], array $claims = []): SocialiteUser
     {
-        $user = (new ManagerUser())
+        $user = (new ManagerUser)
             ->setRaw($raw)
             ->map(['id' => '1234', 'nickname' => 'jane', 'name' => 'Jane Doe', 'email' => $email])
             ->setToken('token');

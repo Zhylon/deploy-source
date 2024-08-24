@@ -7,6 +7,4 @@ use App\Login\LoginProvider;
 /**
  * Socialite only returns the confirmed primary address of a Bitbucket account.
  */
-class BitbucketLogin extends LoginProvider
-{
-}
+class BitbucketLogin extends LoginProvider {}

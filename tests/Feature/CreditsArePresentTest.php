@@ -34,7 +34,7 @@ class CreditsArePresentTest extends TestCase
         $this->assertCredits($this->get('/does-not-exist')->assertNotFound()->getContent());
 
         foreach ([403, 419, 500, 503] as $code) {
-            $this->assertCredits(view("errors.$code", ['exception' => new Exception()])->render());
+            $this->assertCredits(view("errors.$code", ['exception' => new Exception])->render());
         }
     }
 }

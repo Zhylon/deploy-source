@@ -11,7 +11,7 @@ class LoginProviders
      */
     public function enabled(): Collection
     {
-        $providers = new Collection();
+        $providers = new Collection;
 
         foreach (config('login.providers') as $name => $config) {
             if (filter_var($config['enabled'], FILTER_VALIDATE_BOOLEAN)) {

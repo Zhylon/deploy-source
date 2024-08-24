@@ -84,7 +84,7 @@ class BitbucketLoginTest extends LoginTestCase
     public function test_a_failed_login_returns_to_the_login_page(): void
     {
         $driver = Mockery::mock(Provider::class);
-        $driver->shouldReceive('user')->andThrow(new InvalidStateException());
+        $driver->shouldReceive('user')->andThrow(new InvalidStateException);
         Socialite::shouldReceive('driver')->andReturn($driver);
 
         $this->assertLoginRejected();

@@ -36,7 +36,7 @@ abstract class TestCase extends BaseTestCase
      */
     protected function fakeHttp(array $responses): void
     {
-        Http::swap(new Factory());
+        Http::swap(new Factory);
         Http::fake($responses + ['*' => Http::response([], 404)]);
     }
 

@@ -19,9 +19,7 @@ use Throwable;
  */
 class SocialLoginController
 {
-    public function __construct(private LoginProviders $providers)
-    {
-    }
+    public function __construct(private LoginProviders $providers) {}
 
     public function login(): View
     {

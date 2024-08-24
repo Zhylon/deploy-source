@@ -31,47 +31,47 @@ class WebhookManager extends Manager
 
     protected function createBitbucketDriver(): Bitbucket
     {
-        return new Bitbucket();
+        return new Bitbucket;
     }
 
     protected function createGithubDriver(): GitHub
     {
-        return new GitHub();
+        return new GitHub;
     }
 
     protected function createGitlabDriver(): GitLab
     {
-        return new GitLab();
+        return new GitLab;
     }
 
     protected function createGiteaDriver(): Gitea
     {
-        return new Gitea();
+        return new Gitea;
     }
 
     protected function createGogsDriver(): Gogs
     {
-        return new Gogs();
+        return new Gogs;
     }
 
     protected function createBitbucketServerDriver(): BitbucketServer
     {
-        return new BitbucketServer();
+        return new BitbucketServer;
     }
 
     protected function createAzureDevopsDriver(): AzureDevOps
     {
-        return new AzureDevOps();
+        return new AzureDevOps;
     }
 
     protected function createForgejoDriver(): Forgejo
     {
-        return new Forgejo();
+        return new Forgejo;
     }
 
     protected function createGenericDriver(): Generic
     {
-        return new Generic();
+        return new Generic;
     }
 
     public function getDefaultDriver()

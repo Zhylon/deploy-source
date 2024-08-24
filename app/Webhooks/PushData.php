@@ -14,6 +14,5 @@ class PushData
         public readonly string $commit = '',
         public readonly string $message = '',
         public readonly string $author = '',
-    ) {
-    }
+    ) {}
 }
