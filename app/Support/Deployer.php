@@ -71,6 +71,11 @@ class Deployer
         return $process->isSuccessful();
     }
 
+    public static function logo(): string
+    {
+        return asset((string) config('deployment.app_logo'));
+    }
+
     public static function currentPage(): int
     {
         if (is_numeric(request()->get('page'))) {

@@ -2,7 +2,7 @@
 
 return [
     'sources' => env('DEPLOY_SOURCES', 'null:Select Environment'),
-    'app_logo' => env('DEPLOY_LOGO', 'https://via.placeholder.com/72x72'),
+    'app_logo' => env('DEPLOY_LOGO') ?: 'images/logo.svg',
     'remote_version_url' => env('DEPLOY_REMOTE_VERSION_URL'),
     'cache' => [ // in seconds
         'remote_version' => env('DEPLOY_CACHE_REMOTE_VERSION', 100),

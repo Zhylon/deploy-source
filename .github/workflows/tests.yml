@@ -54,3 +54,6 @@ jobs:
 
       - name: Build assets
         run: npm run build
+
+      - name: Search for assets of foreign hosts
+        run: .github/scripts/check-assets.sh

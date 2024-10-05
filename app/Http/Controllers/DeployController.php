@@ -50,8 +50,8 @@ class DeployController
             'short_name' => config('app.name'),
             'icons' => [
                 [
-                    'src' => 'images/icon-192x192.png',
-                    'sizes' => '192x192',
+                    'src' => Deployer::logo(),
+                    'sizes' => 'any',
                 ],
             ],
             'start_url' => './?homescreen=1',

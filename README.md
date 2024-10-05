@@ -18,6 +18,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 
 - Run a predefined script per environment
 - Show the latest commits of a Bitbucket repository and highlight the deployed one
+- Responsive interface with light and dark mode
 - Limit deployments to certain weekdays
 - Require a recent login for critical actions
 - Sign in with Bitbucket, GitHub, GitLab, Gitea, Forgejo, Microsoft, Google, Slack, Keycloak, authentik or
@@ -68,7 +69,7 @@ Point the document root of your web server to the `public` directory and configu
 | `AUTH_<PROVIDER>_ALLOWED_DOMAINS` | Email domains that may sign in with the provider | |
 | `AUTH_<PROVIDER>_ALLOWED_USERS` | Email addresses that may always sign in with the provider | |
 | `DEPLOY_ALLOWED_USERS` | Old name of `AUTH_BITBUCKET_ALLOWED_DOMAINS`, still supported | |
-| `DEPLOY_LOGO` | URL of the logo | |
+| `DEPLOY_LOGO` | Path of your logo in the `public` directory | `images/logo.svg` |
 | `DEPLOY_LOGGING_CHANNEL` | Log channel for executed scripts | `scripts` |
 | `DEPLOY_REFRESH_PAGE` | Reload the page after this many seconds | `600` |
 | `DEPLOY_REMOTE_VERSION_URL` | URL returning the deployed commit as JSON: `{"commit": "abc1234"}` | |
