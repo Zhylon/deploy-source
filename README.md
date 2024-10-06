@@ -400,6 +400,12 @@ file with `.env.example`.
 If you discover a security vulnerability within this project, please send an e-mail to Tobias Maxham via
 [security@zhylon.net](mailto:security@zhylon.net). All security vulnerabilities will be promptly addressed.
 
+### Content Security Policy
+
+The application only loads its own scripts, styles, fonts and images. The policy is sent by the middleware
+`App\Http\Middleware\ContentSecurityPolicy`, inline scripts and styles need its nonce: `{{ Vite::cspNonce() }}`.
+A custom logo has to be stored in the `public` directory.
+
 ## Support
 
 - Built with ❤ by [Zhylon Systems](https://zhylon-systems.de)

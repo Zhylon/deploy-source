@@ -16,6 +16,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - Bootstrap 4, jQuery and Popper from a CDN
 
+### Security
+
+- Send a strict Content Security Policy
+
 ## [4.1.1] - 2024-08-24
 
 ### Changed

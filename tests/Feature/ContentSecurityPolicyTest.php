@@ -1,0 +1,45 @@
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Testing\TestResponse;
+use Tests\TestCase;
+
+class ContentSecurityPolicyTest extends TestCase
+{
+    private function assertPolicy(TestResponse $response): void
+    {
+        $policy = (string) $response->headers->get('Content-Security-Policy');
+
+        $this->assertStringContainsString("default-src 'self'", $policy);
+        $this->assertStringNotContainsString('http', $policy);
+        $this->assertStringNotContainsString('unsafe', $policy);
+        $this->assertSame(1, preg_match("/script-src 'self' 'nonce-(\w+)'/", $policy, $matches));
+
+        // Every inline script and style must have the nonce, style attributes are always blocked.
+        preg_match_all('/<(?:script|style)\b[^>]*>/', $response->getContent(), $tags);
+        foreach ($tags[0] as $tag) {
+            $this->assertStringContainsString("nonce=\"$matches[1]\"", $tag);
+        }
+        $this->assertDoesNotMatchRegularExpression('/<[^>]+\s(style|on\w+)=/', $response->getContent());
+    }
+
+    public function test_the_pages_comply_with_the_policy(): void
+    {
+        $this->assertPolicy($this->get('/login')->assertOk());
+        $this->assertPolicy($this->get('/does-not-exist')->assertNotFound());
+
+        $this->signIn();
+        foreach (['/', '/login/confirm'] as $url) {
+            $this->assertPolicy($this->get($url)->assertOk());
+        }
+    }
+
+    public function test_the_nonce_changes_with_every_request(): void
+    {
+        $this->assertNotSame(
+            $this->get('/login')->headers->get('Content-Security-Policy'),
+            $this->get('/login')->headers->get('Content-Security-Policy')
+        );
+    }
+}

@@ -12,7 +12,7 @@
     <title>{{ $title }} - {{ config('app.name') }}</title>
     <link rel="icon" href="{{ asset('images/logo.svg') }}" type="image/svg+xml">
     <link rel="manifest" href="{{ route('manifest') }}">
-    <script>
+    <script nonce="{{ Vite::cspNonce() }}">
         (() => {
             const theme = localStorage.getItem('theme') ?? 'auto';
             const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
