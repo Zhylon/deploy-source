@@ -30,6 +30,14 @@ abstract class LoginProvider
     }
 
     /**
+     * The name of an icon of Bootstrap Icons.
+     */
+    public function icon(): string
+    {
+        return $this->config['icon'] ?? 'box-arrow-in-right';
+    }
+
+    /**
      * @param  bool  $confirm  Whether a signed in user has to confirm the identity
      */
     public function redirect(bool $confirm = false): Response

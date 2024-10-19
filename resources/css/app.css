@@ -8,3 +8,7 @@
 button[type="submit"]:disabled {
     cursor: progress;
 }
+
+.login-card {
+    max-width: 28rem;
+}

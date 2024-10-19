@@ -45,6 +45,7 @@ return [
         'bitbucket' => [
             'class' => App\Login\Providers\BitbucketLogin::class,
             'label' => 'Bitbucket',
+            'icon' => 'bucket',
             'enabled' => env('AUTH_BITBUCKET_ENABLED', true),
             'allowed_domains' => env('AUTH_BITBUCKET_ALLOWED_DOMAINS', env('DEPLOY_ALLOWED_USERS')),
             'allowed_users' => env('AUTH_BITBUCKET_ALLOWED_USERS'),
@@ -53,6 +54,7 @@ return [
         'github' => [
             'class' => App\Login\Providers\GitHubLogin::class,
             'label' => 'GitHub',
+            'icon' => 'github',
             'enabled' => env('AUTH_GITHUB_ENABLED', false),
             'allowed_domains' => env('AUTH_GITHUB_ALLOWED_DOMAINS'),
             'allowed_users' => env('AUTH_GITHUB_ALLOWED_USERS'),
@@ -63,6 +65,7 @@ return [
         'gitlab' => [
             'class' => App\Login\Providers\GitLabLogin::class,
             'label' => 'GitLab',
+            'icon' => 'gitlab',
             'enabled' => env('AUTH_GITLAB_ENABLED', false),
             'allowed_domains' => env('AUTH_GITLAB_ALLOWED_DOMAINS'),
             'allowed_users' => env('AUTH_GITLAB_ALLOWED_USERS'),
@@ -72,6 +75,7 @@ return [
         'microsoft' => [
             'class' => App\Login\Providers\MicrosoftLogin::class,
             'label' => 'Microsoft',
+            'icon' => 'microsoft',
             'enabled' => env('AUTH_MICROSOFT_ENABLED', false),
             'allowed_domains' => env('AUTH_MICROSOFT_ALLOWED_DOMAINS'),
             'allowed_users' => env('AUTH_MICROSOFT_ALLOWED_USERS'),
@@ -81,6 +85,7 @@ return [
         'google' => [
             'class' => App\Login\Providers\GoogleLogin::class,
             'label' => 'Google',
+            'icon' => 'google',
             'enabled' => env('AUTH_GOOGLE_ENABLED', false),
             'allowed_domains' => env('AUTH_GOOGLE_ALLOWED_DOMAINS'),
             'allowed_users' => env('AUTH_GOOGLE_ALLOWED_USERS'),
@@ -89,6 +94,7 @@ return [
         'gitea' => [
             'class' => App\Login\Providers\GiteaLogin::class,
             'label' => env('AUTH_GITEA_LABEL', 'Gitea'),
+            'icon' => 'git',
             'enabled' => env('AUTH_GITEA_ENABLED', false),
             'allowed_domains' => env('AUTH_GITEA_ALLOWED_DOMAINS'),
             'allowed_users' => env('AUTH_GITEA_ALLOWED_USERS'),
@@ -98,6 +104,7 @@ return [
         'oidc' => [
             'class' => App\Login\Providers\OidcLogin::class,
             'label' => env('AUTH_OIDC_LABEL', 'Single Sign-On'),
+            'icon' => 'shield-lock',
             'enabled' => env('AUTH_OIDC_ENABLED', false),
             'allowed_domains' => env('AUTH_OIDC_ALLOWED_DOMAINS'),
             'allowed_users' => env('AUTH_OIDC_ALLOWED_USERS'),
@@ -109,6 +116,7 @@ return [
         'keycloak' => [
             'class' => App\Login\Providers\OidcLogin::class,
             'label' => 'Keycloak',
+            'icon' => 'shield-lock',
             'enabled' => env('AUTH_KEYCLOAK_ENABLED', false),
             'allowed_domains' => env('AUTH_KEYCLOAK_ALLOWED_DOMAINS'),
             'allowed_users' => env('AUTH_KEYCLOAK_ALLOWED_USERS'),
@@ -120,6 +128,7 @@ return [
         'authentik' => [
             'class' => App\Login\Providers\OidcLogin::class,
             'label' => 'authentik',
+            'icon' => 'shield-lock',
             'enabled' => env('AUTH_AUTHENTIK_ENABLED', false),
             'allowed_domains' => env('AUTH_AUTHENTIK_ALLOWED_DOMAINS'),
             'allowed_users' => env('AUTH_AUTHENTIK_ALLOWED_USERS'),
@@ -131,6 +140,7 @@ return [
         'slack' => [
             'class' => App\Login\Providers\SlackLogin::class,
             'label' => 'Slack',
+            'icon' => 'slack',
             'enabled' => env('AUTH_SLACK_ENABLED', false),
             'allowed_domains' => env('AUTH_SLACK_ALLOWED_DOMAINS'),
             'allowed_users' => env('AUTH_SLACK_ALLOWED_USERS'),

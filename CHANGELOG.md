@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - New layout with Bootstrap 5.3, responsive navigation, toasts and dark mode
 - All assets are served by the application itself, the default logo is a local file
+- New login page with a button for every enabled provider
 
 ### Removed
 

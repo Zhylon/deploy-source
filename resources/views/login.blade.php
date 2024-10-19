@@ -1,11 +1,9 @@
-<x-layout :title="__('Login')">
-    <div class="py-5 text-center">
-        <h2>{{ config('app.name') }}</h2>
-
+<x-layout :title="__('Login')" class="d-flex align-items-center justify-content-center">
+    <x-login-card :title="config('app.name')" :text="__('Sign in to deploy your sources.')">
         @forelse($providers as $provider)
-            <a class="btn btn-primary btn-lg mt-3" href="{{ route('login.redirect', $provider->name()) }}">{{ __('Sign in with :provider', ['provider' => $provider->label()]) }}</a><br>
+            <x-login-button :provider="$provider" />
         @empty
-            <p class="lead">{{ __('No login provider is enabled.') }}</p>
+            <p class="text-body-secondary mb-0">{{ __('No login provider is enabled.') }}</p>
         @endforelse
-    </div>
+    </x-login-card>
 </x-layout>
