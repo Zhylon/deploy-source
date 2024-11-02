@@ -16,12 +16,17 @@ class DeployController
 {
     public function index(): View
     {
-        $currentPage = Deployer::currentPage();
-        $commits = Deployer::getCommits();
-        $prodCommit = Deployer::getRemoteVersion();
-        $sources = Deployer::getSources();
+        return view('deploy', [
+            'actions' => Deployer::getActions(),
+            'canDeploy' => Deployer::canDeploy(),
+            'commits' => $this->formatCommits(),
+            'currentPage' => Deployer::currentPage(),
+        ]);
+    }
 
-        return view('deploy', compact('commits', 'currentPage', 'sources', 'prodCommit'));
+    public function commits(): JsonResponse
+    {
+        return response()->json(['data' => $this->formatCommits()]);
     }
 
     public function deploy(DeployRequest $request): RedirectResponse
@@ -57,5 +62,23 @@ class DeployController
             'start_url' => './?homescreen=1',
             'display' => 'standalone',
         ]);
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function formatCommits(): array
+    {
+        $deployed = Deployer::getRemoteVersion();
+
+        return Deployer::getCommits()->map(fn ($commit) => [
+            'sha' => $commit->hash,
+            'message' => trim($commit->message),
+            'author' => $commit->author->user->display_name ?? $commit->author->raw,
+            'date' => $commit->date,
+            'url' => $commit->links->html->href,
+            'merge' => count($commit->parents) > 1,
+            'deployed' => $deployed !== '' && str_starts_with($commit->hash, $deployed),
+        ])->values()->all();
     }
 }

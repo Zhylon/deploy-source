@@ -19,5 +19,6 @@ Route::post('/webhooks/{provider}/{webhook}', [WebhookController::class, 'handle
 Route::middleware(['auth', 'session.fresh', 'approved'])->group(function () {
     Route::get('/login/confirm', [SocialLoginController::class, 'confirm'])->name('login.confirm');
     Route::get('/', [DeployController::class, 'index'])->name('index');
+    Route::get('/commits', [DeployController::class, 'commits'])->name('commits');
     Route::post('/', [DeployController::class, 'deploy'])->name('deploy');
 });

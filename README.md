@@ -56,6 +56,8 @@ Point the document root of your web server to the `public` directory and configu
 |----------|-------------|---------|
 | `DEPLOY_SOURCES` | Environments shown in the UI: `key:Label;key:Label` | `null:Select Environment` |
 | `DEPLOY_SCRIPTS` | Command per environment: `key:command;key:command` | |
+| `DEPLOY_DESCRIPTIONS` | Description per environment: `key:Text;key:Text` | |
+| `DEPLOY_VIEW` | Initial view of the actions: `cards`, `list` or `compact` | `cards` |
 | `DEPLOY_CRITICAL_ACTIONS` | Keys that require a recent login, separated by commas, e.g. `production` | |
 | `DEPLOY_SCRIPT_TIMEOUT` | Maximum runtime of a script in seconds | `300` |
 | `DEPLOY_LIMITATION` | Weekdays on which users may deploy | `mon,tue,wed,thu,fri,sat,sun` |
@@ -71,7 +73,7 @@ Point the document root of your web server to the `public` directory and configu
 | `DEPLOY_ALLOWED_USERS` | Old name of `AUTH_BITBUCKET_ALLOWED_DOMAINS`, still supported | |
 | `DEPLOY_LOGO` | Path of your logo in the `public` directory | `images/logo.svg` |
 | `DEPLOY_LOGGING_CHANNEL` | Log channel for executed scripts | `scripts` |
-| `DEPLOY_REFRESH_PAGE` | Reload the page after this many seconds | `600` |
+| `DEPLOY_REFRESH_PAGE` | Reload the commits after this many seconds, `0` disables it | `600` |
 | `DEPLOY_REMOTE_VERSION_URL` | URL returning the deployed commit as JSON: `{"commit": "abc1234"}` | |
 | `DEPLOY_CACHE_REMOTE_VERSION` | Cache lifetime of the deployed commit in seconds | `100` |
 | `DEPLOY_CACHE_COMMITS` | Cache lifetime of the commit list in seconds | `30` |
@@ -87,12 +89,14 @@ Example:
 ```dotenv
 DEPLOY_SOURCES="null:Select Environment;staging:Staging;production:Production"
 DEPLOY_SCRIPTS="staging:/var/www/staging/deploy.sh;production:/var/www/production/deploy.sh"
+DEPLOY_DESCRIPTIONS="staging:Latest version for testing;production:Public website"
 DEPLOY_LIMITATION=mon,tue,wed,thu
 ```
 
 ## Usage
 
-Open the application, sign in, select an environment and press "Update Environment". The output of the
+Open the application, sign in, and press "Deploy" next to an environment. The actions can be
+shown as cards, as a list or as a compact dropdown, your browser remembers the selected view. The output of the
 script is written to `storage/logs/scripts-*.log`.
 
 Scripts listed in `DEPLOY_CRITICAL_ACTIONS` can only be executed shortly after a login. If the login is older than

@@ -1,21 +1,16 @@
 import '../css/app.css';
 import { Toast } from 'bootstrap';
+import { createApp } from 'vue';
+import './forms';
 import './theme';
+import ActionList from './components/ActionList.vue';
+import CommitList from './components/CommitList.vue';
 
 document.querySelectorAll('.toast').forEach((element) => Toast.getOrCreateInstance(element).show());
 
-/**
- * Deployments may take a while, so prevent that a form is submitted twice.
- */
-document.addEventListener('submit', (event) => {
-    event.target.querySelectorAll('button[type=submit]').forEach((button) => {
-        button.disabled = true;
-    });
-});
+const components = { ActionList, CommitList };
 
-// The browser restores the page from its cache after the back button.
-window.addEventListener('pageshow', () => {
-    document.querySelectorAll('button[type=submit]:disabled').forEach((button) => {
-        button.disabled = false;
-    });
+// <x-vue name="ActionList" :props="[...]" /> renders the placeholder of a component.
+document.querySelectorAll('[data-vue]').forEach((element) => {
+    createApp(components[element.dataset.vue], JSON.parse(element.dataset.props)).mount(element);
 });

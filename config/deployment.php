@@ -2,6 +2,8 @@
 
 return [
     'sources' => env('DEPLOY_SOURCES', 'null:Select Environment'),
+    'descriptions' => env('DEPLOY_DESCRIPTIONS'),
+    'view' => env('DEPLOY_VIEW', 'cards'), // cards, list or compact
     'app_logo' => env('DEPLOY_LOGO') ?: 'images/logo.svg',
     'remote_version_url' => env('DEPLOY_REMOTE_VERSION_URL'),
     'cache' => [ // in seconds

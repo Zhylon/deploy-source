@@ -24,6 +24,28 @@ class Deployer
         return self::getArrayFromConfig('deployment.scripts');
     }
 
+    /**
+     * The environments that have a script, prepared for the user interface.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public static function getActions(): array
+    {
+        $scripts = self::getScripts();
+        $descriptions = self::getArrayFromConfig('deployment.descriptions');
+
+        return self::getSources()
+            ->filter(fn ($label, $key) => $scripts->has($key))
+            ->map(fn ($label, $key) => [
+                'key' => (string) $key,
+                'label' => $label,
+                'description' => $descriptions->get($key, ''),
+                'critical' => self::isCritical((string) $key),
+            ])
+            ->values()
+            ->all();
+    }
+
     private static function getArrayFromConfig($conf): Collection
     {
         // Only the first colon separates key and value, so commands may contain colons.

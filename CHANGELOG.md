@@ -7,11 +7,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Descriptions for the actions (`DEPLOY_DESCRIPTIONS`)
+
 ### Changed
 
 - New layout with Bootstrap 5.3, responsive navigation, toasts and dark mode
 - All assets are served by the application itself, the default logo is a local file
 - New login page with a button for every enabled provider
+- New deploy page: actions as cards, list or compact dropdown
+- Reload the commits in the background instead of the whole page
 
 ### Removed
 
