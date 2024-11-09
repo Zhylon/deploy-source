@@ -1,5 +1,6 @@
 <script setup>
 import { ref, watch } from 'vue';
+import ConfirmDialog from './ConfirmDialog.vue';
 
 const props = defineProps({
     actions: { type: Array, required: true },
@@ -13,6 +14,30 @@ const views = { cards: 'grid', list: 'list-ul', compact: 'menu-button-wide' };
 const saved = localStorage.getItem('action-view') ?? props.defaultView;
 const view = ref(saved in views ? saved : 'cards');
 const environment = ref(props.actions.some((action) => action.key === props.selected) ? props.selected : '');
+
+const dialog = ref(null);
+const pending = ref(null);
+let confirmed = false;
+
+/**
+ * Critical actions are submitted again after the user has confirmed the dialog.
+ */
+function submit(event) {
+    const key = event.submitter?.name === 'environment' ? event.submitter.value : environment.value;
+    const action = props.actions.find((item) => item.key === key);
+
+    if (action?.critical && !confirmed) {
+        event.preventDefault();
+        pending.value = { action, form: event.target, submitter: event.submitter };
+        dialog.value.show();
+    }
+}
+
+function confirm() {
+    confirmed = true;
+    pending.value.form.requestSubmit(pending.value.submitter);
+    confirmed = false;
+}
 
 watch(view, (value) => localStorage.setItem('action-view', value));
 </script>
@@ -32,7 +57,7 @@ watch(view, (value) => localStorage.setItem('action-view', value));
 
     <p v-if="actions.length === 0" class="text-body-secondary">There is no action configured.</p>
 
-    <form v-else method="post" :action="url">
+    <form v-else method="post" :action="url" @submit="submit">
         <input type="hidden" name="_token" :value="token">
 
         <div v-if="view === 'cards'" class="row row-cols-1 row-cols-sm-2 g-3">
@@ -67,4 +92,8 @@ watch(view, (value) => localStorage.setItem('action-view', value));
             <button type="submit" class="btn btn-primary">Deploy</button>
         </div>
     </form>
+
+    <ConfirmDialog ref="dialog" :title="`Deploy ${pending?.action.label}?`" button="Deploy" @confirm="confirm">
+        This action is critical. Do you really want to execute <strong>{{ pending?.action.label }}</strong>?
+    </ConfirmDialog>
 </template>

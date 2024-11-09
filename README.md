@@ -58,7 +58,7 @@ Point the document root of your web server to the `public` directory and configu
 | `DEPLOY_SCRIPTS` | Command per environment: `key:command;key:command` | |
 | `DEPLOY_DESCRIPTIONS` | Description per environment: `key:Text;key:Text` | |
 | `DEPLOY_VIEW` | Initial view of the actions: `cards`, `list` or `compact` | `cards` |
-| `DEPLOY_CRITICAL_ACTIONS` | Keys that require a recent login, separated by commas, e.g. `production` | |
+| `DEPLOY_CRITICAL_ACTIONS` | Keys that require a confirmation and a recent login, separated by commas, e.g. `production` | |
 | `DEPLOY_SCRIPT_TIMEOUT` | Maximum runtime of a script in seconds | `300` |
 | `DEPLOY_LIMITATION` | Weekdays on which users may deploy | `mon,tue,wed,thu,fri,sat,sun` |
 | `WEBHOOK_GITHUB_ALLOW_SHA1` | Accept the SHA-1 signature of old GitHub Enterprise servers | `false` |
@@ -99,7 +99,8 @@ Open the application, sign in, and press "Deploy" next to an environment. The ac
 shown as cards, as a list or as a compact dropdown, your browser remembers the selected view. The output of the
 script is written to `storage/logs/scripts-*.log`.
 
-Scripts listed in `DEPLOY_CRITICAL_ACTIONS` can only be executed shortly after a login. If the login is older than
+Scripts listed in `DEPLOY_CRITICAL_ACTIONS` have to be confirmed in a dialog and can only be executed shortly after a
+login. If the login is older than
 `AUTH_CONFIRMATION_TIMEOUT`, you have to sign in with your provider again. Microsoft and OpenID Connect providers are
 instructed to ask for the credentials, other providers may confirm an existing session without a password.
 
