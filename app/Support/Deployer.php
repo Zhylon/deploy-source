@@ -2,12 +2,17 @@
 
 namespace App\Support;
 
+use App\Enums\ExecutionStatus;
+use App\Models\Execution;
+use App\Models\Webhook;
 use Exception;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Symfony\Component\Process\Exception\ProcessTimedOutException;
 
 /**
  * @author Tobias Maxham <git@zhylon.net>
@@ -70,27 +75,40 @@ class Deployer
             return false;
         }
 
-        return self::executeScript($script);
+        return self::executeScript($env, $script, ['user_id' => Auth::id()]);
     }
 
     /**
      * Execute a configured script on behalf of a webhook. The weekday limitation only applies to users.
      */
-    public static function runAction(string $action): bool
+    public static function runAction(string $action, ?Webhook $webhook = null): bool
     {
         $script = self::getScripts()->get($action);
 
-        return $script && self::executeScript($script);
+        return $script && self::executeScript($action, $script, ['webhook_id' => $webhook?->id]);
     }
 
-    private static function executeScript(string $script): bool
+    /**
+     * @param  array<string, int|string|null>  $trigger
+     */
+    private static function executeScript(string $action, string $script, array $trigger): bool
     {
-        $process = app(ScriptRunner::class)->run($script);
+        $execution = Execution::create(['action' => $action, 'status' => ExecutionStatus::Running, 'started_at' => now()] + $trigger);
+        $successful = false;
 
-        Log::channel(config('deployment.logging_channel'))
-            ->info("Executed Script ... $script ... returned: ".trim($process->getOutput().$process->getErrorOutput()));
+        try {
+            $process = app(ScriptRunner::class)->run($script);
+            $successful = $process->isSuccessful();
 
-        return $process->isSuccessful();
+            Log::channel(config('deployment.logging_channel'))
+                ->info("Executed Script ... $script ... returned: ".trim($process->getOutput().$process->getErrorOutput()));
+        } catch (ProcessTimedOutException $exception) {
+            Log::channel(config('deployment.logging_channel'))->error($exception->getMessage());
+        } finally {
+            $execution->finish($successful);
+        }
+
+        return $successful;
     }
 
     public static function logo(): string

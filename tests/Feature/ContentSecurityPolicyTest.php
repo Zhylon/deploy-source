@@ -30,7 +30,7 @@ class ContentSecurityPolicyTest extends TestCase
         $this->assertPolicy($this->get('/does-not-exist')->assertNotFound());
 
         $this->signIn();
-        foreach (['/', '/login/confirm'] as $url) {
+        foreach (['/', '/history', '/login/confirm'] as $url) {
             $this->assertPolicy($this->get($url)->assertOk());
         }
     }

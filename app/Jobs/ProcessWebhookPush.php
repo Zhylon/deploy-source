@@ -42,6 +42,6 @@ class ProcessWebhookPush implements ShouldQueue
             'commit' => $this->push->commit,
         ]);
 
-        Deployer::runAction($this->webhook->action);
+        Deployer::runAction($this->webhook->action, $this->webhook);
     }
 }

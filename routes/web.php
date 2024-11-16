@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DeployController;
+use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\SocialLoginController;
 use App\Http\Controllers\WebhookController;
 use Illuminate\Support\Facades\Route;
@@ -20,5 +21,6 @@ Route::middleware(['auth', 'session.fresh', 'approved'])->group(function () {
     Route::get('/login/confirm', [SocialLoginController::class, 'confirm'])->name('login.confirm');
     Route::get('/', [DeployController::class, 'index'])->name('index');
     Route::get('/commits', [DeployController::class, 'commits'])->name('commits');
+    Route::get('/history', HistoryController::class)->name('history');
     Route::post('/', [DeployController::class, 'deploy'])->name('deploy');
 });

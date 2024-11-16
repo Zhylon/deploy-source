@@ -18,6 +18,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 
 - Run a predefined script per environment
 - Show the latest commits of a Bitbucket repository and highlight the deployed one
+- See who executed which script and whether it was successful
 - Responsive interface with light and dark mode
 - Limit deployments to certain weekdays
 - Require a recent login for critical actions
@@ -96,7 +97,8 @@ DEPLOY_LIMITATION=mon,tue,wed,thu
 ## Usage
 
 Open the application, sign in, and press "Deploy" next to an environment. The actions can be
-shown as cards, as a list or as a compact dropdown, your browser remembers the selected view. The output of the
+shown as cards, as a list or as a compact dropdown, your browser remembers the selected view. The page "History"
+shows all executions. The output of the
 script is written to `storage/logs/scripts-*.log`.
 
 Scripts listed in `DEPLOY_CRITICAL_ACTIONS` have to be confirmed in a dialog and can only be executed shortly after a

@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - Descriptions for the actions (`DEPLOY_DESCRIPTIONS`)
 - Confirmation dialog for critical actions
+- Execution history
 
 ### Changed
 
@@ -23,6 +24,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Removed
 
 - Bootstrap 4, jQuery and Popper from a CDN
+
+### Fixed
+
+- Show an error message instead of an error page if a script exceeds its time limit
 
 ### Security
 

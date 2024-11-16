@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Login\OidcProvider;
 use App\Webhooks\WebhookManager;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Socialite\Facades\Socialite;
@@ -28,6 +29,8 @@ class AppServiceProvider extends ServiceProvider
     {
         Event::listen(SocialiteWasCalled::class, [GiteaExtendSocialite::class, 'handle']);
         Event::listen(SocialiteWasCalled::class, [MicrosoftExtendSocialite::class, 'handle']);
+
+        Paginator::useBootstrapFive();
 
         // Socialite does not support OpenID Connect Discovery out of the box.
         foreach (['oidc', 'keycloak', 'authentik'] as $name) {
