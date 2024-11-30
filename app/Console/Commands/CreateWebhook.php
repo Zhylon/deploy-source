@@ -6,7 +6,6 @@ use App\Models\Webhook;
 use App\Support\Deployer;
 use App\Webhooks\WebhookManager;
 use Illuminate\Console\Command;
-use Illuminate\Support\Str;
 
 class CreateWebhook extends Command
 {
@@ -43,7 +42,7 @@ class CreateWebhook extends Command
             'name' => $this->option('name') ?: "$provider $action",
             'repository' => $this->option('repository'),
             'branch' => $this->option('branch'),
-            'secret' => $this->option('secret') ?: Str::random(40),
+            'secret' => $this->option('secret') ?: Webhook::generateSecret(),
         ]);
 
         $this->info('Webhook created.');

@@ -18,6 +18,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 
 - Run a predefined script per environment
 - Show the latest commits of a Bitbucket repository and highlight the deployed one
+- Manage webhooks and inspect their latest deliveries
 - See who executed which script and whether it was successful
 - Responsive interface with light and dark mode
 - Limit deployments to certain weekdays
@@ -108,14 +109,17 @@ instructed to ask for the credentials, other providers may confirm an existing s
 
 ## Webhooks
 
-Webhooks are stored in the database. Create one with the key of a script from `DEPLOY_SCRIPTS`:
+Create a webhook on the page "Webhooks" of the application. It shows the URL and the generated secret for the settings
+of your repository provider. The secret is only shown once, generate a new one if you lost it. The page of a webhook
+also lists the latest deliveries and why nothing happened: requests with an invalid signature are "rejected", events
+and branches that do not match the settings are "ignored".
+
+The repository and the branch are optional and support wildcards such as `release/*`. You can also create a webhook on
+the command line with the key of a script from `DEPLOY_SCRIPTS`:
 
 ```bash
 php artisan webhook:create <provider> staging --repository=zhylon/deploy-source --branch=main
 ```
-
-The command prints the URL and the generated secret for the settings of your repository provider.
-`--repository` and `--branch` are optional and support wildcards such as `release/*`.
 
 Pushes are processed by the queue. With the default `QUEUE_CONNECTION=sync` the script runs before the
 webhook is answered, which exceeds the time limit of most providers. Use the `database` connection for

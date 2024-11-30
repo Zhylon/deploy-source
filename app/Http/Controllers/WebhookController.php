@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\DeliveryStatus;
 use App\Jobs\ProcessWebhookPush;
 use App\Models\Webhook;
 use App\Webhooks\WebhookManager;
@@ -21,19 +22,29 @@ class WebhookController
         $driver = $manager->driver($provider);
 
         if (! $driver->verify($request, $webhook)) {
+            // Nothing of an unverified request is stored.
+            $webhook->recordDelivery(DeliveryStatus::Rejected);
+
             return response()->json(['message' => 'Invalid signature'], 403);
         }
 
+        $event = $driver->event($request);
         if ($driver->isPing($request)) {
+            $webhook->recordDelivery(DeliveryStatus::Ping, $event);
+
             return response()->json(['message' => 'pong']);
         }
 
         // One delivery triggers the action once, even if several matching branches were pushed.
-        $push = collect($driver->toPushes($request))->first(fn ($push) => $webhook->matches($push));
+        $pushes = collect($driver->toPushes($request));
+        $push = $pushes->first(fn ($push) => $webhook->matches($push));
         if (! $push) {
+            $webhook->recordDelivery(DeliveryStatus::Ignored, $event, $pushes->first());
+
             return response()->json(['message' => 'Ignored'], 202);
         }
 
+        $webhook->recordDelivery(DeliveryStatus::Accepted, $event, $push);
         ProcessWebhookPush::dispatch($webhook, $push);
 
         return response()->json(['message' => 'Accepted'], 202);

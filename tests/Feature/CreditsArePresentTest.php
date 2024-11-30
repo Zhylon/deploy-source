@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Webhook;
 use Exception;
 use Tests\TestCase;
 
@@ -27,6 +28,15 @@ class CreditsArePresentTest extends TestCase
     public function test_the_history_shows_the_credits(): void
     {
         $this->assertCredits($this->signIn()->get('/history')->assertOk()->getContent());
+    }
+
+    public function test_the_webhook_settings_show_the_credits(): void
+    {
+        $webhook = Webhook::factory()->create();
+
+        foreach (['', '/create', "/$webhook->id"] as $page) {
+            $this->assertCredits($this->signIn()->get('/settings/webhooks'.$page)->assertOk()->getContent());
+        }
     }
 
     public function test_the_confirmation_page_shows_the_credits(): void

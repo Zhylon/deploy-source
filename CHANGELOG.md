@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Descriptions for the actions (`DEPLOY_DESCRIPTIONS`)
 - Confirmation dialog for critical actions
 - Execution history
+- Manage webhooks in the user interface, including their latest deliveries
 
 ### Changed
 

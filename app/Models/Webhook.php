@@ -2,9 +2,12 @@
 
 namespace App\Models;
 
+use App\Enums\DeliveryStatus;
 use App\Webhooks\PushData;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Str;
 
 /**
@@ -16,10 +19,13 @@ use Illuminate\Support\Str;
  * @property string|null $branch
  * @property string $action
  * @property bool $active
+ * @property WebhookDelivery|null $latestDelivery
  */
 class Webhook extends Model
 {
     use HasFactory;
+
+    private const KEEP_DELIVERIES = 50;
 
     protected $fillable = ['provider', 'name', 'secret', 'repository', 'branch', 'action', 'active'];
 
@@ -53,5 +59,45 @@ class Webhook extends Model
     public function url(): string
     {
         return route('webhooks.handle', ['provider' => $this->provider, 'webhook' => $this->id]);
+    }
+
+    public static function generateSecret(): string
+    {
+        return Str::random(40);
+    }
+
+    /**
+     * @return HasMany<WebhookDelivery>
+     */
+    public function deliveries(): HasMany
+    {
+        return $this->hasMany(WebhookDelivery::class);
+    }
+
+    /**
+     * @return HasOne<WebhookDelivery>
+     */
+    public function latestDelivery(): HasOne
+    {
+        return $this->hasOne(WebhookDelivery::class)->latestOfMany();
+    }
+
+    /**
+     * Only the latest deliveries are kept, they help to find problems with the configuration.
+     */
+    public function recordDelivery(DeliveryStatus $status, ?string $event = null, ?PushData $push = null): void
+    {
+        $this->deliveries()->create([
+            'status' => $status,
+            'event' => Str::limit((string) $event, 250),
+            'repository' => Str::limit((string) $push?->repository, 250),
+            'branch' => Str::limit((string) $push?->branch, 250),
+            'commit' => Str::limit((string) $push?->commit, 250),
+        ]);
+
+        $oldest = $this->deliveries()->latest('id')->skip(self::KEEP_DELIVERIES)->value('id');
+        if ($oldest) {
+            $this->deliveries()->where('id', '<=', $oldest)->delete();
+        }
     }
 }

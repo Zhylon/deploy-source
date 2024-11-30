@@ -5,6 +5,7 @@ import './forms';
 import './theme';
 import ActionList from './components/ActionList.vue';
 import CommitList from './components/CommitList.vue';
+import ConfirmForms from './components/ConfirmForms.vue';
 
 document.querySelectorAll('.toast').forEach((element) => Toast.getOrCreateInstance(element).show());
 
@@ -14,3 +15,8 @@ const components = { ActionList, CommitList };
 document.querySelectorAll('[data-vue]').forEach((element) => {
     createApp(components[element.dataset.vue], JSON.parse(element.dataset.props)).mount(element);
 });
+
+// Ask before forms with the attribute "data-confirm" are submitted.
+if (document.querySelector('form[data-confirm]')) {
+    createApp(ConfirmForms).mount(document.body.appendChild(document.createElement('div')));
+}

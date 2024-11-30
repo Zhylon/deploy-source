@@ -32,6 +32,7 @@
                 @auth
                     <x-nav-item route="index" icon="rocket-takeoff">{{ __('Deploy') }}</x-nav-item>
                     <x-nav-item route="history" icon="clock-history">{{ __('History') }}</x-nav-item>
+                    <x-nav-item route="webhooks.index" active="webhooks.*" icon="broadcast">{{ __('Webhooks') }}</x-nav-item>
                 @endauth
             </ul>
             <div class="d-flex flex-wrap align-items-center gap-3 my-2 my-md-0">
