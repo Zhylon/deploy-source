@@ -380,6 +380,17 @@ See the [changelog](CHANGELOG.md). Update the code, run `composer install --no-d
 `npm ci && npm run build`, `php artisan migrate --force` and compare your `.env`
 file with `.env.example`.
 
+### From 4.x to 5.0
+
+- The user interface was rebuilt with Bootstrap 5.3 and Vue 3. Build the assets: `npm ci && npm run build`.
+- Run `php artisan migrate`, the execution history and the webhook deliveries are stored in new tables.
+- `DEPLOY_LOGO` is the path of a file in the `public` directory. Logos on other hosts are blocked by the new Content
+  Security Policy.
+- `DEPLOY_REFRESH_PAGE` only reloads the commits instead of the whole page.
+- Changed views have to be adapted to the new layout component `<x-layout>`. Inline scripts and styles need the nonce
+  of the Content Security Policy.
+- All settings of the actions in the `.env` file stay the same.
+
 ### From 3.x to 4.0
 
 - PHP 8.2 is required, support for PHP 8.1 was removed.

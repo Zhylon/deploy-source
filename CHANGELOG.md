@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [5.0.0] - 2024-12-14
+
 ### Added
 
 - Descriptions for the actions (`DEPLOY_DESCRIPTIONS`)
@@ -25,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Removed
 
 - Bootstrap 4, jQuery and Popper from a CDN
+- Old views, unused translations and the empty favicon
 
 ### Fixed
 
