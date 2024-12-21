@@ -67,7 +67,7 @@ class Webhook extends Model
     }
 
     /**
-     * @return HasMany<WebhookDelivery>
+     * @return HasMany<WebhookDelivery, $this>
      */
     public function deliveries(): HasMany
     {
@@ -75,7 +75,7 @@ class Webhook extends Model
     }
 
     /**
-     * @return HasOne<WebhookDelivery>
+     * @return HasOne<WebhookDelivery, $this>
      */
     public function latestDelivery(): HasOne
     {

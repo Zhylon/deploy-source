@@ -35,7 +35,7 @@ class Execution extends Model
     }
 
     /**
-     * @return BelongsTo<User, self>
+     * @return BelongsTo<User, $this>
      */
     public function user(): BelongsTo
     {
@@ -43,7 +43,7 @@ class Execution extends Model
     }
 
     /**
-     * @return BelongsTo<Webhook, self>
+     * @return BelongsTo<Webhook, $this>
      */
     public function webhook(): BelongsTo
     {
