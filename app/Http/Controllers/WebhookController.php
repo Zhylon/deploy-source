@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Enums\DeliveryStatus;
+use App\Events\WebhookReceived;
+use App\Events\WebhookRejected;
 use App\Jobs\ProcessWebhookPush;
 use App\Models\Webhook;
 use App\Webhooks\WebhookManager;
@@ -24,6 +26,7 @@ class WebhookController
         if (! $driver->verify($request, $webhook)) {
             // Nothing of an unverified request is stored.
             $webhook->recordDelivery(DeliveryStatus::Rejected);
+            WebhookRejected::dispatch($webhook, $request->ip());
 
             return response()->json(['message' => 'Invalid signature'], 403);
         }
@@ -45,6 +48,7 @@ class WebhookController
         }
 
         $webhook->recordDelivery(DeliveryStatus::Accepted, $event, $push);
+        WebhookReceived::dispatch($webhook, $push);
         ProcessWebhookPush::dispatch($webhook, $push);
 
         return response()->json(['message' => 'Accepted'], 202);

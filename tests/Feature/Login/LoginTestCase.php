@@ -45,6 +45,7 @@ abstract class LoginTestCase extends TestCase
         $this->get("/login/callback/$this->provider")->assertRedirect(route('index'));
         $this->assertAuthenticated();
         $this->get('/')->assertOk();
+        $this->assertDatabaseHas('activity_logs', ['type' => 'login']);
         $this->assertDatabaseHas('social_accounts', ['provider' => $this->provider, 'provider_user_id' => '1234']);
     }
 

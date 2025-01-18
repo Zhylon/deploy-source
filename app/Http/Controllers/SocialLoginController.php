@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\LoginRejected;
+use App\Events\LoginSucceeded;
 use App\Login\LoginProvider;
 use App\Login\LoginProviders;
 use App\Login\LoginSession;
@@ -60,14 +62,17 @@ class SocialLoginController
         $context = ['provider' => $provider->name(), 'id' => $identity->getId(), 'email' => $identity->getEmail(), 'ip' => $request->ip()];
         if (! $allowed) {
             Log::channel('logins')->warning('Login rejected', $context);
+            LoginRejected::dispatch($provider->name(), $identity->getEmail(), $request->ip());
 
             return $this->failed(__('You are not allowed to sign in.'));
         }
 
-        Auth::login($users->resolve($provider->name(), $identity));
+        $user = $users->resolve($provider->name(), $identity);
+        Auth::login($user);
         $request->session()->regenerate();
         LoginSession::start($request, $provider->name());
         Log::channel('logins')->info('Login succeeded', $context);
+        LoginSucceeded::dispatch($user, $provider->name(), $request->ip());
 
         return redirect()->intended(route('index'));
     }

@@ -3,6 +3,8 @@
 namespace App\Support;
 
 use App\Enums\ExecutionStatus;
+use App\Events\ActionExecuted;
+use App\Events\ActionStarted;
 use App\Models\Execution;
 use App\Models\Webhook;
 use Exception;
@@ -94,6 +96,7 @@ class Deployer
     private static function executeScript(string $action, string $script, array $trigger): bool
     {
         $execution = Execution::create(['action' => $action, 'status' => ExecutionStatus::Running, 'started_at' => now()] + $trigger);
+        ActionStarted::dispatch($execution);
         $successful = false;
 
         try {
@@ -106,6 +109,7 @@ class Deployer
             Log::channel(config('deployment.logging_channel'))->error($exception->getMessage());
         } finally {
             $execution->finish($successful);
+            ActionExecuted::dispatch($execution);
         }
 
         return $successful;

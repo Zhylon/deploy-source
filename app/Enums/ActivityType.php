@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Enums;
+
+enum ActivityType: string
+{
+    case ActionStarted = 'action_started';
+    case ActionFinished = 'action_finished';
+    case ActionFailed = 'action_failed';
+    case WebhookReceived = 'webhook_received';
+    case WebhookRejected = 'webhook_rejected';
+    case Login = 'login';
+    case LoginRejected = 'login_rejected';
+
+    /**
+     * The contextual color of Bootstrap.
+     */
+    public function color(): string
+    {
+        return match ($this) {
+            self::ActionFinished => 'success',
+            self::ActionFailed, self::WebhookRejected, self::LoginRejected => 'danger',
+            default => 'secondary',
+        };
+    }
+}
