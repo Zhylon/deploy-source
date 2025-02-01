@@ -17,6 +17,7 @@ class DeployController
     public function index(): View
     {
         return view('deploy', [
+            'activities' => ActivityController::latest(),
             'actions' => Deployer::getActions(),
             'canDeploy' => Deployer::canDeploy(),
             'commits' => $this->formatCommits(),

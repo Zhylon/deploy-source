@@ -30,5 +30,13 @@
                 'interval' => (int) config('deployment.refresh_page'),
             ]" />
         </div>
+
+        <div class="col-12">
+            <x-vue name="ActivityLog" :props="[
+                'entries' => $activities,
+                'url' => route('activity'),
+                'interval' => (int) config('deployment.refresh_activity'),
+            ]" />
+        </div>
     </div>
 </x-layout>

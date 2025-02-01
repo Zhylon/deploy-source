@@ -24,4 +24,5 @@ return [
     'critical_actions' => env('DEPLOY_CRITICAL_ACTIONS'),
     'script_timeout' => env('DEPLOY_SCRIPT_TIMEOUT', 300), // in seconds
     'refresh_page' => env('DEPLOY_REFRESH_PAGE', 600), // in seconds
+    'refresh_activity' => env('DEPLOY_REFRESH_ACTIVITY', 10), // in seconds
 ];

@@ -81,4 +81,23 @@ class ActivityLogTest extends TestCase
             $this->assertCount(1, Event::getListeners($event));
         }
     }
+
+    public function test_the_endpoint_returns_the_latest_entries(): void
+    {
+        $user = User::factory()->create(['name' => 'Jane Doe', 'email' => 'jane@example.com']);
+        foreach (range(1, 25) as $number) {
+            ActivityLog::create(['type' => ActivityType::Login, 'message' => "Entry $number", 'user_id' => $user->id, 'context' => ['ip' => '127.0.0.1']]);
+        }
+
+        $response = $this->signIn()->getJson('/activity')->assertOk()->assertJsonCount(20, 'data');
+
+        $this->assertSame(['Entry 25', 'Entry 6'], [$response->json('data.0.message'), $response->json('data.19.message')]);
+        $this->assertSame(['id', 'message', 'user', 'color', 'date'], array_keys($response->json('data.0')));
+        $this->get('/')->assertSee('data-vue="ActivityLog"', false)->assertSee('Entry 25')->assertDontSee('Entry 5&quot;', false);
+    }
+
+    public function test_guests_can_not_read_the_activity_log(): void
+    {
+        $this->getJson('/activity')->assertUnauthorized();
+    }
 }

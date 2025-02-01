@@ -19,6 +19,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - Run a predefined script per environment
 - Show the latest commits of a Bitbucket repository and highlight the deployed one
 - Manage webhooks and inspect their latest deliveries
+- Activity log of actions, webhooks and logins
 - See who executed which script and whether it was successful
 - Responsive interface with light and dark mode
 - Limit deployments to certain weekdays
@@ -76,6 +77,7 @@ Point the document root of your web server to the `public` directory and configu
 | `DEPLOY_LOGO` | Path of your logo in the `public` directory | `images/logo.svg` |
 | `DEPLOY_LOGGING_CHANNEL` | Log channel for executed scripts | `scripts` |
 | `DEPLOY_REFRESH_PAGE` | Reload the commits after this many seconds, `0` disables it | `600` |
+| `DEPLOY_REFRESH_ACTIVITY` | Reload the activity log after this many seconds, `0` disables it | `10` |
 | `DEPLOY_REMOTE_VERSION_URL` | URL returning the deployed commit as JSON: `{"commit": "abc1234"}` | |
 | `DEPLOY_CACHE_REMOTE_VERSION` | Cache lifetime of the deployed commit in seconds | `100` |
 | `DEPLOY_CACHE_COMMITS` | Cache lifetime of the commit list in seconds | `30` |
@@ -99,7 +101,7 @@ DEPLOY_LIMITATION=mon,tue,wed,thu
 
 Open the application, sign in, and press "Deploy" next to an environment. The actions can be
 shown as cards, as a list or as a compact dropdown, your browser remembers the selected view. The page "History"
-shows all executions. The output of the
+shows all executions, the start page shows the latest actions, webhooks and logins. The output of the
 script is written to `storage/logs/scripts-*.log`.
 
 Scripts listed in `DEPLOY_CRITICAL_ACTIONS` have to be confirmed in a dialog and can only be executed shortly after a

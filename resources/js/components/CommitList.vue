@@ -1,5 +1,6 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { ref } from 'vue';
+import { usePolling } from '../usePolling';
 
 const props = defineProps({
     commits: { type: Array, required: true },
@@ -12,7 +13,6 @@ const commits = ref(props.commits);
 const page = ref(props.page);
 const loading = ref(false);
 const failed = ref(false);
-let timer = null;
 
 const formatDate = (date) => new Date(date).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
@@ -33,12 +33,7 @@ async function load(number) {
     }
 }
 
-onMounted(() => {
-    if (props.interval > 0) {
-        timer = setInterval(() => load(page.value), props.interval * 1000);
-    }
-});
-onBeforeUnmount(() => clearInterval(timer));
+usePolling(() => load(page.value), props.interval);
 </script>
 
 <template>

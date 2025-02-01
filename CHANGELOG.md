@@ -7,9 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [5.2.0] - 2025-02-01
+
 ### Added
 
 - Activity log for actions, webhooks and logins
+- Show the latest activity on the start page
 
 ## [5.1.0] - 2024-12-21
 
