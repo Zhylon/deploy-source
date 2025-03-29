@@ -32,7 +32,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 ## Requirements
 
 - PHP 8.2, 8.3 or 8.4
-- Laravel 11 (installed by Composer)
+- Laravel 12 (installed by Composer)
 - A database supported by Laravel (SQLite is sufficient)
 - Node.js 20 or 22 to build the assets
 
@@ -381,6 +381,14 @@ SLACK_REDIRECT_URI="${APP_URL}/login/callback/slack"
 See the [changelog](CHANGELOG.md). Update the code, run `composer install --no-dev`,
 `npm ci && npm run build`, `php artisan migrate --force` and compare your `.env`
 file with `.env.example`.
+
+### From 5.x to 6.0
+
+- Laravel 12 is required, PHP 8.2 is still the minimum. Run `composer install --no-dev && php artisan migrate --force`
+  and `npm ci && npm run build`.
+- `MAIL_ENCRYPTION` was replaced by `MAIL_SCHEME`. Leave it empty or use `smtps`.
+- The private disk `local` now uses the directory `storage/app/private`. Move your own files from `storage/app` if you
+  use this disk.
 
 ### From 4.x to 5.0
 
