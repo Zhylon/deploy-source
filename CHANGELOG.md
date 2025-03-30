@@ -7,9 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [6.0.0] - 2025-03-30
+
 ### Changed
 
 - Upgrade to Laravel 12
+- Adopt the skeleton of Laravel 12 and upgrade to Vite 6
+- Replace `MAIL_ENCRYPTION` with `MAIL_SCHEME`
 
 ## [5.2.0] - 2025-02-01
 

@@ -1,4 +1,5 @@
 {
+    "$schema": "https://getcomposer.org/schema.json",
     "name": "tobymaxham/deploy-source",
     "type": "project",
     "description": "PHP Source Deployer",
