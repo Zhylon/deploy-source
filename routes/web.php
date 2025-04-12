@@ -6,6 +6,8 @@ use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\SocialLoginController;
 use App\Http\Controllers\WebhookController;
 use App\Http\Controllers\WebhookSettingsController;
+use App\Models\Execution;
+use App\Models\Webhook;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/login', [SocialLoginController::class, 'login'])->name('login');
@@ -25,9 +27,9 @@ Route::middleware(['auth', 'session.fresh', 'approved'])->group(function () {
     Route::get('/commits', [DeployController::class, 'commits'])->name('commits');
     Route::get('/activity', ActivityController::class)->name('activity');
     Route::get('/history', HistoryController::class)->name('history');
-    Route::post('/', [DeployController::class, 'deploy'])->name('deploy');
+    Route::post('/', [DeployController::class, 'deploy'])->can('create', Execution::class)->name('deploy');
 
-    Route::middleware('login.recent')->prefix('/settings/webhooks')->name('webhooks.')->controller(WebhookSettingsController::class)->group(function () {
+    Route::middleware(['can:viewAny,'.Webhook::class, 'login.recent'])->prefix('/settings/webhooks')->name('webhooks.')->controller(WebhookSettingsController::class)->group(function () {
         Route::get('/', 'index')->name('index');
         Route::get('/create', 'create')->name('create');
         Route::post('/', 'store')->name('store');

@@ -7,6 +7,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Roles for admins, developers and readers (`php artisan user:role`)
+
+### Changed
+
+- New users can only read until an admin assigns another role, existing users become admins
+
 ## [6.0.0] - 2025-03-30
 
 ### Changed

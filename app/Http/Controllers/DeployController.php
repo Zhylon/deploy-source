@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\DeployRequest;
 use App\Login\LoginSession;
+use App\Models\Execution;
 use App\Support\Deployer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
@@ -14,11 +16,11 @@ use Illuminate\View\View;
  */
 class DeployController
 {
-    public function index(): View
+    public function index(Request $request): View
     {
         return view('deploy', [
             'activities' => ActivityController::latest(),
-            'actions' => Deployer::getActions(),
+            'actions' => $request->user()->can('create', Execution::class) ? Deployer::getActions() : [],
             'canDeploy' => Deployer::canDeploy(),
             'commits' => $this->formatCommits(),
             'currentPage' => Deployer::currentPage(),

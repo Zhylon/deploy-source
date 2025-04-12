@@ -22,6 +22,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - Activity log of actions, webhooks and logins
 - See who executed which script and whether it was successful
 - Responsive interface with light and dark mode
+- Roles for admins, developers and readers
 - Limit deployments to certain weekdays
 - Require a recent login for critical actions
 - Sign in with Bitbucket, GitHub, GitLab, Gitea, Forgejo, Microsoft, Google, Slack, Keycloak, authentik or
@@ -51,7 +52,8 @@ Configure the database in the `.env` file and create the tables:
 php artisan migrate
 ```
 
-Point the document root of your web server to the `public` directory and configure the `.env` file.
+Point the document root of your web server to the `public` directory and configure the `.env` file. Sign in once and make
+yourself an [admin](#roles).
 
 ## Configuration
 
@@ -111,7 +113,7 @@ instructed to ask for the credentials, other providers may confirm an existing s
 
 ## Webhooks
 
-Create a webhook on the page "Webhooks" of the application. It shows the URL and the generated secret for the settings
+Admins create webhooks on the page "Webhooks" of the application. It shows the URL and the generated secret for the settings
 of your repository provider. The secret is only shown once, generate a new one if you lost it. The page of a webhook
 also lists the latest deliveries and why nothing happened: requests with an invalid signature are "rejected", events
 and branches that do not match the settings are "ignored".
@@ -205,6 +207,20 @@ are linked by the verified email address.
 Every provider has its own allowlist. Listed users may always sign in, everybody else has to fulfill **all**
 configured restrictions. **Without any restriction nobody is allowed to sign in.** Lists are separated by commas
 or semicolons. Successful and rejected logins are written to `storage/logs/logins-*.log`.
+
+### Roles
+
+| Role | Permissions |
+|------|-------------|
+| `admin` | Everything, including the management of webhooks |
+| `developer` | Execute actions, see the commits, the history and the activity log |
+| `reader` | See the commits, the history and the activity log |
+
+New users are readers. Appoint the first admin on the command line after the first login:
+
+```bash
+php artisan user:role jane@example.com admin
+```
 
 ### Bitbucket
 
@@ -381,6 +397,11 @@ SLACK_REDIRECT_URI="${APP_URL}/login/callback/slack"
 See the [changelog](CHANGELOG.md). Update the code, run `composer install --no-dev`,
 `npm ci && npm run build`, `php artisan migrate --force` and compare your `.env`
 file with `.env.example`.
+
+### From 6.x to 7.0
+
+- Every user has a role. Run `php artisan migrate --force`, all existing users become admins and keep their access.
+- New users are readers and can not execute actions. Change the role with `php artisan user:role <email> developer`.
 
 ### From 5.x to 6.0
 

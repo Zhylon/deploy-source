@@ -2,6 +2,7 @@
 
 namespace Tests;
 
+use App\Enums\Role;
 use App\Models\User;
 use App\Support\ScriptRunner;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -40,11 +41,14 @@ abstract class TestCase extends BaseTestCase
         Http::fake($responses + ['*' => Http::response([], 404)]);
     }
 
-    protected function signIn(string $email = 'jane@example.com'): self
+    protected function signIn(string $email = 'jane@example.com', Role $role = Role::Admin): self
     {
         $this->withSession(['login.at' => now()->getTimestamp(), 'login.provider' => 'bitbucket']);
 
-        return $this->actingAs(User::firstWhere('email', $email) ?? User::factory()->create(['name' => 'Jane Doe', 'email' => $email]));
+        $user = User::firstWhere('email', $email) ?? User::factory()->create(['name' => 'Jane Doe', 'email' => $email]);
+        $user->forceFill(['role' => $role])->save();
+
+        return $this->actingAs($user);
     }
 
     protected function expectScript(string $command, bool $successful = true): void
