@@ -2,6 +2,7 @@
 
 namespace App\Login;
 
+use App\Enums\Role;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Contracts\Provider;
 use Laravel\Socialite\Facades\Socialite;
@@ -87,6 +88,48 @@ abstract class LoginProvider
         }
 
         return $results !== [] && ! in_array(false, $results, true);
+    }
+
+    /**
+     * The role of a new user. If several groups are mapped to a role, the highest one wins.
+     */
+    public function role(SocialiteUser $user): Role
+    {
+        foreach (Role::cases() as $role) {
+            foreach (array_keys($this->mappedGroups(), $role, true) as $group) {
+                if ($this->isMemberOf($user, (string) $group)) {
+                    return $role;
+                }
+            }
+        }
+
+        return Role::tryFrom((string) config('login.default_role')) ?? Role::Reader;
+    }
+
+    /**
+     * Whether the user belongs to a group, organization or team of the provider.
+     */
+    protected function isMemberOf(SocialiteUser $user, string $group): bool
+    {
+        return false;
+    }
+
+    /**
+     * The groups that are mapped to a role, configured as "provider:group=role".
+     *
+     * @return array<string, Role>
+     */
+    protected function mappedGroups(): array
+    {
+        $groups = [];
+        foreach (preg_split('/[;,]/', (string) config('login.role_mapping')) ?: [] as $item) {
+            [$group, $role] = array_map('trim', explode('=', $item, 2) + ['', '']);
+            if (Str::startsWith($group, $this->name.':') && Role::tryFrom($role)) {
+                $groups[Str::lower(Str::after($group, ':'))] = Role::from($role);
+            }
+        }
+
+        return $groups;
     }
 
     protected function driver(): Provider

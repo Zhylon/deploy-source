@@ -27,10 +27,22 @@ class GiteaLogin extends LoginProvider
 
     private function isInOrganization(SocialiteUser $user): bool
     {
-        $organizations = collect($this->api($user)->get('user/orgs', ['limit' => 50])->throw()->json())
-            ->map(fn ($organization) => Str::lower($organization['username'] ?? ''));
+        return array_intersect($this->list('allowed_organizations'), $this->organizations($user)) !== [];
+    }
 
-        return $organizations->intersect($this->list('allowed_organizations'))->isNotEmpty();
+    protected function isMemberOf(SocialiteUser $user, string $group): bool
+    {
+        return in_array($group, $this->organizations($user), true);
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function organizations(SocialiteUser $user): array
+    {
+        return collect($this->api($user)->get('user/orgs', ['limit' => 50])->throw()->json())
+            ->map(fn ($organization) => Str::lower($organization['username'] ?? ''))
+            ->all();
     }
 
     private function api(SocialiteUser $user): PendingRequest

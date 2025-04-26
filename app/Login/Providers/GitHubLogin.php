@@ -5,6 +5,7 @@ namespace App\Login\Providers;
 use App\Login\LoginProvider;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 use Laravel\Socialite\Two\User as SocialiteUser;
 
 /**
@@ -14,7 +15,7 @@ class GitHubLogin extends LoginProvider
 {
     protected function scopes(): array
     {
-        return $this->restrictions() ? ['read:org'] : [];
+        return $this->restrictions() || $this->mappedGroups() ? ['read:org'] : [];
     }
 
     protected function restrictions(): array
@@ -27,21 +28,26 @@ class GitHubLogin extends LoginProvider
 
     private function isInOrganization(SocialiteUser $user): bool
     {
-        return collect($this->list('allowed_organizations'))->contains(
-            fn (string $organization) => $this->isActive($user, 'user/memberships/orgs/'.rawurlencode($organization))
-        );
+        return collect($this->list('allowed_organizations'))->contains(fn (string $organization) => $this->isMemberOf($user, $organization));
+    }
+
+    private function isInTeam(SocialiteUser $user): bool
+    {
+        return collect($this->list('allowed_teams'))->contains(fn (string $team) => Str::contains($team, '/') && $this->isMemberOf($user, $team));
     }
 
     /**
-     * Teams are configured as "organization/team-slug".
+     * Teams are configured as "organization/team-slug", organizations only with their name.
      */
-    private function isInTeam(SocialiteUser $user): bool
+    protected function isMemberOf(SocialiteUser $user, string $group): bool
     {
-        return collect($this->list('allowed_teams'))->contains(function (string $team) use ($user) {
-            [$organization, $slug] = array_map('rawurlencode', explode('/', $team, 2) + ['', '']);
+        if (! Str::contains($group, '/')) {
+            return $this->isActive($user, 'user/memberships/orgs/'.rawurlencode($group));
+        }
 
-            return $this->isActive($user, "orgs/$organization/teams/$slug/memberships/".rawurlencode((string) $user->getNickname()));
-        });
+        [$organization, $slug] = array_map('rawurlencode', explode('/', $group, 2));
+
+        return $this->isActive($user, "orgs/$organization/teams/$slug/memberships/".rawurlencode((string) $user->getNickname()));
     }
 
     /**

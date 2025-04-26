@@ -68,6 +68,8 @@ yourself an [admin](#roles).
 | `DEPLOY_LIMITATION` | Weekdays on which users may deploy | `mon,tue,wed,thu,fri,sat,sun` |
 | `WEBHOOK_GITHUB_ALLOW_SHA1` | Accept the SHA-1 signature of old GitHub Enterprise servers | `false` |
 | `AUTH_REQUIRE_APPROVAL` | New users have to be approved with `php artisan user:approve <email>` | `false` |
+| `AUTH_DEFAULT_ROLE` | Role of new users: `admin`, `developer` or `reader` | `reader` |
+| `AUTH_ROLE_MAPPING` | Role of new users by group: `provider:group=role,provider:group=role` | |
 | `AUTH_SESSION_MAX_LIFETIME` | Users have to sign in again after this many minutes, even if they are active | `720` |
 | `AUTH_CONFIRMATION_TIMEOUT` | Maximum age of the login in minutes to execute a critical action | `15` |
 | `SESSION_LIFETIME` | Users are signed out after this many minutes without activity | `120` |
@@ -216,11 +218,28 @@ or semicolons. Successful and rejected logins are written to `storage/logs/login
 | `developer` | Execute actions, see the commits, the history and the activity log |
 | `reader` | See the commits, the history and the activity log |
 
-New users are readers. Appoint the first admin on the command line after the first login:
+New users get the role `AUTH_DEFAULT_ROLE`. Appoint the first admin on the command line after the first login:
 
 ```bash
 php artisan user:role jane@example.com admin
 ```
+
+`AUTH_ROLE_MAPPING` assigns another role to the members of a group. The highest matching role wins:
+
+```dotenv
+AUTH_ROLE_MAPPING="github:zhylon/ops=admin,github:zhylon=developer,oidc:deployers=developer"
+```
+
+| Provider | Group |
+|----------|-------|
+| `github` | Organization or `organization/team-slug` |
+| `gitlab` | Full path of the group |
+| `gitea` | Organization |
+| `microsoft` | Object ID of the group, the token needs the groups claim |
+| `oidc`, `keycloak`, `authentik` | Name in the groups claim |
+
+The mapping is only evaluated at the first login. It does not replace the allowlist of the provider and does not change
+the role of existing users.
 
 ### Bitbucket
 
@@ -401,7 +420,7 @@ file with `.env.example`.
 ### From 6.x to 7.0
 
 - Every user has a role. Run `php artisan migrate --force`, all existing users become admins and keep their access.
-- New users are readers and can not execute actions. Change the role with `php artisan user:role <email> developer`.
+- New users are readers and can not execute actions unless you change `AUTH_DEFAULT_ROLE`. Change the role with `php artisan user:role <email> developer`.
 
 ### From 5.x to 6.0
 

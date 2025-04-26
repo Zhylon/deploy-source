@@ -17,7 +17,7 @@ class MicrosoftLogin extends LoginProvider
 
     protected function scopes(): array
     {
-        return $this->list('allowed_groups') ? ['openid'] : [];
+        return $this->list('allowed_groups') || $this->mappedGroups() ? ['openid'] : [];
     }
 
     protected function confirmationParameters(): array
@@ -40,11 +40,22 @@ class MicrosoftLogin extends LoginProvider
         $restrictions = [fn (SocialiteUser $user) => $this->hasVerifiedEmail($user)];
 
         if ($groups = $this->list('allowed_groups')) {
-            $restrictions[] = fn (SocialiteUser $user) => array_intersect(
-                $groups, array_map('strtolower', (array) ($this->idTokenClaims($user)['groups'] ?? []))
-            ) !== [];
+            $restrictions[] = fn (SocialiteUser $user) => array_intersect($groups, $this->groups($user)) !== [];
         }
 
         return $restrictions;
+    }
+
+    protected function isMemberOf(SocialiteUser $user, string $group): bool
+    {
+        return in_array($group, $this->groups($user), true);
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function groups(SocialiteUser $user): array
+    {
+        return array_map('strtolower', (array) ($this->idTokenClaims($user)['groups'] ?? []));
     }
 }

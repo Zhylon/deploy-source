@@ -10,7 +10,7 @@ class GitLabLogin extends LoginProvider
 {
     protected function scopes(): array
     {
-        return $this->restrictions() ? ['openid'] : [];
+        return $this->restrictions() || $this->mappedGroups() ? ['openid'] : [];
     }
 
     /**
@@ -27,19 +27,24 @@ class GitLabLogin extends LoginProvider
             return [];
         }
 
-        return [$this->isInGroup(...)];
+        return [fn (SocialiteUser $user) => array_intersect($this->list('allowed_groups'), $this->groups($user)) !== []];
+    }
+
+    protected function isMemberOf(SocialiteUser $user, string $group): bool
+    {
+        return in_array($group, $this->groups($user), true);
     }
 
     /**
      * The user info contains the full path of all groups, including inherited memberships.
+     *
+     * @return array<int, string>
      */
-    private function isInGroup(SocialiteUser $user): bool
+    private function groups(SocialiteUser $user): array
     {
         $host = rtrim(config('services.gitlab.host') ?: 'https://gitlab.com', '/');
         $response = Http::acceptJson()->withToken($user->token)->timeout(10)->get("$host/oauth/userinfo");
 
-        $groups = array_map('strtolower', (array) $response->json('groups'));
-
-        return $response->successful() && array_intersect($this->list('allowed_groups'), $groups) !== [];
+        return $response->successful() ? array_map('strtolower', (array) $response->json('groups')) : [];
     }
 }

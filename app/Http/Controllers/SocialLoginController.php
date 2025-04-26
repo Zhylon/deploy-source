@@ -51,7 +51,7 @@ class SocialLoginController
 
         try {
             $identity = $provider->user();
-            $allowed = $provider->allows($identity);
+            $user = $provider->allows($identity) ? $users->resolve($provider, $identity) : null;
         } catch (Throwable $exception) {
             // The user cancelled the login, the state expired or the provider is not reachable.
             report($exception);
@@ -60,14 +60,13 @@ class SocialLoginController
         }
 
         $context = ['provider' => $provider->name(), 'id' => $identity->getId(), 'email' => $identity->getEmail(), 'ip' => $request->ip()];
-        if (! $allowed) {
+        if (! $user) {
             Log::channel('logins')->warning('Login rejected', $context);
             LoginRejected::dispatch($provider->name(), $identity->getEmail(), $request->ip());
 
             return $this->failed(__('You are not allowed to sign in.'));
         }
 
-        $user = $users->resolve($provider->name(), $identity);
         Auth::login($user);
         $request->session()->regenerate();
         LoginSession::start($request, $provider->name());

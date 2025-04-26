@@ -16,6 +16,21 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Roles
+    |--------------------------------------------------------------------------
+    |
+    | The role of new users: "admin", "developer" or "reader". The mapping can
+    | assign another role to the members of a group, organization or team of a
+    | provider, e.g. "github:zhylon/ops=admin,github:zhylon=developer".
+    |
+    */
+
+    'default_role' => env('AUTH_DEFAULT_ROLE', 'reader'),
+
+    'role_mapping' => env('AUTH_ROLE_MAPPING'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Session Lifetime
     |--------------------------------------------------------------------------
     |

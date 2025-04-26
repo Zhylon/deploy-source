@@ -25,20 +25,19 @@ class OidcLogin extends LoginProvider
 
     protected function restrictions(): array
     {
-        return $this->list('allowed_groups') ? [$this->isInGroup(...)] : [];
+        return $this->list('allowed_groups') ? [fn (SocialiteUser $user) => collect($this->list('allowed_groups'))->contains(fn (string $group) => $this->isMemberOf($user, $group))] : [];
     }
 
     /**
      * The claim may be nested, e.g. "realm_access.roles". Keycloak prefixes groups with a slash.
      */
-    private function isInGroup(SocialiteUser $user): bool
+    protected function isMemberOf(SocialiteUser $user, string $group): bool
     {
         $groups = array_map(
             fn ($group) => ltrim(strtolower((string) $group), '/'),
             array_filter((array) Arr::get($user->getRaw(), $this->config['groups_claim'] ?? 'groups'), 'is_scalar')
         );
-        $allowed = array_map(fn ($group) => ltrim($group, '/'), $this->list('allowed_groups'));
 
-        return array_intersect($allowed, $groups) !== [];
+        return in_array(ltrim($group, '/'), $groups, true);
     }
 }
