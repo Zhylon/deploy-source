@@ -4,7 +4,9 @@ namespace App\Console\Commands;
 
 use App\Enums\Role;
 use App\Models\User;
+use App\Support\UserManager;
 use Illuminate\Console\Command;
+use Illuminate\Validation\ValidationException;
 
 class ChangeRole extends Command
 {
@@ -12,7 +14,7 @@ class ChangeRole extends Command
 
     protected $description = 'Change the role of a user';
 
-    public function handle(): int
+    public function handle(UserManager $manager): int
     {
         $user = User::firstWhere('email', strtolower($this->argument('email')));
         $role = Role::tryFrom($this->argument('role'));
@@ -23,8 +25,14 @@ class ChangeRole extends Command
             return self::FAILURE;
         }
 
-        $user->role = $role;
-        $user->save();
+        try {
+            $manager->changeRole($user, $role);
+        } catch (ValidationException $exception) {
+            $this->error($exception->getMessage());
+
+            return self::FAILURE;
+        }
+
         $this->info("$user->name is now $role->value.");
 
         return self::SUCCESS;

@@ -60,7 +60,7 @@ class SocialLoginController
         }
 
         $context = ['provider' => $provider->name(), 'id' => $identity->getId(), 'email' => $identity->getEmail(), 'ip' => $request->ip()];
-        if (! $user) {
+        if (! $user || $user->deactivated_at) {
             Log::channel('logins')->warning('Login rejected', $context);
             LoginRejected::dispatch($provider->name(), $identity->getEmail(), $request->ip());
 

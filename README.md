@@ -67,7 +67,7 @@ yourself an [admin](#roles).
 | `DEPLOY_SCRIPT_TIMEOUT` | Maximum runtime of a script in seconds | `300` |
 | `DEPLOY_LIMITATION` | Weekdays on which users may deploy | `mon,tue,wed,thu,fri,sat,sun` |
 | `WEBHOOK_GITHUB_ALLOW_SHA1` | Accept the SHA-1 signature of old GitHub Enterprise servers | `false` |
-| `AUTH_REQUIRE_APPROVAL` | New users have to be approved with `php artisan user:approve <email>` | `false` |
+| `AUTH_REQUIRE_APPROVAL` | New users have to be approved by an admin or with `php artisan user:approve <email>` | `false` |
 | `AUTH_DEFAULT_ROLE` | Role of new users: `admin`, `developer` or `reader` | `reader` |
 | `AUTH_ROLE_MAPPING` | Role of new users by group: `provider:group=role,provider:group=role` | |
 | `AUTH_SESSION_MAX_LIFETIME` | Users have to sign in again after this many minutes, even if they are active | `720` |
@@ -214,7 +214,7 @@ or semicolons. Successful and rejected logins are written to `storage/logs/login
 
 | Role | Permissions |
 |------|-------------|
-| `admin` | Everything, including the management of webhooks |
+| `admin` | Everything, including the management of webhooks and users |
 | `developer` | Execute actions, see the commits, the history and the activity log |
 | `reader` | See the commits, the history and the activity log |
 
@@ -223,6 +223,9 @@ New users get the role `AUTH_DEFAULT_ROLE`. Appoint the first admin on the comma
 ```bash
 php artisan user:role jane@example.com admin
 ```
+
+Admins change the roles on the page "Users" and deactivate users that should no longer have access. The last admin can
+not be removed. All changes are recorded in the activity log.
 
 `AUTH_ROLE_MAPPING` assigns another role to the members of a group. The highest matching role wins:
 
@@ -420,7 +423,8 @@ file with `.env.example`.
 ### From 6.x to 7.0
 
 - Every user has a role. Run `php artisan migrate --force`, all existing users become admins and keep their access.
-- New users are readers and can not execute actions unless you change `AUTH_DEFAULT_ROLE`. Change the role with `php artisan user:role <email> developer`.
+- New users are readers and can not execute actions unless you change `AUTH_DEFAULT_ROLE`. Change the role on the page
+  "Users" or with `php artisan user:role <email> developer`.
 
 ### From 5.x to 6.0
 

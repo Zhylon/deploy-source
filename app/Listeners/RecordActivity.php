@@ -8,6 +8,7 @@ use App\Events\ActionExecuted;
 use App\Events\ActionStarted;
 use App\Events\LoginRejected;
 use App\Events\LoginSucceeded;
+use App\Events\UserChanged;
 use App\Events\WebhookReceived;
 use App\Events\WebhookRejected;
 use App\Models\Execution;
@@ -64,6 +65,17 @@ class RecordActivity
             'provider' => $event->provider,
             'ip' => $event->ip,
         ]);
+    }
+
+    public function handleUserChanged(UserChanged $event): void
+    {
+        $change = match ($event->type) {
+            ActivityType::RoleChanged => "The role of {$event->user->name} was changed from {$event->changes['from']} to {$event->changes['to']}",
+            ActivityType::UserDeactivated => "{$event->user->name} was deactivated",
+            default => "{$event->user->name} was activated",
+        };
+
+        $this->logger->log($event->type, $change, $event->actor?->id, ['affected_user_id' => $event->user->id] + $event->changes);
     }
 
     private function logExecution(Execution $execution, ActivityType $type, string $verb): void

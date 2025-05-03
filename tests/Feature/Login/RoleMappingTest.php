@@ -107,4 +107,17 @@ class RoleMappingTest extends LoginTestCase
 
         $this->assertSame(Role::Reader, $this->loginAs('keycloak', ['groups' => ['deployers']])->role);
     }
+
+    public function test_deactivated_users_can_not_sign_in(): void
+    {
+        $this->provider = 'bitbucket';
+        $this->configure(['allowed_users' => 'jane@example.com']);
+        $this->fakeIdentity();
+        User::factory()->create(['email' => 'jane@example.com'])->forceFill(['deactivated_at' => now()])->save();
+
+        $this->get('/login/callback/bitbucket')->assertRedirect(route('login'))->assertSessionHasErrors('login');
+
+        $this->assertGuest();
+        $this->assertDatabaseHas('activity_logs', ['type' => 'login_rejected']);
+    }
 }

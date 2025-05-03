@@ -8,7 +8,7 @@ return [
     |--------------------------------------------------------------------------
     |
     | If enabled, new users are pending after their first login until they are
-    | approved with "php artisan user:approve".
+    | approved by an admin or with "php artisan user:approve".
     |
     */
 

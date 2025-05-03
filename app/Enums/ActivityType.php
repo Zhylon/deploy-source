@@ -11,6 +11,9 @@ enum ActivityType: string
     case WebhookRejected = 'webhook_rejected';
     case Login = 'login';
     case LoginRejected = 'login_rejected';
+    case RoleChanged = 'role_changed';
+    case UserActivated = 'user_activated';
+    case UserDeactivated = 'user_deactivated';
 
     /**
      * The contextual color of Bootstrap.

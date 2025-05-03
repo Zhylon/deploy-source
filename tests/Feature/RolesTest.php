@@ -38,6 +38,10 @@ class RolesTest extends TestCase
             'webhooks.show' => ['GET', '/settings/webhooks/{webhook}', self::ADMIN],
             'webhooks.secret' => ['POST', '/settings/webhooks/{webhook}/secret', self::ADMIN],
             'webhooks.toggle' => ['POST', '/settings/webhooks/{webhook}/toggle', self::ADMIN],
+            'users.index' => ['GET', '/settings/users', self::ADMIN],
+            'users.role' => ['POST', '/settings/users/{user}/role', self::ADMIN],
+            'users.activate' => ['POST', '/settings/users/{user}/activate', self::ADMIN],
+            'users.deactivate' => ['POST', '/settings/users/{user}/deactivate', self::ADMIN],
             'webhooks.destroy' => ['DELETE', '/settings/webhooks/{webhook}', self::ADMIN],
         ];
     }
@@ -50,7 +54,8 @@ class RolesTest extends TestCase
     {
         foreach (self::ALL as $role) {
             $webhook = Webhook::factory()->create();
-            $response = $this->signIn(role: $role)->call($method, strtr($url, ['{webhook}' => $webhook->id]));
+            $user = User::factory()->create();
+            $response = $this->signIn(role: $role)->call($method, strtr($url, ['{webhook}' => $webhook->id, '{user}' => $user->id]));
 
             in_array($role, $allowed, true) ? $this->assertContains($response->status(), [200, 302], $role->value) : $response->assertForbidden();
         }

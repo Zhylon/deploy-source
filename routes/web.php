@@ -4,9 +4,11 @@ use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\DeployController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\SocialLoginController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\WebhookController;
 use App\Http\Controllers\WebhookSettingsController;
 use App\Models\Execution;
+use App\Models\User;
 use App\Models\Webhook;
 use Illuminate\Support\Facades\Route;
 
@@ -37,5 +39,12 @@ Route::middleware(['auth', 'session.fresh', 'approved'])->group(function () {
         Route::post('/{webhook}/secret', 'secret')->name('secret');
         Route::post('/{webhook}/toggle', 'toggle')->name('toggle');
         Route::delete('/{webhook}', 'destroy')->name('destroy');
+    });
+
+    Route::middleware(['can:viewAny,'.User::class, 'login.recent'])->prefix('/settings/users')->name('users.')->controller(UserController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/{user}/role', 'role')->can('update', 'user')->name('role');
+        Route::post('/{user}/activate', 'activate')->can('update', 'user')->name('activate');
+        Route::post('/{user}/deactivate', 'deactivate')->can('update', 'user')->name('deactivate');
     });
 });

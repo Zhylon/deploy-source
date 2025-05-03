@@ -34,7 +34,7 @@ class NoExternalAssetsTest extends TestCase
         $this->assertNoExternalAssets($this->get('/login')->assertOk()->getContent());
 
         $this->signIn();
-        foreach (['/', '/history', '/settings/webhooks', '/settings/webhooks/create', '/login/confirm'] as $url) {
+        foreach (['/', '/history', '/settings/webhooks', '/settings/webhooks/create', '/settings/users', '/login/confirm'] as $url) {
             $this->assertNoExternalAssets($this->get($url)->assertOk()->getContent());
         }
     }

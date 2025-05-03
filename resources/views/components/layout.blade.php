@@ -35,6 +35,9 @@
                     @can('viewAny', App\Models\Webhook::class)
                         <x-nav-item route="webhooks.index" active="webhooks.*" icon="broadcast">{{ __('Webhooks') }}</x-nav-item>
                     @endcan
+                    @can('viewAny', App\Models\User::class)
+                        <x-nav-item route="users.index" icon="people">{{ __('Users') }}</x-nav-item>
+                    @endcan
                 @endauth
             </ul>
             <div class="d-flex flex-wrap align-items-center gap-3 my-2 my-md-0">

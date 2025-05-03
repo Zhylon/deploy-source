@@ -39,6 +39,11 @@ class CreditsArePresentTest extends TestCase
         }
     }
 
+    public function test_the_user_management_shows_the_credits(): void
+    {
+        $this->assertCredits($this->signIn()->get('/settings/users')->assertOk()->getContent());
+    }
+
     public function test_the_confirmation_page_shows_the_credits(): void
     {
         $this->assertCredits($this->signIn()->get('/login/confirm')->assertOk()->getContent());
