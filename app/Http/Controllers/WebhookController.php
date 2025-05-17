@@ -48,6 +48,7 @@ class WebhookController
         }
 
         $webhook->recordDelivery(DeliveryStatus::Accepted, $event, $push);
+        $webhook->update(['last_push' => $push->toCommit(), 'last_push_at' => now()]);
         WebhookReceived::dispatch($webhook, $push);
         ProcessWebhookPush::dispatch($webhook, $push);
 

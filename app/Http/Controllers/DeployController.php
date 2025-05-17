@@ -6,6 +6,7 @@ use App\Http\Requests\DeployRequest;
 use App\Login\LoginSession;
 use App\Models\Execution;
 use App\Support\Deployer;
+use App\Support\TargetStatus;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -23,6 +24,7 @@ class DeployController
             'actions' => $request->user()->can('create', Execution::class) ? Deployer::getActions() : [],
             'canDeploy' => Deployer::canDeploy(),
             'commits' => $this->formatCommits(),
+            'targets' => TargetStatus::all(),
             'currentPage' => Deployer::currentPage(),
         ]);
     }

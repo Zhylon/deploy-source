@@ -11,6 +11,7 @@ use Illuminate\Support\Carbon;
  * @property int $id
  * @property string $action
  * @property ExecutionStatus $status
+ * @property array<string, string>|null $commit
  * @property Carbon $started_at
  * @property Carbon|null $finished_at
  * @property User|null $user
@@ -20,7 +21,7 @@ class Execution extends Model
 {
     public $timestamps = false;
 
-    protected $fillable = ['action', 'user_id', 'webhook_id', 'status', 'started_at', 'finished_at'];
+    protected $fillable = ['action', 'user_id', 'webhook_id', 'status', 'commit', 'started_at', 'finished_at'];
 
     /**
      * @return array<string, string>
@@ -29,6 +30,7 @@ class Execution extends Model
     {
         return [
             'status' => ExecutionStatus::class,
+            'commit' => 'array',
             'started_at' => 'datetime',
             'finished_at' => 'datetime',
         ];

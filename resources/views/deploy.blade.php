@@ -33,6 +33,12 @@
             ]" />
         </div>
 
+        @if($targets->isNotEmpty())
+            <div class="col-12">
+                <x-target-status :targets="$targets" />
+            </div>
+        @endif
+
         <div class="col-12">
             <x-vue name="ActivityLog" :props="[
                 'entries' => $activities,

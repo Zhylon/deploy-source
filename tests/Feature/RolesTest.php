@@ -87,7 +87,7 @@ class RolesTest extends TestCase
 
     public function test_the_start_page_only_shows_permitted_actions(): void
     {
-        $this->signIn(role: Role::Reader)->get('/')->assertSee('CommitList')->assertDontSee('ActionList')->assertDontSee('Staging')->assertDontSee('/settings/webhooks');
+        $this->signIn(role: Role::Reader)->get('/')->assertSee('CommitList')->assertDontSee('ActionList')->assertDontSee('name="environment"', false)->assertDontSee('/settings/webhooks');
         $this->signIn(role: Role::Developer)->get('/')->assertSee('ActionList')->assertDontSee('/settings/webhooks');
         $this->signIn(role: Role::Admin)->get('/')->assertSee('ActionList')->assertSee('/settings/webhooks');
     }

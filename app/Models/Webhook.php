@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 /**
@@ -19,6 +20,8 @@ use Illuminate\Support\Str;
  * @property string|null $branch
  * @property string $action
  * @property bool $active
+ * @property array<string, string>|null $last_push
+ * @property Carbon|null $last_push_at
  * @property WebhookDelivery|null $latestDelivery
  */
 class Webhook extends Model
@@ -27,7 +30,7 @@ class Webhook extends Model
 
     private const KEEP_DELIVERIES = 50;
 
-    protected $fillable = ['provider', 'name', 'secret', 'repository', 'branch', 'action', 'active'];
+    protected $fillable = ['provider', 'name', 'secret', 'repository', 'branch', 'action', 'active', 'last_push', 'last_push_at'];
 
     protected $hidden = ['secret'];
 
@@ -39,6 +42,8 @@ class Webhook extends Model
         return [
             'secret' => 'encrypted',
             'active' => 'boolean',
+            'last_push' => 'array',
+            'last_push_at' => 'datetime',
         ];
     }
 

@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Roles for admins, developers and readers (`php artisan user:role`)
 - Default role of new users (`AUTH_DEFAULT_ROLE`) and a mapping of provider groups to roles (`AUTH_ROLE_MAPPING`)
 - User management for admins: change roles, approve and deactivate users
+- Status of every environment: deployed commit and latest push
 
 ### Changed
 

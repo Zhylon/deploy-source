@@ -7,6 +7,7 @@ use App\Events\ActionExecuted;
 use App\Events\ActionStarted;
 use App\Models\Execution;
 use App\Models\Webhook;
+use App\Webhooks\PushData;
 use Exception;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -77,21 +78,25 @@ class Deployer
             return false;
         }
 
-        return self::executeScript($env, $script, ['user_id' => Auth::id()]);
+        return self::executeScript($env, $script, [
+            'user_id' => Auth::id(),
+            // Scripts usually check out the head of the branch, which is the latest known push.
+            'commit' => TargetStatus::latestSource($env)?->last_push,
+        ]);
     }
 
     /**
      * Execute a configured script on behalf of a webhook. The weekday limitation only applies to users.
      */
-    public static function runAction(string $action, ?Webhook $webhook = null): bool
+    public static function runAction(string $action, ?Webhook $webhook = null, ?PushData $push = null): bool
     {
         $script = self::getScripts()->get($action);
 
-        return $script && self::executeScript($action, $script, ['webhook_id' => $webhook?->id]);
+        return $script && self::executeScript($action, $script, ['webhook_id' => $webhook?->id, 'commit' => $push?->toCommit()]);
     }
 
     /**
-     * @param  array<string, int|string|null>  $trigger
+     * @param  array<string, mixed>  $trigger
      */
     private static function executeScript(string $action, string $script, array $trigger): bool
     {
