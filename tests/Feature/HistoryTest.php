@@ -6,6 +6,7 @@ use App\Enums\ExecutionStatus;
 use App\Models\Execution;
 use App\Models\Webhook;
 use App\Support\Deployer;
+use App\Support\OutputRecorder;
 use App\Support\ScriptRunner;
 use Mockery\MockInterface;
 use Symfony\Component\Process\Exception\ProcessTimedOutException;
@@ -49,6 +50,7 @@ class HistoryTest extends TestCase
         $this->signIn()->post('/', ['environment' => 'staging'])->assertSessionHasErrors('deploy');
 
         $this->assertSame(ExecutionStatus::Failed, Execution::sole()->status);
+        $this->assertStringContainsString('exceeded the timeout', Execution::sole()->output);
     }
 
     public function test_the_history_is_paginated(): void
@@ -59,5 +61,51 @@ class HistoryTest extends TestCase
 
         $this->signIn()->get('/history')->assertSee('action-30')->assertSee('action-6')->assertDontSee('action-5<', false);
         $this->get('/history?page=2')->assertSee('action-5')->assertDontSee('action-30');
+    }
+
+    public function test_the_complete_output_is_stored(): void
+    {
+        config(['deployment.scripts' => 'staging:sh tests/Fixtures/output.sh']);
+
+        $this->assertFalse(Deployer::runAction('staging'));
+
+        $execution = Execution::sole();
+        $this->assertSame(3, $execution->exit_code);
+        $this->assertStringContainsString("green\n<b>ü</b>\n", $execution->output);
+        $this->assertStringContainsString('problem', $execution->output);
+        $this->signIn()->get("/history/$execution->id")->assertSee('Exit code')->assertDontSee('<b>ü</b>', false);
+    }
+
+    public function test_the_output_can_be_followed(): void
+    {
+        $execution = Execution::create(['action' => 'staging', 'status' => ExecutionStatus::Running, 'started_at' => now(), 'output' => "Größe\n"]);
+
+        $response = $this->signIn()->getJson("/history/$execution->id/output")->assertJson(['output' => "Größe\n", 'offset' => 6, 'finished' => false]);
+        $execution->update(['output' => "Größe\nfertig"]);
+        $execution->finish(true, 0);
+
+        $this->getJson("/history/$execution->id/output?offset=".$response->json('offset'))
+            ->assertExactJson(['output' => 'fertig', 'offset' => 12, 'finished' => true, 'status' => 'Succeeded', 'color' => 'success']);
+    }
+
+    public function test_the_output_is_saved_while_the_script_is_running(): void
+    {
+        $execution = Execution::create(['action' => 'staging', 'status' => ExecutionStatus::Running, 'started_at' => now()]);
+        $recorder = new OutputRecorder($execution);
+
+        $recorder->append("first line\nincompl\xC3");
+        $this->assertSame('first line', $execution->refresh()->output);
+
+        $recorder->append("\xA8te");
+        $recorder->finish();
+        $this->assertSame("first line\nincomplète", $execution->refresh()->output);
+    }
+
+    public function test_guests_can_not_see_the_output(): void
+    {
+        $execution = Execution::create(['action' => 'staging', 'status' => ExecutionStatus::Succeeded, 'started_at' => now()]);
+
+        $this->get("/history/$execution->id")->assertRedirect('/login');
+        $this->getJson("/history/$execution->id/output")->assertUnauthorized();
     }
 }

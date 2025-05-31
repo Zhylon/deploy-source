@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Enums\ExecutionStatus;
 use App\Enums\Role;
+use App\Models\Execution;
 use App\Models\User;
 use App\Models\Webhook;
 use Illuminate\Routing\Route;
@@ -31,6 +33,8 @@ class RolesTest extends TestCase
             'commits' => ['GET', '/commits', self::ALL],
             'activity' => ['GET', '/activity', self::ALL],
             'history' => ['GET', '/history', self::ALL],
+            'history.show' => ['GET', '/history/{execution}', self::ALL],
+            'history.output' => ['GET', '/history/{execution}/output', self::ALL],
             'deploy' => ['POST', '/', self::DEPLOY],
             'webhooks.index' => ['GET', '/settings/webhooks', self::ADMIN],
             'webhooks.create' => ['GET', '/settings/webhooks/create', self::ADMIN],
@@ -55,7 +59,8 @@ class RolesTest extends TestCase
         foreach (self::ALL as $role) {
             $webhook = Webhook::factory()->create();
             $user = User::factory()->create();
-            $response = $this->signIn(role: $role)->call($method, strtr($url, ['{webhook}' => $webhook->id, '{user}' => $user->id]));
+            $execution = Execution::create(['action' => 'staging', 'status' => ExecutionStatus::Succeeded, 'started_at' => now()]);
+            $response = $this->signIn(role: $role)->call($method, strtr($url, ['{webhook}' => $webhook->id, '{user}' => $user->id, '{execution}' => $execution->id]));
 
             in_array($role, $allowed, true) ? $this->assertContains($response->status(), [200, 302], $role->value) : $response->assertForbidden();
         }

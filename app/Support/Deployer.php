@@ -102,18 +102,23 @@ class Deployer
     {
         $execution = Execution::create(['action' => $action, 'status' => ExecutionStatus::Running, 'started_at' => now()] + $trigger);
         ActionStarted::dispatch($execution);
+        $recorder = new OutputRecorder($execution);
         $successful = false;
+        $exitCode = null;
 
         try {
-            $process = app(ScriptRunner::class)->run($script);
+            $process = app(ScriptRunner::class)->run($script, $recorder->append(...));
             $successful = $process->isSuccessful();
+            $exitCode = $process->getExitCode();
 
             Log::channel(config('deployment.logging_channel'))
                 ->info("Executed Script ... $script ... returned: ".trim($process->getOutput().$process->getErrorOutput()));
         } catch (ProcessTimedOutException $exception) {
             Log::channel(config('deployment.logging_channel'))->error($exception->getMessage());
+            $recorder->append("\n".$exception->getMessage());
         } finally {
-            $execution->finish($successful);
+            $recorder->finish();
+            $execution->finish($successful, $exitCode);
             ActionExecuted::dispatch($execution);
         }
 

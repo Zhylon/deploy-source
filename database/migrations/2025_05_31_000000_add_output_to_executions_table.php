@@ -1,0 +1,23 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('executions', function (Blueprint $table) {
+            $table->longText('output')->nullable();
+            $table->smallInteger('exit_code')->nullable();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('executions', function (Blueprint $table) {
+            $table->dropColumn(['output', 'exit_code']);
+        });
+    }
+};

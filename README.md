@@ -21,7 +21,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - Show the latest commits of a Bitbucket repository and highlight the deployed one
 - Manage webhooks and inspect their latest deliveries
 - Activity log of actions, webhooks and logins
-- See who executed which script and whether it was successful
+- See who executed which script and follow its output in the browser
 - Responsive interface with light and dark mode
 - Roles for admins, developers and readers
 - Limit deployments to certain weekdays
@@ -106,8 +106,9 @@ DEPLOY_LIMITATION=mon,tue,wed,thu
 
 Open the application, sign in, and press "Deploy" next to an environment. The actions can be
 shown as cards, as a list or as a compact dropdown, your browser remembers the selected view. The page "History"
-shows all executions, the start page shows the latest actions, webhooks and logins. The output of the
-script is written to `storage/logs/scripts-*.log`.
+shows all executions, the start page shows the latest actions, webhooks and logins. Open an
+execution to see the output of the script, it is updated while the script is running. **All users can read the output**,
+so your scripts should not print any secrets. The output is also written to `storage/logs/scripts-*.log`.
 
 The start page compares the deployed commit of every environment with the latest commit that was pushed to a webhook of
 this environment. Webhooks deploy the commit they received. For executions by users, the application assumes that your

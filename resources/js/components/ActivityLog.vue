@@ -28,7 +28,7 @@ usePolling(async () => {
     <p v-if="entries.length === 0" class="text-body-secondary">Nothing happened yet.</p>
     <ul v-else class="list-group">
         <li v-for="entry in entries" :key="entry.id" class="list-group-item d-flex flex-wrap justify-content-between gap-2">
-            <span class="text-break"><i class="bi bi-circle-fill small me-1" :class="`text-${entry.color}`" aria-hidden="true"></i> {{ entry.message }}</span>
+            <span class="text-break"><i class="bi bi-circle-fill small me-1" :class="`text-${entry.color}`" aria-hidden="true"></i> <a v-if="entry.url" :href="entry.url">{{ entry.message }}</a><template v-else>{{ entry.message }}</template></span>
             <small class="text-body-secondary"><span v-if="entry.user">{{ entry.user }}, </span><time :datetime="entry.date">{{ formatDate(entry.date) }}</time></small>
         </li>
     </ul>

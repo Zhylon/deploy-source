@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ExecutionStatus;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
@@ -12,6 +13,8 @@ use Illuminate\Support\Carbon;
  * @property string $action
  * @property ExecutionStatus $status
  * @property array<string, string>|null $commit
+ * @property string|null $output
+ * @property int|null $exit_code
  * @property Carbon $started_at
  * @property Carbon|null $finished_at
  * @property User|null $user
@@ -21,7 +24,7 @@ class Execution extends Model
 {
     public $timestamps = false;
 
-    protected $fillable = ['action', 'user_id', 'webhook_id', 'status', 'commit', 'started_at', 'finished_at'];
+    protected $fillable = ['action', 'user_id', 'webhook_id', 'status', 'commit', 'output', 'exit_code', 'started_at', 'finished_at'];
 
     /**
      * @return array<string, string>
@@ -34,6 +37,16 @@ class Execution extends Model
             'started_at' => 'datetime',
             'finished_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Lists do not need the output, which may be several megabytes long.
+     *
+     * @param  Builder<Execution>  $query
+     */
+    public function scopeSummary(Builder $query): void
+    {
+        $query->select(['id', 'action', 'user_id', 'webhook_id', 'status', 'commit', 'exit_code', 'started_at', 'finished_at']);
     }
 
     /**
@@ -52,10 +65,11 @@ class Execution extends Model
         return $this->belongsTo(Webhook::class);
     }
 
-    public function finish(bool $successful): void
+    public function finish(bool $successful, ?int $exitCode = null): void
     {
         $this->update([
             'status' => $successful ? ExecutionStatus::Succeeded : ExecutionStatus::Failed,
+            'exit_code' => $exitCode,
             'finished_at' => now(),
         ]);
     }

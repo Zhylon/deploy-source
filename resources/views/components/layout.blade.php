@@ -31,7 +31,7 @@
             <ul class="navbar-nav me-auto">
                 @auth
                     <x-nav-item route="index" icon="rocket-takeoff">{{ __('Overview') }}</x-nav-item>
-                    <x-nav-item route="history" icon="clock-history">{{ __('History') }}</x-nav-item>
+                    <x-nav-item route="history" active="history*" icon="clock-history">{{ __('History') }}</x-nav-item>
                     @can('viewAny', App\Models\Webhook::class)
                         <x-nav-item route="webhooks.index" active="webhooks.*" icon="broadcast">{{ __('Webhooks') }}</x-nav-item>
                     @endcan

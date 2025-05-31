@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Enums\ExecutionStatus;
+use App\Models\Execution;
 use App\Models\Webhook;
 use Exception;
 use Tests\TestCase;
@@ -27,7 +29,10 @@ class CreditsArePresentTest extends TestCase
 
     public function test_the_history_shows_the_credits(): void
     {
+        $execution = Execution::create(['action' => 'staging', 'status' => ExecutionStatus::Succeeded, 'started_at' => now()]);
+
         $this->assertCredits($this->signIn()->get('/history')->assertOk()->getContent());
+        $this->assertCredits($this->get("/history/$execution->id")->assertOk()->getContent());
     }
 
     public function test_the_webhook_settings_show_the_credits(): void

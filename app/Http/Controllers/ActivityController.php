@@ -23,6 +23,7 @@ class ActivityController
             'id' => $log->id,
             'message' => $log->message,
             'user' => $log->user?->name,
+            'url' => isset($log->context['execution_id']) ? route('history.show', $log->context['execution_id']) : null,
             'color' => $log->type->color(),
             'date' => $log->created_at->toIso8601String(),
         ])->all();

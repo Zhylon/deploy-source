@@ -92,7 +92,7 @@ class ActivityLogTest extends TestCase
         $response = $this->signIn()->getJson('/activity')->assertOk()->assertJsonCount(20, 'data');
 
         $this->assertSame(['Entry 25', 'Entry 6'], [$response->json('data.0.message'), $response->json('data.19.message')]);
-        $this->assertSame(['id', 'message', 'user', 'color', 'date'], array_keys($response->json('data.0')));
+        $this->assertSame(['id', 'message', 'user', 'url', 'color', 'date'], array_keys($response->json('data.0')));
         $this->get('/')->assertSee('data-vue="ActivityLog"', false)->assertSee('Entry 25')->assertDontSee('Entry 5&quot;', false);
     }
 

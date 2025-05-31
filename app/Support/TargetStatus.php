@@ -29,7 +29,7 @@ class TargetStatus
     {
         return collect(Deployer::getActions())->map(fn (array $action) => new self(
             $action['label'],
-            Execution::with(['user', 'webhook'])->where(['action' => $action['key'], 'status' => ExecutionStatus::Succeeded])->latest('id')->first(),
+            Execution::summary()->with(['user', 'webhook'])->where(['action' => $action['key'], 'status' => ExecutionStatus::Succeeded])->latest('id')->first(),
             self::latestSource($action['key']),
         ));
     }

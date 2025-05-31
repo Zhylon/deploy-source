@@ -18,7 +18,7 @@
                 <tbody>
                     @foreach($executions as $execution)
                         <tr>
-                            <td>{{ $labels->get($execution->action, $execution->action) }}</td>
+                            <td><a href="{{ route('history.show', $execution) }}">{{ $labels->get($execution->action, $execution->action) }}</a></td>
                             <td>
                                 @if($execution->webhook)
                                     <i class="bi bi-broadcast" aria-hidden="true"></i> {{ $execution->webhook->name }}

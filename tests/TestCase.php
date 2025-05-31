@@ -54,10 +54,16 @@ abstract class TestCase extends BaseTestCase
     protected function expectScript(string $command, bool $successful = true): void
     {
         $process = \Mockery::mock(Process::class, [
-            'isSuccessful' => $successful, 'getOutput' => 'done', 'getErrorOutput' => '',
+            'isSuccessful' => $successful, 'getOutput' => 'done', 'getErrorOutput' => '', 'getExitCode' => $successful ? 0 : 1,
         ]);
 
-        $this->mock(ScriptRunner::class, fn (MockInterface $mock) => $mock->shouldReceive('run')->once()->with($command)->andReturn($process));
+        $this->mock(ScriptRunner::class, fn (MockInterface $mock) => $mock->shouldReceive('run')->once()
+            ->withArgs(fn (string $actual) => $actual === $command)
+            ->andReturnUsing(function (string $command, callable $onOutput) use ($process) {
+                $onOutput('done');
+
+                return $process;
+            }));
     }
 
     protected function expectNoScript(): void
