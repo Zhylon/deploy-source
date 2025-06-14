@@ -32,6 +32,8 @@ class RolesTest extends TestCase
             'index' => ['GET', '/', self::ALL],
             'commits' => ['GET', '/commits', self::ALL],
             'activity' => ['GET', '/activity', self::ALL],
+            'activity.index' => ['GET', '/activity/log', self::ALL],
+            'activity.export' => ['GET', '/activity/log/export', self::DEPLOY],
             'history' => ['GET', '/history', self::ALL],
             'history.show' => ['GET', '/history/{execution}', self::ALL],
             'history.output' => ['GET', '/history/{execution}/output', self::ALL],
@@ -62,7 +64,7 @@ class RolesTest extends TestCase
             $execution = Execution::create(['action' => 'staging', 'status' => ExecutionStatus::Succeeded, 'started_at' => now()]);
             $response = $this->signIn(role: $role)->call($method, strtr($url, ['{webhook}' => $webhook->id, '{user}' => $user->id, '{execution}' => $execution->id]));
 
-            in_array($role, $allowed, true) ? $this->assertContains($response->status(), [200, 302], $role->value) : $response->assertForbidden();
+            in_array($role, $allowed, true) ? $this->assertContains($response->getStatusCode(), [200, 302], $role->value) : $response->assertForbidden();
         }
     }
 

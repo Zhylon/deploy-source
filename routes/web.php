@@ -1,12 +1,14 @@
 <?php
 
 use App\Http\Controllers\ActivityController;
+use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\DeployController;
 use App\Http\Controllers\ExecutionController;
 use App\Http\Controllers\SocialLoginController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WebhookController;
 use App\Http\Controllers\WebhookSettingsController;
+use App\Models\ActivityLog;
 use App\Models\Execution;
 use App\Models\User;
 use App\Models\Webhook;
@@ -28,6 +30,8 @@ Route::middleware(['auth', 'session.fresh', 'approved'])->group(function () {
     Route::get('/', [DeployController::class, 'index'])->name('index');
     Route::get('/commits', [DeployController::class, 'commits'])->name('commits');
     Route::get('/activity', ActivityController::class)->name('activity');
+    Route::get('/activity/log', [ActivityLogController::class, 'index'])->can('viewAny', ActivityLog::class)->name('activity.index');
+    Route::get('/activity/log/export', [ActivityLogController::class, 'export'])->can('export', ActivityLog::class)->name('activity.export');
     Route::get('/history', [ExecutionController::class, 'index'])->can('viewAny', Execution::class)->name('history');
     Route::get('/history/{execution}', [ExecutionController::class, 'show'])->can('view', 'execution')->name('history.show');
     Route::get('/history/{execution}/output', [ExecutionController::class, 'output'])->can('view', 'execution')->name('history.output');

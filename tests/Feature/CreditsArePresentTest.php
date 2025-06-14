@@ -35,6 +35,11 @@ class CreditsArePresentTest extends TestCase
         $this->assertCredits($this->get("/history/$execution->id")->assertOk()->getContent());
     }
 
+    public function test_the_activity_log_shows_the_credits(): void
+    {
+        $this->assertCredits($this->signIn()->get('/activity/log')->assertOk()->getContent());
+    }
+
     public function test_the_webhook_settings_show_the_credits(): void
     {
         $webhook = Webhook::factory()->create();

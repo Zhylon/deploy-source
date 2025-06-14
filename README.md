@@ -20,7 +20,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - See the deployed commit of every environment and whether it is up to date
 - Show the latest commits of a Bitbucket repository and highlight the deployed one
 - Manage webhooks and inspect their latest deliveries
-- Activity log of actions, webhooks and logins
+- Searchable activity log of actions, webhooks, logins and changes of users with CSV export
 - See who executed which script and follow its output in the browser
 - Responsive interface with light and dark mode
 - Roles for admins, developers and readers
@@ -56,6 +56,13 @@ php artisan migrate
 Point the document root of your web server to the `public` directory and configure the `.env` file. Sign in once and make
 yourself an [admin](#roles).
 
+Old entries of the activity log are deleted by the [scheduler](https://laravel.com/docs/scheduling#running-the-scheduler)
+of Laravel, which needs a cron entry:
+
+```
+* * * * * cd /var/www/deploy-source && php artisan schedule:run >> /dev/null 2>&1
+```
+
 ## Configuration
 
 | Variable | Description | Default |
@@ -83,6 +90,7 @@ yourself an [admin](#roles).
 | `DEPLOY_LOGGING_CHANNEL` | Log channel for executed scripts | `scripts` |
 | `DEPLOY_REFRESH_PAGE` | Reload the commits after this many seconds, `0` disables it | `600` |
 | `DEPLOY_REFRESH_ACTIVITY` | Reload the activity log after this many seconds, `0` disables it | `10` |
+| `ACTIVITY_LOG_RETENTION_DAYS` | Delete the entries of the activity log after this many days, `0` keeps them | `365` |
 | `DEPLOY_REMOTE_VERSION_URL` | URL returning the deployed commit as JSON: `{"commit": "abc1234"}` | |
 | `DEPLOY_CACHE_REMOTE_VERSION` | Cache lifetime of the deployed commit in seconds | `100` |
 | `DEPLOY_CACHE_COMMITS` | Cache lifetime of the commit list in seconds | `30` |
@@ -109,6 +117,9 @@ shown as cards, as a list or as a compact dropdown, your browser remembers the s
 shows all executions, the start page shows the latest actions, webhooks and logins. Open an
 execution to see the output of the script, it is updated while the script is running. **All users can read the output**,
 so your scripts should not print any secrets. The output is also written to `storage/logs/scripts-*.log`.
+
+The page "Activity" lists all actions, webhooks, logins and changes of users. It can be filtered and searched, admins and
+developers can export the result as CSV file.
 
 The start page compares the deployed commit of every environment with the latest commit that was pushed to a webhook of
 this environment. Webhooks deploy the commit they received. For executions by users, the application assumes that your
@@ -431,6 +442,10 @@ file with `.env.example`.
 - Every user has a role. Run `php artisan migrate --force`, all existing users become admins and keep their access.
 - New users are readers and can not execute actions unless you change `AUTH_DEFAULT_ROLE`. Change the role on the page
   "Users" or with `php artisan user:role <email> developer`.
+- The output of the scripts is stored in the database and can be read by all users. Make sure that your scripts do not
+  print secrets.
+- Entries of the activity log are deleted after 365 days if the scheduler is running, change it with
+  `ACTIVITY_LOG_RETENTION_DAYS`.
 
 ### From 5.x to 6.0
 

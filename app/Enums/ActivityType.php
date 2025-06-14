@@ -15,6 +15,11 @@ enum ActivityType: string
     case UserActivated = 'user_activated';
     case UserDeactivated = 'user_deactivated';
 
+    public function label(): string
+    {
+        return __(ucfirst(str_replace('_', ' ', $this->value)));
+    }
+
     /**
      * The contextual color of Bootstrap.
      */

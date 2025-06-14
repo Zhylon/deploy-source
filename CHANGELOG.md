@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [7.0.0] - 2025-06-14
+
 ### Added
 
 - Roles for admins, developers and readers (`php artisan user:role`)
@@ -14,6 +16,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - User management for admins: change roles, approve and deactivate users
 - Status of every environment: deployed commit and latest push
 - Store the output and the exit code of every execution and show it live
+- Page for the activity log with filters, search and CSV export
+- Delete old entries of the activity log (`ACTIVITY_LOG_RETENTION_DAYS`)
 
 ### Changed
 

@@ -33,7 +33,7 @@ class ContentSecurityPolicyTest extends TestCase
 
         Execution::create(['action' => 'staging', 'status' => ExecutionStatus::Succeeded, 'started_at' => now()]);
         $this->signIn();
-        foreach (['/', '/history', '/history/1', '/settings/webhooks', '/settings/webhooks/create', '/settings/users', '/login/confirm'] as $url) {
+        foreach (['/', '/activity/log', '/history', '/history/1', '/settings/webhooks', '/settings/webhooks/create', '/settings/users', '/login/confirm'] as $url) {
             $this->assertPolicy($this->get($url)->assertOk());
         }
     }
