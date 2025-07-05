@@ -29,11 +29,11 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - Sign in with Bitbucket, GitHub, GitLab, Gitea, Forgejo, Microsoft, Google, Slack, Keycloak, authentik or
   any other OpenID Connect provider, restricted to the email domains or users you allow
 - Deploy automatically with webhooks from Bitbucket (Cloud and Data Center), GitHub, GitLab, Gitea,
-  Forgejo, Gogs, Azure DevOps and every other service that signs its requests
+  Forgejo, Gogs, Azure DevOps, SourceHut and every other service that signs its requests
 
 ## Requirements
 
-- PHP 8.2, 8.3 or 8.4
+- PHP 8.2, 8.3 or 8.4 with the extension `sodium`
 - Laravel 12 (installed by Composer)
 - A database supported by Laravel (SQLite is sufficient)
 - Node.js 20 or 22 to build the assets
@@ -202,6 +202,39 @@ the HTTP header `X-Webhook-Secret:<secret>`. The repository is written as `proje
 Create the webhook with the provider `forgejo`. Then add a webhook of the type "Forgejo" in *Settings → Webhooks* of
 the repository with the printed URL, the content type `application/json`, the printed secret and the trigger "Push
 events". Forgejo versions before 1.19 only send the headers of Gitea, they are supported as well.
+
+### SourceHut
+
+Create the webhook with the provider `sourcehut`, the repository `~user/name` and the branch. SourceHut signs its
+requests, but every user of SourceHut can create such requests. Therefore the secret has to be added to the URL. Create
+the subscription in the [GraphQL playground](https://git.sr.ht/graphql) of git.sr.ht:
+
+```graphql
+mutation {
+  createGitWebhook(config: {
+    repositoryID: 1234
+    events: [GIT_POST_RECEIVE]
+    url: "https://deploy.example.com/webhooks/sourcehut/1?secret=<secret>"
+    query: """
+      query {
+        webhook {
+          event
+          ... on GitEvent {
+            repository { name owner { canonicalName } }
+            updates {
+              ref { name }
+              new { id ... on Commit { message author { name email } } }
+            }
+          }
+        }
+      }
+    """
+  }) { id }
+}
+```
+
+`query { repository(name: "deploy-source") { id } }` returns the ID of your repository. Set `WEBHOOK_SOURCEHUT_PUBLIC_KEY`
+if you use your own instance. The first push of a new branch is ignored, because SourceHut does not report its name.
 
 ### Generic webhooks
 

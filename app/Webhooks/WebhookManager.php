@@ -11,6 +11,7 @@ use App\Webhooks\Providers\Gitea;
 use App\Webhooks\Providers\GitHub;
 use App\Webhooks\Providers\GitLab;
 use App\Webhooks\Providers\Gogs;
+use App\Webhooks\Providers\SourceHut;
 use Illuminate\Support\Manager;
 use InvalidArgumentException;
 
@@ -72,6 +73,11 @@ class WebhookManager extends Manager
     protected function createGenericDriver(): Generic
     {
         return new Generic;
+    }
+
+    protected function createSourcehutDriver(): SourceHut
+    {
+        return new SourceHut;
     }
 
     public function getDefaultDriver()

@@ -1,0 +1,21 @@
+{
+    "data": {
+        "webhook": {
+            "event": "GIT_POST_RECEIVE",
+            "repository": {"name": "deploy-source", "owner": {"canonicalName": "~zhylon"}},
+            "updates": [
+                {"ref": null, "new": {"id": "1111111111111111111111111111111111111111"}},
+                {"ref": {"name": "refs/tags/v1.0"}, "new": {"id": "2222222222222222222222222222222222222222"}},
+                {"ref": {"name": "refs/heads/old"}, "new": null},
+                {
+                    "ref": {"name": "refs/heads/main"},
+                    "new": {
+                        "id": "da1560886d4f094c3e6c9ef40349f7d38b5d27d7",
+                        "message": "Fix the build\n",
+                        "author": {"name": "Jane Doe", "email": "jane@example.com"}
+                    }
+                }
+            ]
+        }
+    }
+}

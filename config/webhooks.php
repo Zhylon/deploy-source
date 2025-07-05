@@ -22,6 +22,7 @@ return [
         'azure-devops' => 'Azure DevOps',
         'forgejo' => 'Forgejo',
         'generic' => 'Generic',
+        'sourcehut' => 'SourceHut',
     ],
 
     /*
@@ -56,6 +57,20 @@ return [
         'repository' => env('WEBHOOK_GENERIC_REPOSITORY_PATH', 'repository.full_name'),
         'branch' => env('WEBHOOK_GENERIC_BRANCH_PATH', 'ref'),
         'commit' => env('WEBHOOK_GENERIC_COMMIT_PATH', 'after'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | SourceHut
+    |--------------------------------------------------------------------------
+    |
+    | The public Ed25519 key that git.sr.ht uses to sign all webhooks. Change it
+    | if you use your own instance.
+    |
+    */
+
+    'sourcehut' => [
+        'public_key' => env('WEBHOOK_SOURCEHUT_PUBLIC_KEY', 'uX7KWyyDNMaBma4aVbJ/cbUQpdjqczuCyK/HxzV/u+4='),
     ],
 
 ];
