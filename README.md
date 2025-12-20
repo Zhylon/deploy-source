@@ -33,10 +33,10 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 
 ## Requirements
 
-- PHP 8.2, 8.3 or 8.4 with the extension `sodium`
+- PHP 8.2, 8.3, 8.4 or 8.5 with the extension `sodium`
 - Laravel 12 (installed by Composer)
 - A database supported by Laravel (SQLite is sufficient)
-- Node.js 20 or 22 to build the assets
+- Node.js 20, 22 or 24 to build the assets
 
 ## Installation
 

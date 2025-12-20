@@ -8,3 +8,9 @@ parameters:
         - config
         - database
         - routes
+    ignoreErrors:
+        # The class was added in PHP 8.4, the configuration checks the version.
+        -
+            message: '#unknown class Pdo\\Mysql#'
+            path: config/database.php
+            reportUnmatched: false

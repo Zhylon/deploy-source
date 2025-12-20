@@ -7,6 +7,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [7.2.0] - 2025-12-20
+
+### Added
+
+- Support for PHP 8.5
+
+### Changed
+
+- Update dependencies
+
 ## [7.1.2] - 2025-10-11
 
 ### Changed
