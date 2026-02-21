@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'panel_path' => env('FILAMENT_PATH', 'admin'),
     'sources' => env('DEPLOY_SOURCES', 'null:Select Environment'),
     'descriptions' => env('DEPLOY_DESCRIPTIONS'),
     'view' => env('DEPLOY_VIEW', 'cards'), // cards, list or compact

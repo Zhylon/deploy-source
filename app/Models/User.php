@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use App\Enums\Role;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -19,7 +21,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $approved_at
  * @property Carbon|null $deactivated_at
  */
-class User extends Authenticatable
+class User extends Authenticatable implements FilamentUser
 {
     use HasFactory, Notifiable;
 
@@ -61,6 +63,11 @@ class User extends Authenticatable
     public function isActive(): bool
     {
         return $this->approved_at !== null && $this->deactivated_at === null;
+    }
+
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return $this->isActive();
     }
 
     /**

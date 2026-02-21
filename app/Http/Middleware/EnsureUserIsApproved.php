@@ -13,8 +13,11 @@ class EnsureUserIsApproved
      */
     public function handle(Request $request, Closure $next): Response
     {
-        abort_if($request->user()?->deactivated_at !== null, 403, __('Your account has been deactivated.'));
-        abort_if($request->user()?->approved_at === null, 403, __('Your account has not been approved yet.'));
+        // Guests are redirected to the login by the next middleware.
+        $user = $request->user();
+
+        abort_if($user && $user->deactivated_at !== null, 403, __('Your account has been deactivated.'));
+        abort_if($user && $user->approved_at === null, 403, __('Your account has not been approved yet.'));
 
         return $next($request);
     }

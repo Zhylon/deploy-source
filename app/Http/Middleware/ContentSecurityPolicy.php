@@ -21,14 +21,18 @@ class ContentSecurityPolicy
 
         $response = $next($request);
 
-        $response->headers->set('Content-Security-Policy', $this->policy($nonce));
+        $response->headers->set('Content-Security-Policy', $this->policy($nonce, $request->routeIs('filament.*')));
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $response->headers->set('X-Content-Type-Options', 'nosniff');
 
         return $response;
     }
 
-    private function policy(string $nonce): string
+    /**
+     * The admin panel needs two exceptions: Alpine.js evaluates the expressions in the templates
+     * and the components of Filament use style attributes.
+     */
+    private function policy(string $nonce, bool $isPanel): string
     {
         // The development server of Vite, e.g. "http://[::1]:5173"
         $dev = Vite::isRunningHot() ? ' '.rtrim((string) file_get_contents(Vite::hotFile())) : '';
@@ -36,8 +40,9 @@ class ContentSecurityPolicy
 
         return implode('; ', [
             "default-src 'self'",
-            "script-src 'self' 'nonce-$nonce'$dev",
+            "script-src 'self' 'nonce-$nonce'".($isPanel ? " 'unsafe-eval'" : '').$dev,
             "style-src 'self' $style$dev",
+            ...($isPanel ? ["style-src-attr 'unsafe-inline'"] : []),
             // Bootstrap embeds the icons of its components as data URLs.
             "img-src 'self' data:$dev",
             "font-src 'self'$dev",

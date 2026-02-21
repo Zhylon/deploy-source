@@ -22,6 +22,11 @@ class CreditsArePresentTest extends TestCase
         $this->assertCredits($this->get('/login')->assertOk()->getContent());
     }
 
+    public function test_the_admin_panel_shows_the_credits(): void
+    {
+        $this->assertCredits($this->signIn()->get('/admin')->assertOk()->getContent());
+    }
+
     public function test_the_deploy_page_shows_the_credits(): void
     {
         $this->assertCredits($this->signIn()->get('/')->assertOk()->getContent());

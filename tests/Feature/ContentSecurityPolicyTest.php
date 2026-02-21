@@ -38,6 +38,22 @@ class ContentSecurityPolicyTest extends TestCase
         }
     }
 
+    public function test_the_admin_panel_only_has_the_documented_exceptions(): void
+    {
+        $response = $this->signIn()->get('/admin')->assertOk();
+        $policy = (string) $response->headers->get('Content-Security-Policy');
+
+        $this->assertStringNotContainsString('http', $policy);
+        $this->assertSame(1, preg_match("/script-src 'self' 'nonce-(\w+)' 'unsafe-eval';/", $policy, $matches));
+        $this->assertStringContainsString("style-src 'self' 'nonce-$matches[1]'; style-src-attr 'unsafe-inline';", $policy);
+
+        preg_match_all('/<(?:script(?![^>]*\ssrc=)|style)\b[^>]*>/', $response->getContent(), $tags);
+        $this->assertNotEmpty($tags[0]);
+        foreach ($tags[0] as $tag) {
+            $this->assertStringContainsString("nonce=\"$matches[1]\"", $tag);
+        }
+    }
+
     public function test_the_nonce_changes_with_every_request(): void
     {
         $this->assertNotSame(

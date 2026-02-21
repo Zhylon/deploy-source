@@ -33,7 +33,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 
 ## Requirements
 
-- PHP 8.2, 8.3, 8.4 or 8.5 with the extension `sodium`
+- PHP 8.3, 8.4 or 8.5 with the extensions `intl` and `sodium`
 - Laravel 12 (installed by Composer)
 - A database supported by Laravel (SQLite is sufficient)
 - Node.js 20, 22 or 24 to build the assets
@@ -67,6 +67,7 @@ of Laravel, which needs a cron entry:
 
 | Variable | Description | Default |
 |----------|-------------|---------|
+| `FILAMENT_PATH` | Path of the admin panel | `admin` |
 | `DEPLOY_SOURCES` | Environments shown in the UI: `key:Label;key:Label` | `null:Select Environment` |
 | `DEPLOY_SCRIPTS` | Command per environment: `key:command;key:command` | |
 | `DEPLOY_DESCRIPTIONS` | Description per environment: `key:Text;key:Text` | |
@@ -469,6 +470,12 @@ SLACK_REDIRECT_URI="${APP_URL}/login/callback/slack"
 See the [changelog](CHANGELOG.md). Update the code, run `composer install --no-dev`,
 `npm ci && npm run build`, `php artisan migrate --force` and compare your `.env`
 file with `.env.example`.
+
+### From 7.x to 8.0
+
+- PHP 8.3 is required, support for PHP 8.2 was removed. The extension `intl` is needed as well.
+- The interface moved to an admin panel at `/admin`, change the path with `FILAMENT_PATH`. Its assets are published by
+  `composer install`.
 
 ### From 6.x to 7.0
 

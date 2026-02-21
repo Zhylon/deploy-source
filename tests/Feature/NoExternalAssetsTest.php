@@ -37,7 +37,7 @@ class NoExternalAssetsTest extends TestCase
 
         Execution::create(['action' => 'staging', 'status' => ExecutionStatus::Succeeded, 'started_at' => now()]);
         $this->signIn();
-        foreach (['/', '/activity/log', '/history', '/history/1', '/settings/webhooks', '/settings/webhooks/create', '/settings/users', '/login/confirm'] as $url) {
+        foreach (['/', '/admin', '/activity/log', '/history', '/history/1', '/settings/webhooks', '/settings/webhooks/create', '/settings/users', '/login/confirm'] as $url) {
             $this->assertNoExternalAssets($this->get($url)->assertOk()->getContent());
         }
     }
