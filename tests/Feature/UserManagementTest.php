@@ -23,7 +23,7 @@ class UserManagementTest extends TestCase
         $this->signIn();
         $this->travel(16)->minutes();
 
-        $this->post("/settings/users/$user->id/role", ['role' => 'admin'])->assertRedirect('/login/confirm');
+        $this->post("/settings/users/$user->id/role", ['role' => 'admin'])->assertRedirect('/admin/confirm-login');
         $this->assertSame(Role::Reader, $user->refresh()->role);
     }
 

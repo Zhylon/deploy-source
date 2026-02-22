@@ -35,7 +35,7 @@ class GiteaLoginTest extends LoginTestCase
     {
         config(['login.providers.gitea.label' => 'Codeberg']);
 
-        $this->get('/login')->assertSee('Sign in with Codeberg');
+        $this->get('/admin/login')->assertSee('Sign in with Codeberg');
     }
 
     public function test_allowed_users_can_sign_in(): void

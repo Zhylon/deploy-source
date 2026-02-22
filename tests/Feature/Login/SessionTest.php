@@ -22,7 +22,7 @@ class SessionTest extends TestCase
         $this->get('/')->assertOk();
 
         $this->travel(2)->minutes();
-        $this->get('/')->assertRedirect('/login')->assertSessionHasErrors('login');
+        $this->get('/')->assertRedirect('/admin/login')->assertSessionHasErrors('login');
         $this->assertGuest();
     }
 
@@ -38,7 +38,7 @@ class SessionTest extends TestCase
 
     public function test_sessions_without_a_login_time_are_ended(): void
     {
-        $this->signIn()->withSession(['login.at' => null])->get('/')->assertRedirect('/login');
+        $this->signIn()->withSession(['login.at' => null])->get('/')->assertRedirect('/admin/login');
     }
 
     public function test_critical_actions_require_a_recent_login(): void
@@ -47,9 +47,9 @@ class SessionTest extends TestCase
         $this->signIn();
         $this->travel(16)->minutes();
 
-        $this->post('/', ['environment' => 'production'])->assertRedirect('/login/confirm')
+        $this->post('/', ['environment' => 'production'])->assertRedirect('/admin/confirm-login')
             ->assertSessionHas('url.intended', url('/?environment=production'));
-        $this->get('/login/confirm')->assertOk()->assertSee('login/redirect/bitbucket?confirm=1');
+        $this->get('/admin/confirm-login')->assertOk()->assertSee('login/redirect/bitbucket?confirm=1');
     }
 
     public function test_critical_actions_are_executed_after_a_recent_login(): void
@@ -70,10 +70,34 @@ class SessionTest extends TestCase
         $this->post('/', ['environment' => 'staging'])->assertSessionHas('success');
     }
 
-    public function test_the_confirmation_needs_an_enabled_provider(): void
+    public function test_another_provider_can_be_used_for_the_confirmation(): void
     {
-        config(['login.providers.bitbucket.enabled' => false]);
+        config(['login.providers.bitbucket.enabled' => false, 'login.providers.github.enabled' => true]);
 
-        $this->signIn()->get('/login/confirm')->assertRedirect('/login');
+        $this->signIn()->get('/admin/confirm-login')->assertOk()->assertSee('login/redirect/github?confirm=1')->assertDontSee('login/redirect/bitbucket');
+    }
+
+    public function test_the_reason_is_shown_on_the_login_page(): void
+    {
+        $this->signIn();
+        $this->travel(1)->day();
+
+        $this->followingRedirects()->get('/')->assertOk()->assertSee('Your session has expired.')->assertSee('Sign in with Bitbucket');
+    }
+
+    public function test_signed_in_users_skip_the_login_page(): void
+    {
+        $this->signIn()->get('/admin/login')->assertRedirect('/admin');
+    }
+
+    public function test_the_previous_login_url_still_works(): void
+    {
+        $this->get('/login')->assertRedirect('/admin/login');
+    }
+
+    public function test_users_can_sign_out_of_the_panel(): void
+    {
+        $this->signIn()->post('/admin/logout')->assertRedirect('/admin/login');
+        $this->assertGuest();
     }
 }

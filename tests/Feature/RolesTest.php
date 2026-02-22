@@ -28,7 +28,6 @@ class RolesTest extends TestCase
     public static function routes(): array
     {
         return [
-            'login.confirm' => ['GET', '/login/confirm', self::ALL],
             'index' => ['GET', '/', self::ALL],
             'commits' => ['GET', '/commits', self::ALL],
             'activity' => ['GET', '/activity', self::ALL],

@@ -62,14 +62,14 @@ class OidcLoginTest extends LoginTestCase
 
     private function assertAccepted(): void
     {
-        $this->login()->assertRedirect(route('index'));
+        $this->login()->assertRedirect('/admin');
         $this->assertAuthenticated();
         $this->assertDatabaseHas('social_accounts', ['provider' => $this->provider, 'provider_user_id' => '1234']);
     }
 
     private function assertRejected(): void
     {
-        $this->login()->assertRedirect(route('login'))->assertSessionHasErrors('login');
+        $this->login()->assertRedirect('/admin/login')->assertSessionHasErrors('login');
         $this->assertGuest();
         Http::assertSent(fn (Request $request) => $request->url() === 'https://id.example.com/token');
     }
@@ -114,8 +114,8 @@ class OidcLoginTest extends LoginTestCase
     {
         $this->fakeIdentityProvider(issuer: 'https://evil.test');
 
-        $this->get("/login/callback/$this->provider?code=code")->assertRedirect(route('login'));
-        $this->get("/login/redirect/$this->provider")->assertRedirect(route('login'))->assertSessionHasErrors('login');
+        $this->get("/login/callback/$this->provider?code=code")->assertRedirect('/admin/login');
+        $this->get("/login/redirect/$this->provider")->assertRedirect('/admin/login')->assertSessionHasErrors('login');
     }
 
     public function test_the_login_can_be_restricted_to_groups(): void

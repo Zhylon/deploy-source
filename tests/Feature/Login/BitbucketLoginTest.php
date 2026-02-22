@@ -22,10 +22,10 @@ class BitbucketLoginTest extends LoginTestCase
 
     public function test_the_login_page_only_shows_enabled_providers(): void
     {
-        $this->get('/login')->assertOk()->assertSee(route('login.redirect', 'bitbucket'));
+        $this->get('/admin/login')->assertOk()->assertSee(route('login.redirect', 'bitbucket'));
 
         $this->configure(['enabled' => 'false']);
-        $this->get('/login')->assertOk()->assertDontSee(route('login.redirect', 'bitbucket'));
+        $this->get('/admin/login')->assertOk()->assertDontSee(route('login.redirect', 'bitbucket'));
         $this->get('/login/redirect/bitbucket')->assertNotFound();
         $this->get('/login/callback/bitbucket')->assertNotFound();
         $this->get('/login/redirect/unknown')->assertNotFound();
@@ -52,7 +52,7 @@ class BitbucketLoginTest extends LoginTestCase
     {
         $this->fakeIdentity();
 
-        $this->get('/login/callback')->assertRedirect(route('index'));
+        $this->get('/login/callback')->assertRedirect('/admin');
         $this->assertAuthenticated();
     }
 
@@ -117,7 +117,7 @@ class BitbucketLoginTest extends LoginTestCase
         config(['login.require_approval' => true]);
         $this->fakeIdentity();
 
-        $this->get('/login/callback/bitbucket')->assertRedirect(route('index'));
+        $this->get('/login/callback/bitbucket')->assertRedirect('/admin');
         $this->get('/')->assertForbidden();
         $this->post('/', ['environment' => 'staging'])->assertForbidden();
 
@@ -130,7 +130,7 @@ class BitbucketLoginTest extends LoginTestCase
 
     public function test_users_can_sign_out(): void
     {
-        $this->signIn()->post('/logout')->assertRedirect('/login');
+        $this->signIn()->post('/logout')->assertRedirect('/admin/login');
 
         $this->assertGuest();
     }

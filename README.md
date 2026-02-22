@@ -474,6 +474,8 @@ file with `.env.example`.
 ### From 7.x to 8.0
 
 - PHP 8.3 is required, support for PHP 8.2 was removed. The extension `intl` is needed as well.
+- Users sign in at `/admin/login`. The callback URLs did not change, there is nothing to do in the settings of your login
+  providers.
 - The interface moved to an admin panel at `/admin`, change the path with `FILAMENT_PATH`. Its assets are published by
   `composer install`.
 

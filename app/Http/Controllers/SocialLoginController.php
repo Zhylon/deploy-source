@@ -8,11 +8,11 @@ use App\Login\LoginProvider;
 use App\Login\LoginProviders;
 use App\Login\LoginSession;
 use App\Login\UserResolver;
+use Filament\Facades\Filament;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
-use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
@@ -23,9 +23,14 @@ class SocialLoginController
 {
     public function __construct(private LoginProviders $providers) {}
 
-    public function login(): View
+    /**
+     * The login page is part of the admin panel, the previous URL is still used by bookmarks.
+     */
+    public function login(Request $request): RedirectResponse
     {
-        return view('login', ['providers' => $this->providers->enabled()]);
+        $request->session()->reflash();
+
+        return redirect()->to(Filament::getLoginUrl());
     }
 
     public function redirect(Request $request, string $provider): Response
@@ -73,18 +78,7 @@ class SocialLoginController
         Log::channel('logins')->info('Login succeeded', $context);
         LoginSucceeded::dispatch($user, $provider->name(), $request->ip());
 
-        return redirect()->intended(route('index'));
-    }
-
-    /**
-     * Ask the user to sign in again before a critical action.
-     */
-    public function confirm(Request $request): View|RedirectResponse
-    {
-        $provider = $this->providers->find(LoginSession::provider($request));
-
-        // The provider was disabled in the meantime.
-        return $provider ? view('confirm', ['provider' => $provider]) : $this->failed(__('The login failed. Please try again.'));
+        return redirect()->intended(Filament::getUrl());
     }
 
     public function logout(Request $request): RedirectResponse
@@ -93,7 +87,7 @@ class SocialLoginController
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        return redirect()->to(Filament::getLoginUrl());
     }
 
     private function provider(string $name): LoginProvider
@@ -103,6 +97,6 @@ class SocialLoginController
 
     private function failed(string $message): RedirectResponse
     {
-        return redirect()->route('login')->withErrors(['login' => $message]);
+        return redirect()->to(Filament::getLoginUrl())->withErrors(['login' => $message]);
     }
 }

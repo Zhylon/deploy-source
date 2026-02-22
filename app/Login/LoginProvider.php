@@ -3,6 +3,7 @@
 namespace App\Login;
 
 use App\Enums\Role;
+use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Contracts\Provider;
 use Laravel\Socialite\Facades\Socialite;
@@ -31,11 +32,11 @@ abstract class LoginProvider
     }
 
     /**
-     * The name of an icon of Bootstrap Icons.
+     * The logo of the provider, stored in resources/svg/login.
      */
-    public function icon(): string
+    public function icon(): HtmlString
     {
-        return $this->config['icon'] ?? 'box-arrow-in-right';
+        return new HtmlString((string) file_get_contents(resource_path('svg/login/'.($this->config['icon'] ?? 'box-arrow-in-right').'.svg')));
     }
 
     /**

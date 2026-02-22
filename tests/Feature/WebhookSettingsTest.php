@@ -22,8 +22,8 @@ class WebhookSettingsTest extends TestCase
         $this->signIn();
         $this->travel(16)->minutes();
 
-        $this->get('/settings/webhooks')->assertRedirect('/login/confirm')->assertSessionHas('url.intended', url('/settings/webhooks'));
-        $this->post('/settings/webhooks', self::DATA)->assertRedirect('/login/confirm');
+        $this->get('/settings/webhooks')->assertRedirect('/admin/confirm-login')->assertSessionHas('url.intended', url('/settings/webhooks'));
+        $this->post('/settings/webhooks', self::DATA)->assertRedirect('/admin/confirm-login');
         $this->assertDatabaseCount('webhooks', 0);
     }
 

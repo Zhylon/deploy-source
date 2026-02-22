@@ -24,6 +24,6 @@ class EnsureLoginIsRecent
         // Only pages can be opened again after the login.
         redirect()->setIntendedUrl($request->isMethod('GET') ? $request->fullUrl() : url()->previous(route('index')));
 
-        return redirect()->route('login.confirm');
+        return redirect()->route('filament.admin.auth.confirm');
     }
 }

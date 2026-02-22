@@ -28,19 +28,27 @@ class ContentSecurityPolicyTest extends TestCase
 
     public function test_the_pages_comply_with_the_policy(): void
     {
-        $this->assertPolicy($this->get('/login')->assertOk());
         $this->assertPolicy($this->get('/does-not-exist')->assertNotFound());
 
         Execution::create(['action' => 'staging', 'status' => ExecutionStatus::Succeeded, 'started_at' => now()]);
         $this->signIn();
-        foreach (['/', '/activity/log', '/history', '/history/1', '/settings/webhooks', '/settings/webhooks/create', '/settings/users', '/login/confirm'] as $url) {
+        foreach (['/', '/activity/log', '/history', '/history/1', '/settings/webhooks', '/settings/webhooks/create', '/settings/users'] as $url) {
             $this->assertPolicy($this->get($url)->assertOk());
         }
     }
 
     public function test_the_admin_panel_only_has_the_documented_exceptions(): void
     {
-        $response = $this->signIn()->get('/admin')->assertOk();
+        $this->assertPanelPolicy($this->get('/admin/login')->assertOk());
+
+        $this->signIn();
+        foreach (['/admin', '/admin/confirm-login'] as $url) {
+            $this->assertPanelPolicy($this->get($url)->assertOk());
+        }
+    }
+
+    private function assertPanelPolicy(TestResponse $response): void
+    {
         $policy = (string) $response->headers->get('Content-Security-Policy');
 
         $this->assertStringNotContainsString('http', $policy);
@@ -57,8 +65,8 @@ class ContentSecurityPolicyTest extends TestCase
     public function test_the_nonce_changes_with_every_request(): void
     {
         $this->assertNotSame(
-            $this->get('/login')->headers->get('Content-Security-Policy'),
-            $this->get('/login')->headers->get('Content-Security-Policy')
+            $this->get('/admin/login')->headers->get('Content-Security-Policy'),
+            $this->get('/admin/login')->headers->get('Content-Security-Policy')
         );
     }
 }

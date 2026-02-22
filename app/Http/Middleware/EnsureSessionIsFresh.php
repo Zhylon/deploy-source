@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Login\LoginSession;
 use Closure;
+use Filament\Facades\Filament;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
@@ -26,6 +27,6 @@ class EnsureSessionIsFresh
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->guest(route('login'))->withErrors(['login' => __('Your session has expired. Please sign in again.')]);
+        return redirect()->guest(Filament::getLoginUrl())->withErrors(['login' => __('Your session has expired. Please sign in again.')]);
     }
 }

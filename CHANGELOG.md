@@ -11,6 +11,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - Admin panel with Filament 5 (`FILAMENT_PATH`)
 
+### Changed
+
+- The login page is part of the admin panel
+
 ### Removed
 
 - Support for PHP 8.2

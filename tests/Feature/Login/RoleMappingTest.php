@@ -115,7 +115,7 @@ class RoleMappingTest extends LoginTestCase
         $this->fakeIdentity();
         User::factory()->create(['email' => 'jane@example.com'])->forceFill(['deactivated_at' => now()])->save();
 
-        $this->get('/login/callback/bitbucket')->assertRedirect(route('login'))->assertSessionHasErrors('login');
+        $this->get('/login/callback/bitbucket')->assertRedirect('/admin/login')->assertSessionHasErrors('login');
 
         $this->assertGuest();
         $this->assertDatabaseHas('activity_logs', ['type' => 'login_rejected']);

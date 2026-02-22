@@ -3,6 +3,8 @@
 namespace App\Providers\Filament;
 
 use App\Filament\AvatarProviders\InitialsAvatarProvider;
+use App\Filament\Pages\Auth\ConfirmLogin;
+use App\Filament\Pages\Auth\Login;
 use App\Http\Middleware\EnsureSessionIsFresh;
 use App\Http\Middleware\EnsureUserIsApproved;
 use App\Support\Deployer;
@@ -16,6 +18,7 @@ use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Route;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -28,6 +31,9 @@ class AdminPanelProvider extends PanelProvider
             ->brandName(fn (): string => (string) config('app.name'))
             ->brandLogo(fn (): View => view('filament.brand'))
             ->favicon(fn (): string => Deployer::logo())
+            ->login(Login::class)
+            ->livewireComponents([ConfirmLogin::class])
+            ->authenticatedRoutes(fn () => Route::get('/confirm-login', ConfirmLogin::class)->name('auth.confirm'))
             ->colors(['primary' => Color::Blue])
             // Nothing may be loaded from other hosts, neither fonts nor avatars.
             ->font('Inter Variable', provider: LocalFontProvider::class)

@@ -19,7 +19,7 @@ class CreditsArePresentTest extends TestCase
 
     public function test_the_login_page_shows_the_credits(): void
     {
-        $this->assertCredits($this->get('/login')->assertOk()->getContent());
+        $this->assertCredits($this->get('/admin/login')->assertOk()->getContent());
     }
 
     public function test_the_admin_panel_shows_the_credits(): void
@@ -61,7 +61,7 @@ class CreditsArePresentTest extends TestCase
 
     public function test_the_confirmation_page_shows_the_credits(): void
     {
-        $this->assertCredits($this->signIn()->get('/login/confirm')->assertOk()->getContent());
+        $this->assertCredits($this->signIn()->get('/admin/confirm-login')->assertOk()->getContent());
     }
 
     public function test_the_error_pages_show_the_credits(): void

@@ -40,7 +40,7 @@ class DeployController
         if (Deployer::isCritical($environment) && ! LoginSession::isConfirmed($request)) {
             redirect()->setIntendedUrl(route('index', ['environment' => $environment]));
 
-            return redirect()->route('login.confirm');
+            return redirect()->route('filament.admin.auth.confirm');
         }
 
         $bool = Deployer::deploy($environment);

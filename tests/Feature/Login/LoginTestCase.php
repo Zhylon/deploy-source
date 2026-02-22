@@ -42,16 +42,16 @@ abstract class LoginTestCase extends TestCase
 
     protected function assertLoginAccepted(): void
     {
-        $this->get("/login/callback/$this->provider")->assertRedirect(route('index'));
+        $this->get("/login/callback/$this->provider")->assertRedirect('/admin');
         $this->assertAuthenticated();
-        $this->get('/')->assertOk();
+        $this->get('/admin')->assertOk();
         $this->assertDatabaseHas('activity_logs', ['type' => 'login']);
         $this->assertDatabaseHas('social_accounts', ['provider' => $this->provider, 'provider_user_id' => '1234']);
     }
 
     protected function assertLoginRejected(): void
     {
-        $this->get("/login/callback/$this->provider")->assertRedirect(route('login'))->assertSessionHasErrors('login');
+        $this->get("/login/callback/$this->provider")->assertRedirect('/admin/login')->assertSessionHasErrors('login');
         $this->assertGuest();
         $this->assertDatabaseCount('users', 0);
     }

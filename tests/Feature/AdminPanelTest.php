@@ -12,7 +12,7 @@ class AdminPanelTest extends TestCase
 {
     public function test_guests_are_redirected_to_the_login(): void
     {
-        $this->get('/admin')->assertRedirect('/login');
+        $this->get('/admin')->assertRedirect('/admin/login');
     }
 
     public function test_active_users_can_open_the_panel(): void
@@ -36,7 +36,7 @@ class AdminPanelTest extends TestCase
         $this->signIn();
         $this->travel(721)->minutes();
 
-        $this->get('/admin')->assertRedirect('/login');
+        $this->get('/admin')->assertRedirect('/admin/login');
         $this->assertGuest();
     }
 
