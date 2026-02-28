@@ -42,7 +42,7 @@ class ContentSecurityPolicyTest extends TestCase
         $this->assertPanelPolicy($this->get('/admin/login')->assertOk());
 
         $this->signIn();
-        foreach (['/admin', '/admin/confirm-login'] as $url) {
+        foreach (['/admin', '/admin/scripts', '/admin/scripts/create', '/admin/confirm-login'] as $url) {
             $this->assertPanelPolicy($this->get($url)->assertOk());
         }
     }

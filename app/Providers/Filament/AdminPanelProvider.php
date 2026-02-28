@@ -5,6 +5,7 @@ namespace App\Providers\Filament;
 use App\Filament\AvatarProviders\InitialsAvatarProvider;
 use App\Filament\Pages\Auth\ConfirmLogin;
 use App\Filament\Pages\Auth\Login;
+use App\Http\Middleware\EnsureLoginIsRecent;
 use App\Http\Middleware\EnsureSessionIsFresh;
 use App\Http\Middleware\EnsureUserIsApproved;
 use App\Support\Deployer;
@@ -51,6 +52,7 @@ class AdminPanelProvider extends PanelProvider
                 DispatchServingFilamentEvent::class,
             ])
             // Livewire has to repeat the checks for every request of a component.
+            ->persistentMiddleware([EnsureLoginIsRecent::class])
             ->authMiddleware([
                 EnsureUserIsApproved::class,
                 Authenticate::class,

@@ -8,6 +8,7 @@ use App\Events\ActionExecuted;
 use App\Events\ActionStarted;
 use App\Events\LoginRejected;
 use App\Events\LoginSucceeded;
+use App\Events\ScriptChanged;
 use App\Events\UserChanged;
 use App\Events\WebhookReceived;
 use App\Events\WebhookRejected;
@@ -76,6 +77,17 @@ class RecordActivity
         };
 
         $this->logger->log($event->type, $change, $event->actor?->id, ['affected_user_id' => $event->user->id] + $event->changes);
+    }
+
+    public function handleScriptChanged(ScriptChanged $event): void
+    {
+        $verb = str_replace('script_', '', $event->type->value);
+
+        $this->logger->log($event->type, "The script \"{$event->script->label}\" was $verb", $event->actor?->id, array_filter([
+            'script_id' => $event->script->id,
+            'action' => $event->script->name,
+            'changes' => $event->changes,
+        ]));
     }
 
     private function logExecution(Execution $execution, ActivityType $type, string $verb): void

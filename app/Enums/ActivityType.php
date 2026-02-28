@@ -14,6 +14,11 @@ enum ActivityType: string
     case RoleChanged = 'role_changed';
     case UserActivated = 'user_activated';
     case UserDeactivated = 'user_deactivated';
+    case ScriptCreated = 'script_created';
+    case ScriptUpdated = 'script_updated';
+    case ScriptDeleted = 'script_deleted';
+    case ScriptRestored = 'script_restored';
+    case ScriptsReordered = 'scripts_reordered';
 
     public function label(): string
     {
