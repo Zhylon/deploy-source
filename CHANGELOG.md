@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Admin panel with Filament 5 (`FILAMENT_PATH`)
 - Scripts are managed in the admin panel: roles, weekdays, confirmation and order
 - Changes of scripts are recorded in the activity log
+- Import the scripts of the environment file with `php artisan scripts:import-env`
 
 ### Changed
 

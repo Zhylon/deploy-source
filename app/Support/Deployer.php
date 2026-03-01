@@ -32,6 +32,11 @@ class Deployer
         return self::getArrayFromConfig('deployment.scripts');
     }
 
+    public static function getDescriptions(): Collection
+    {
+        return self::getArrayFromConfig('deployment.descriptions');
+    }
+
     /**
      * The environments that have a script, prepared for the user interface.
      *
@@ -40,7 +45,7 @@ class Deployer
     public static function getActions(): array
     {
         $scripts = self::getScripts();
-        $descriptions = self::getArrayFromConfig('deployment.descriptions');
+        $descriptions = self::getDescriptions();
 
         return self::getSources()
             ->filter(fn ($label, $key) => $scripts->has($key))

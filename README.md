@@ -474,6 +474,15 @@ file with `.env.example`.
 ### From 7.x to 8.0
 
 - PHP 8.3 is required, support for PHP 8.2 was removed. The extension `intl` is needed as well.
+- Scripts are stored in the database. Copy the scripts, labels, descriptions, critical actions and weekdays from your
+  `.env` file and check the result on the page "Scripts" of the admin panel:
+
+  ```bash
+  php artisan migrate --force
+  php artisan scripts:import-env
+  ```
+
+  Commands that need a shell are wrapped in `sh -c '...'`. Webhooks keep working, because the names do not change.
 - Users sign in at `/admin/login`. The callback URLs did not change, there is nothing to do in the settings of your login
   providers.
 - The interface moved to an admin panel at `/admin`, change the path with `FILAMENT_PATH`. Its assets are published by
