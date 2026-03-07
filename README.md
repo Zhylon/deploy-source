@@ -16,15 +16,15 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 
 ## Features
 
-- Run a predefined script per environment
-- See the deployed commit of every environment and whether it is up to date
+- Execute predefined scripts or create flag files for other processes
+- See the deployed commit of every script and whether it is up to date
 - Show the latest commits of a Bitbucket repository and highlight the deployed one
 - Manage webhooks and inspect their latest deliveries
 - Searchable activity log of actions, webhooks, logins and changes of users with CSV export
 - See who executed which script and follow its output in the browser
 - Responsive interface with light and dark mode
 - Roles for admins, developers and readers
-- Limit deployments to certain weekdays
+- Limit scripts to certain roles and weekdays
 - Require a recent login for critical actions
 - Sign in with Bitbucket, GitHub, GitLab, Gitea, Forgejo, Microsoft, Google, Slack, Keycloak, authentik or
   any other OpenID Connect provider, restricted to the email domains or users you allow
@@ -67,14 +67,9 @@ of Laravel, which needs a cron entry:
 
 | Variable | Description | Default |
 |----------|-------------|---------|
+| `APP_TIMEZONE` | Timezone of all dates and of the weekdays of the scripts, e.g. `Europe/Berlin` | `UTC` |
 | `FILAMENT_PATH` | Path of the admin panel | `admin` |
-| `DEPLOY_SOURCES` | Environments shown in the UI: `key:Label;key:Label` | `null:Select Environment` |
-| `DEPLOY_SCRIPTS` | Command per environment: `key:command;key:command` | |
-| `DEPLOY_DESCRIPTIONS` | Description per environment: `key:Text;key:Text` | |
-| `DEPLOY_VIEW` | Initial view of the actions: `cards`, `list` or `compact` | `cards` |
-| `DEPLOY_CRITICAL_ACTIONS` | Keys that require a confirmation and a recent login, separated by commas, e.g. `production` | |
 | `DEPLOY_SCRIPT_TIMEOUT` | Maximum runtime of a script in seconds | `300` |
-| `DEPLOY_LIMITATION` | Weekdays on which users may deploy | `mon,tue,wed,thu,fri,sat,sun` |
 | `WEBHOOK_GITHUB_ALLOW_SHA1` | Accept the SHA-1 signature of old GitHub Enterprise servers | `false` |
 | `AUTH_REQUIRE_APPROVAL` | New users have to be approved by an admin or with `php artisan user:approve <email>` | `false` |
 | `AUTH_DEFAULT_ROLE` | Role of new users: `admin`, `developer` or `reader` | `reader` |
@@ -102,32 +97,33 @@ of Laravel, which needs a cron entry:
 | `DEPLOY_BITBUCKET_AUTH_USERNAME` | Username for the Bitbucket API | |
 | `DEPLOY_BITBUCKET_AUTH_PASSWORD` | App password for the Bitbucket API | |
 
-Example:
-
-```dotenv
-DEPLOY_SOURCES="null:Select Environment;staging:Staging;production:Production"
-DEPLOY_SCRIPTS="staging:/var/www/staging/deploy.sh;production:/var/www/production/deploy.sh"
-DEPLOY_DESCRIPTIONS="staging:Latest version for testing;production:Public website"
-DEPLOY_LIMITATION=mon,tue,wed,thu
-```
-
 ## Usage
 
-Open the application, sign in, and press "Deploy" next to an environment. The actions can be
-shown as cards, as a list or as a compact dropdown, your browser remembers the selected view. The page "History"
-shows all executions, the start page shows the latest actions, webhooks and logins. Open an
-execution to see the output of the script, it is updated while the script is running. **All users can read the output**,
-so your scripts should not print any secrets. The output is also written to `storage/logs/scripts-*.log`.
+Admins manage the scripts on the page "Scripts" of the admin panel. A script either executes a command or creates a flag
+file for another process, e.g. a cron job of the root user. The settings define who may execute it and on which weekdays,
+in the timezone `APP_TIMEZONE`. Commands are executed without a shell in the directory of the application, use
+`sh -c '...'` if you need pipes, variables or several commands.
+
+Open the page "Deploy" and press the button of a script. Locked scripts show the reason. The page "History" shows all
+executions. Open an execution to see the output of the script, it is updated while the script is running. **All users can
+read the output**, so your scripts should not print any secrets. The output is also written to
+`storage/logs/scripts-*.log`.
+
+Scripts are executed by the queue. With the default `QUEUE_CONNECTION=sync` the browser waits until the script is
+finished. Use the `database` connection for longer scripts and keep a worker running:
+
+```bash
+php artisan queue:work --timeout=360
+```
 
 The page "Activity" lists all actions, webhooks, logins and changes of users. It can be filtered and searched, admins and
 developers can export the result as CSV file.
 
-The start page compares the deployed commit of every environment with the latest commit that was pushed to a webhook of
-this environment. Webhooks deploy the commit they received. For executions by users, the application assumes that your
+The start page compares the deployed commit of every script with the latest commit that was pushed to a webhook of
+this script. Webhooks deploy the commit they received. For executions by users, the application assumes that your
 script checks out the latest pushed commit.
 
-Scripts listed in `DEPLOY_CRITICAL_ACTIONS` have to be confirmed in a dialog and can only be executed shortly after a
-login. If the login is older than
+Scripts with the option "Requires confirmation" can only be executed shortly after a login. If the login is older than
 `AUTH_CONFIRMATION_TIMEOUT`, you have to sign in with your provider again. Microsoft and OpenID Connect providers are
 instructed to ask for the credentials, other providers may confirm an existing session without a password.
 
@@ -139,7 +135,7 @@ also lists the latest deliveries and why nothing happened: requests with an inva
 and branches that do not match the settings are "ignored".
 
 The repository and the branch are optional and support wildcards such as `release/*`. You can also create a webhook on
-the command line with the key of a script from `DEPLOY_SCRIPTS`:
+the command line with the name of a script:
 
 ```bash
 php artisan webhook:create <provider> staging --repository=zhylon/deploy-source --branch=main
@@ -150,7 +146,7 @@ webhook is answered, which exceeds the time limit of most providers. Use the `da
 longer scripts and keep a worker running:
 
 ```bash
-php artisan queue:work
+php artisan queue:work --timeout=360
 ```
 
 ### Bitbucket
@@ -482,7 +478,8 @@ file with `.env.example`.
   php artisan scripts:import-env
   ```
 
-  Commands that need a shell are wrapped in `sh -c '...'`. Webhooks keep working, because the names do not change.
+  The variables `DEPLOY_SOURCES`, `DEPLOY_SCRIPTS`, `DEPLOY_DESCRIPTIONS`, `DEPLOY_VIEW`, `DEPLOY_CRITICAL_ACTIONS` and
+  `DEPLOY_LIMITATION` are not used anymore and can be removed afterwards. Commands that need a shell are wrapped in `sh -c '...'`. Webhooks keep working, because the names do not change.
 - Users sign in at `/admin/login`. The callback URLs did not change, there is nothing to do in the settings of your login
   providers.
 - The interface moved to an admin panel at `/admin`, change the path with `FILAMENT_PATH`. Its assets are published by

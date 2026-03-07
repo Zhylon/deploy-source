@@ -2,8 +2,9 @@
 
 namespace App\Jobs;
 
+use App\Models\Script;
 use App\Models\Webhook;
-use App\Support\Deployer;
+use App\Support\ScriptExecutor;
 use App\Webhooks\PushData;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -24,15 +25,9 @@ class ProcessWebhookPush implements ShouldQueue
      */
     public int $tries = 1;
 
-    public int $timeout;
+    public function __construct(public Webhook $webhook, public PushData $push) {}
 
-    public function __construct(public Webhook $webhook, public PushData $push)
-    {
-        // The script is stopped by its own timeout first.
-        $this->timeout = (int) config('deployment.script_timeout') + 30;
-    }
-
-    public function handle(): void
+    public function handle(ScriptExecutor $executor): void
     {
         Log::channel(config('deployment.logging_channel'))->info('Webhook received', [
             'webhook' => $this->webhook->name,
@@ -42,6 +37,14 @@ class ProcessWebhookPush implements ShouldQueue
             'commit' => $this->push->commit,
         ]);
 
-        Deployer::runAction($this->webhook->action, $this->webhook, $this->push);
+        // The limitation to weekdays only applies to users.
+        $script = Script::firstWhere(['name' => $this->webhook->action, 'is_active' => true]);
+        if (! $script) {
+            Log::channel(config('deployment.logging_channel'))->warning("The script \"{$this->webhook->action}\" does not exist or is disabled.");
+
+            return;
+        }
+
+        $executor->queue($script, webhook: $this->webhook, push: $this->push);
     }
 }

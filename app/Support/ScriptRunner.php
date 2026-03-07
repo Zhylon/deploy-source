@@ -2,25 +2,24 @@
 
 namespace App\Support;
 
+use App\Models\Script;
 use Symfony\Component\Process\Process;
 
 /**
- * Runs the commands that are configured in the environment file.
- *
  * @author Tobias Maxham <git@zhylon.net>
  */
 class ScriptRunner
 {
     /**
-     * Never pass user input to this method, the command is executed by a shell.
+     * The command is split into its arguments and executed without a shell.
      *
-     * @param  callable(string): void|null  $onOutput  Receives the output while the command is running
+     * @param  callable(string): void  $onOutput  Receives the output while the command is running
      */
-    public function run(string $command, ?callable $onOutput = null): Process
+    public function run(Script $script, callable $onOutput): Process
     {
-        $process = Process::fromShellCommandline($command, base_path());
-        $process->setTimeout(config('deployment.script_timeout'));
-        $process->run($onOutput ? fn (string $type, string $output) => $onOutput($output) : null);
+        $process = new Process(CommandLine::parse((string) $script->command), base_path());
+        $process->setTimeout((float) config('deployment.script_timeout'));
+        $process->run(fn (string $type, string $output) => $onOutput($output));
 
         return $process;
     }

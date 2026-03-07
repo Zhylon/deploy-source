@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Enums\ExecutionStatus;
 use App\Models\Execution;
+use App\Models\Script;
 use App\Models\Webhook;
 use Illuminate\Support\Collection;
 
@@ -27,10 +28,10 @@ class TargetStatus
      */
     public static function all(): Collection
     {
-        return collect(Deployer::getActions())->map(fn (array $action) => new self(
-            $action['label'],
-            Execution::summary()->with(['user', 'webhook'])->where(['action' => $action['key'], 'status' => ExecutionStatus::Succeeded])->latest('id')->first(),
-            self::latestSource($action['key']),
+        return Script::where('is_active', true)->orderBy('sort_order')->get()->toBase()->map(fn (Script $script) => new self(
+            $script->label,
+            Execution::summary()->with(['user', 'webhook'])->where(['action' => $script->name, 'status' => ExecutionStatus::Succeeded])->latest('id')->first(),
+            self::latestSource($script->name),
         ));
     }
 

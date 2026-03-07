@@ -17,7 +17,7 @@ class EnsureLoginIsRecent
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (LoginSession::isConfirmed($request)) {
+        if (LoginSession::isConfirmed()) {
             return $next($request);
         }
 

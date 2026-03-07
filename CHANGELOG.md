@@ -13,14 +13,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Scripts are managed in the admin panel: roles, weekdays, confirmation and order
 - Changes of scripts are recorded in the activity log
 - Import the scripts of the environment file with `php artisan scripts:import-env`
+- Page "Deploy" in the admin panel, scripts are executed by the queue
+- Scripts can create a flag file for another process
 
 ### Changed
 
 - The login page is part of the admin panel
+- Commands are executed without a shell
 
 ### Removed
 
 - Support for PHP 8.2
+- Scripts in the environment file (`DEPLOY_SOURCES`, `DEPLOY_SCRIPTS`, `DEPLOY_DESCRIPTIONS`, `DEPLOY_VIEW`, `DEPLOY_CRITICAL_ACTIONS`, `DEPLOY_LIMITATION`)
 
 ## [7.2.0] - 2025-12-20
 

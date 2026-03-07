@@ -2,8 +2,8 @@
 
 namespace App\Console\Commands;
 
+use App\Models\Script;
 use App\Models\Webhook;
-use App\Support\Deployer;
 use App\Webhooks\WebhookManager;
 use Illuminate\Console\Command;
 
@@ -11,7 +11,7 @@ class CreateWebhook extends Command
 {
     protected $signature = 'webhook:create
         {provider : The repository provider}
-        {action : The key of the script in DEPLOY_SCRIPTS}
+        {action : The name of the script}
         {--name= : A name to recognize the webhook}
         {--repository= : Only accept pushes to this repository, e.g. "zhylon/deploy-source"}
         {--branch= : Only accept pushes to this branch, e.g. "main" or "release/*"}
@@ -30,8 +30,8 @@ class CreateWebhook extends Command
             return self::FAILURE;
         }
 
-        if (! Deployer::getScripts()->has($action)) {
-            $this->error("There is no script \"$action\" in DEPLOY_SCRIPTS.");
+        if (! Script::where('name', $action)->exists()) {
+            $this->error("There is no script \"$action\".");
 
             return self::FAILURE;
         }

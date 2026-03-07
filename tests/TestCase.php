@@ -3,12 +3,16 @@
 namespace Tests;
 
 use App\Enums\Role;
+use App\Filament\Pages\Deploy;
+use App\Models\Script;
 use App\Models\User;
 use App\Support\ScriptRunner;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Http\Client\Factory;
 use Illuminate\Support\Facades\Http;
+use Livewire\Features\SupportTesting\Testable;
+use Livewire\Livewire;
 use Mockery\MockInterface;
 use Symfony\Component\Process\Process;
 
@@ -16,15 +20,18 @@ abstract class TestCase extends BaseTestCase
 {
     use RefreshDatabase;
 
+    protected bool $createScripts = true;
+
     protected function setUp(): void
     {
         parent::setUp();
 
-        config([
-            'deployment.sources' => 'null:Select Environment;staging:Staging;production:Production;broken:No script',
-            'deployment.scripts' => 'staging:deploy.sh staging;production:deploy.sh https://example.com',
-            'deployment.deploy_limitation' => 'mon,tue,wed,thu,fri,sat,sun',
-        ]);
+        if ($this->createScripts) {
+            Script::withoutEvents(function () {
+                Script::factory()->create(['name' => 'staging', 'label' => 'Staging', 'command' => 'deploy.sh staging', 'sort_order' => 1]);
+                Script::factory()->create(['name' => 'production', 'label' => 'Production', 'command' => 'deploy.sh https://example.com', 'sort_order' => 2]);
+            });
+        }
 
         Http::fake();
         $this->withoutVite();
@@ -51,6 +58,16 @@ abstract class TestCase extends BaseTestCase
         return $this->actingAs($user);
     }
 
+    /**
+     * Press the button of a script in the admin panel.
+     *
+     * @return Testable<Deploy>
+     */
+    protected function execute(string $name): Testable
+    {
+        return Livewire::test(Deploy::class)->callAction('execute', arguments: ['script' => Script::withTrashed()->firstWhere('name', $name)?->id]);
+    }
+
     protected function expectScript(string $command, bool $successful = true): void
     {
         $process = \Mockery::mock(Process::class, [
@@ -58,8 +75,8 @@ abstract class TestCase extends BaseTestCase
         ]);
 
         $this->mock(ScriptRunner::class, fn (MockInterface $mock) => $mock->shouldReceive('run')->once()
-            ->withArgs(fn (string $actual) => $actual === $command)
-            ->andReturnUsing(function (string $command, callable $onOutput) use ($process) {
+            ->withArgs(fn (Script $script) => $script->command === $command)
+            ->andReturnUsing(function (Script $script, callable $onOutput) use ($process) {
                 $onOutput('done');
 
                 return $process;

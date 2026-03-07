@@ -31,6 +31,9 @@
             <ul class="navbar-nav me-auto">
                 @auth
                     <x-nav-item route="index" icon="rocket-takeoff">{{ __('Overview') }}</x-nav-item>
+                    @can('create', App\Models\Execution::class)
+                        <x-nav-item route="filament.admin.pages.deploy" icon="play">{{ __('Deploy') }}</x-nav-item>
+                    @endcan
                     <x-nav-item route="history" active="history*" icon="clock-history">{{ __('History') }}</x-nav-item>
                     <x-nav-item route="activity.index" icon="list-check">{{ __('Activity') }}</x-nav-item>
                     @can('viewAny', App\Models\Webhook::class)

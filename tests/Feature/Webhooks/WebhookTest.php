@@ -59,7 +59,7 @@ class WebhookTest extends TestCase
 
         $this->postJson($webhook->url(), ['secret' => 'secret', 'branches' => ['main']])->assertStatus(202);
 
-        Queue::assertPushed(ProcessWebhookPush::class, fn ($job) => $job->webhook->is($webhook) && $job->push->branch === 'main' && $job->timeout > 300);
+        Queue::assertPushed(ProcessWebhookPush::class, fn ($job) => $job->webhook->is($webhook) && $job->push->branch === 'main');
     }
 
     public function test_other_branches_and_repositories_are_ignored(): void

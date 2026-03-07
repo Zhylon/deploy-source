@@ -1,5 +1,5 @@
-<x-layout :title="$label">
-    <h1 class="h2 mb-4">{{ $label }}</h1>
+<x-layout :title="$execution->label()">
+    <h1 class="h2 mb-4">{{ $execution->label() }}</h1>
 
     <dl class="row">
         <dt class="col-sm-3">{{ __('Executed by') }}</dt>

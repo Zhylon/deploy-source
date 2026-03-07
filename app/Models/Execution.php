@@ -18,6 +18,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon $started_at
  * @property Carbon|null $finished_at
  * @property User|null $user
+ * @property Script|null $script
  * @property Webhook|null $webhook
  */
 class Execution extends Model
@@ -47,6 +48,21 @@ class Execution extends Model
     public function scopeSummary(Builder $query): void
     {
         $query->select(['id', 'action', 'user_id', 'webhook_id', 'status', 'commit', 'exit_code', 'started_at', 'finished_at']);
+    }
+
+    /**
+     * The history also contains scripts that were deleted.
+     *
+     * @return BelongsTo<Script, $this>
+     */
+    public function script(): BelongsTo
+    {
+        return $this->belongsTo(Script::class, 'action', 'name')->withTrashed();
+    }
+
+    public function label(): string
+    {
+        return $this->script->label ?? $this->action;
     }
 
     /**

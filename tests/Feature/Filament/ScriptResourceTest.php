@@ -16,6 +16,8 @@ use Tests\TestCase;
 
 class ScriptResourceTest extends TestCase
 {
+    protected bool $createScripts = false;
+
     public function test_only_admins_manage_scripts(): void
     {
         $script = Script::factory()->create();

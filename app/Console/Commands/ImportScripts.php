@@ -4,8 +4,8 @@ namespace App\Console\Commands;
 
 use App\Enums\ScriptRoles;
 use App\Models\Script;
-use App\Support\Deployer;
 use Illuminate\Console\Command;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 class ImportScripts extends Command
@@ -18,16 +18,16 @@ class ImportScripts extends Command
 
     public function handle(): int
     {
-        $scripts = Deployer::getScripts();
+        $scripts = $this->map('scripts');
         if ($scripts->isEmpty()) {
             $this->warn('There are no scripts in DEPLOY_SCRIPTS.');
 
             return self::SUCCESS;
         }
 
-        $labels = Deployer::getSources();
-        $descriptions = Deployer::getDescriptions();
-        $weekdays = Deployer::allowedDays()->map(fn (string $day) => self::WEEKDAYS[Str::lower(trim($day))] ?? null)->filter()->unique()->sort()->values()->all();
+        $labels = $this->map('sources');
+        $descriptions = $this->map('descriptions');
+        $weekdays = $this->list('limitation')->map(fn (string $day) => self::WEEKDAYS[Str::lower($day)] ?? null)->filter()->unique()->sort()->values()->all();
         $position = (int) Script::max('sort_order');
 
         // The order of the labels was the order in the user interface.
@@ -45,7 +45,7 @@ class ImportScripts extends Command
                 'command' => $this->command($scripts->get($name)),
                 'allowed_roles' => ScriptRoles::AdminAndDeveloper,
                 'allowed_weekdays' => $weekdays,
-                'requires_confirmation' => Deployer::isCritical((string) $name),
+                'requires_confirmation' => $this->list('critical_actions')->contains($name),
                 'sort_order' => ++$position,
             ]);
             $this->info("Imported \"$name\": $script->command");
@@ -64,5 +64,26 @@ class ImportScripts extends Command
         }
 
         return "sh -c '".str_replace("'", "'\\''", $command)."'";
+    }
+
+    /**
+     * Values are written as "key:value;key:value". Only the first colon separates key and value.
+     *
+     * @return Collection<string, string>
+     */
+    private function map(string $key): Collection
+    {
+        return collect(explode(';', (string) config("deployment.import.$key")))
+            ->map(fn (string $item) => explode(':', $item, 2))
+            ->filter(fn (array $item) => count($item) === 2)
+            ->mapWithKeys(fn (array $item) => [trim($item[0]) => trim($item[1])]);
+    }
+
+    /**
+     * @return Collection<int, string>
+     */
+    private function list(string $key): Collection
+    {
+        return collect(explode(',', (string) config("deployment.import.$key")))->map(fn (string $item) => trim($item));
     }
 }

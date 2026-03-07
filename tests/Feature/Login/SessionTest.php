@@ -6,13 +6,6 @@ use Tests\TestCase;
 
 class SessionTest extends TestCase
 {
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        config(['deployment.critical_actions' => 'production, database']);
-    }
-
     public function test_the_session_ends_after_the_maximum_lifetime(): void
     {
         config(['login.session_max_lifetime' => 60]);
@@ -41,33 +34,9 @@ class SessionTest extends TestCase
         $this->signIn()->withSession(['login.at' => null])->get('/')->assertRedirect('/admin/login');
     }
 
-    public function test_critical_actions_require_a_recent_login(): void
+    public function test_the_confirmation_page_forces_a_new_login(): void
     {
-        $this->expectNoScript();
-        $this->signIn();
-        $this->travel(16)->minutes();
-
-        $this->post('/', ['environment' => 'production'])->assertRedirect('/admin/confirm-login')
-            ->assertSessionHas('url.intended', url('/?environment=production'));
-        $this->get('/admin/confirm-login')->assertOk()->assertSee('login/redirect/bitbucket?confirm=1');
-    }
-
-    public function test_critical_actions_are_executed_after_a_recent_login(): void
-    {
-        $this->expectScript('deploy.sh https://example.com');
-        $this->signIn();
-        $this->travel(14)->minutes();
-
-        $this->post('/', ['environment' => 'production'])->assertRedirect('/')->assertSessionHas('success');
-    }
-
-    public function test_other_actions_do_not_require_a_recent_login(): void
-    {
-        $this->expectScript('deploy.sh staging');
-        $this->signIn();
-        $this->travel(16)->minutes();
-
-        $this->post('/', ['environment' => 'staging'])->assertSessionHas('success');
+        $this->signIn()->get('/admin/confirm-login')->assertOk()->assertSee('login/redirect/bitbucket?confirm=1');
     }
 
     public function test_another_provider_can_be_used_for_the_confirmation(): void

@@ -34,7 +34,6 @@ Route::middleware(['auth', 'session.fresh', 'approved'])->group(function () {
     Route::get('/history', [ExecutionController::class, 'index'])->can('viewAny', Execution::class)->name('history');
     Route::get('/history/{execution}', [ExecutionController::class, 'show'])->can('view', 'execution')->name('history.show');
     Route::get('/history/{execution}/output', [ExecutionController::class, 'output'])->can('view', 'execution')->name('history.output');
-    Route::post('/', [DeployController::class, 'deploy'])->can('create', Execution::class)->name('deploy');
 
     Route::middleware(['can:viewAny,'.Webhook::class, 'login.recent'])->prefix('/settings/webhooks')->name('webhooks.')->controller(WebhookSettingsController::class)->group(function () {
         Route::get('/', 'index')->name('index');

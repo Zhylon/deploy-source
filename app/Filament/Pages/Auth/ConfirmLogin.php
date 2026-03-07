@@ -31,7 +31,7 @@ class ConfirmLogin extends SimplePage
     protected function getViewData(): array
     {
         $providers = app(LoginProviders::class);
-        $current = $providers->find(LoginSession::provider(request()));
+        $current = $providers->find(LoginSession::provider());
 
         // The provider may have been disabled in the meantime.
         return ['providers' => $current ? [$current] : $providers->enabled(), 'confirm' => true];

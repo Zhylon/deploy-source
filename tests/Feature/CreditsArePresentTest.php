@@ -24,7 +24,7 @@ class CreditsArePresentTest extends TestCase
 
     public function test_the_admin_panel_shows_the_credits(): void
     {
-        foreach (['/admin', '/admin/scripts'] as $page) {
+        foreach (['/admin', '/admin/deploy', '/admin/scripts'] as $page) {
             $this->assertCredits($this->signIn()->get($page)->assertOk()->getContent());
         }
     }

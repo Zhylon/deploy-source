@@ -2,9 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\ExecutionStatus;
 use App\Models\Execution;
-use App\Support\Deployer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -14,8 +12,7 @@ class ExecutionController
     public function index(): View
     {
         return view('history', [
-            'executions' => Execution::summary()->with(['user', 'webhook'])->latest('started_at')->latest('id')->paginate(25),
-            'labels' => Deployer::getSources(),
+            'executions' => Execution::summary()->with(['script', 'user', 'webhook'])->latest('started_at')->latest('id')->paginate(25),
         ]);
     }
 
@@ -23,7 +20,6 @@ class ExecutionController
     {
         return view('execution', [
             'execution' => $execution,
-            'label' => Deployer::getSources()->get($execution->action, $execution->action),
             'output' => $this->outputSince($execution, 0),
         ]);
     }
@@ -44,7 +40,7 @@ class ExecutionController
         return [
             'output' => mb_substr((string) $execution->output, $offset),
             'offset' => mb_strlen((string) $execution->output),
-            'finished' => $execution->status !== ExecutionStatus::Running,
+            'finished' => $execution->status->isFinished(),
             'status' => $execution->status->label(),
             'color' => $execution->status->color(),
         ];

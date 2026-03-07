@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Enums\ActivityType;
 use App\Http\Requests\ActivityLogRequest;
+use App\Models\Script;
 use App\Models\User;
-use App\Support\Deployer;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -17,7 +17,7 @@ class ActivityLogController
             'logs' => $request->logs()->latest('id')->paginate(50)->withQueryString(),
             'types' => ActivityType::cases(),
             'users' => User::orderBy('name')->pluck('name', 'id'),
-            'actions' => Deployer::getScripts()->keys(),
+            'actions' => Script::withTrashed()->orderBy('sort_order')->pluck('name'),
         ]);
     }
 

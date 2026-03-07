@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\WebhookRequest;
+use App\Models\Script;
 use App\Models\Webhook;
-use App\Support\Deployer;
 use App\Webhooks\WebhookManager;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -23,7 +23,7 @@ class WebhookSettingsController
     {
         return view('webhooks.create', [
             'providers' => $manager->providers(),
-            'actions' => Deployer::getScripts()->keys()->mapWithKeys(fn ($key) => [$key => Deployer::getSources()->get($key, $key)]),
+            'actions' => Script::orderBy('sort_order')->pluck('label', 'name'),
         ]);
     }
 

@@ -19,7 +19,7 @@ class EnsureSessionIsFresh
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (! LoginSession::isExpired($request)) {
+        if (! LoginSession::isExpired()) {
             return $next($request);
         }
 

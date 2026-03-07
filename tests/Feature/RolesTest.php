@@ -4,11 +4,13 @@ namespace Tests\Feature;
 
 use App\Enums\ExecutionStatus;
 use App\Enums\Role;
+use App\Filament\Pages\Deploy;
 use App\Models\Execution;
 use App\Models\User;
 use App\Models\Webhook;
 use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Route as Router;
+use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
@@ -36,7 +38,6 @@ class RolesTest extends TestCase
             'history' => ['GET', '/history', self::ALL],
             'history.show' => ['GET', '/history/{execution}', self::ALL],
             'history.output' => ['GET', '/history/{execution}/output', self::ALL],
-            'deploy' => ['POST', '/', self::DEPLOY],
             'webhooks.index' => ['GET', '/settings/webhooks', self::ADMIN],
             'webhooks.create' => ['GET', '/settings/webhooks/create', self::ADMIN],
             'webhooks.store' => ['POST', '/settings/webhooks', self::ADMIN],
@@ -80,7 +81,8 @@ class RolesTest extends TestCase
     {
         $this->expectNoScript();
 
-        $this->signIn(role: Role::Reader)->post('/', ['environment' => 'staging'])->assertForbidden();
+        $this->signIn(role: Role::Reader)->get('/admin/deploy')->assertForbidden();
+        Livewire::test(Deploy::class)->assertForbidden();
         $this->assertDatabaseCount('executions', 0);
     }
 
@@ -88,14 +90,15 @@ class RolesTest extends TestCase
     {
         $this->expectScript('deploy.sh staging');
 
-        $this->signIn(role: Role::Developer)->post('/', ['environment' => 'staging'])->assertSessionHas('success');
+        $this->signIn(role: Role::Developer)->execute('staging');
+        $this->assertDatabaseCount('executions', 1);
     }
 
-    public function test_the_start_page_only_shows_permitted_actions(): void
+    public function test_the_start_page_only_links_permitted_pages(): void
     {
-        $this->signIn(role: Role::Reader)->get('/')->assertSee('CommitList')->assertDontSee('ActionList')->assertDontSee('name="environment"', false)->assertDontSee('/settings/webhooks');
-        $this->signIn(role: Role::Developer)->get('/')->assertSee('ActionList')->assertDontSee('/settings/webhooks');
-        $this->signIn(role: Role::Admin)->get('/')->assertSee('ActionList')->assertSee('/settings/webhooks');
+        $this->signIn(role: Role::Reader)->get('/')->assertSee('CommitList')->assertDontSee('/admin/deploy')->assertDontSee('/settings/webhooks');
+        $this->signIn(role: Role::Developer)->get('/')->assertSee('/admin/deploy')->assertDontSee('/settings/webhooks');
+        $this->signIn(role: Role::Admin)->get('/')->assertSee('/admin/deploy')->assertSee('/settings/webhooks');
     }
 
     public function test_the_role_can_be_changed_on_the_command_line(): void

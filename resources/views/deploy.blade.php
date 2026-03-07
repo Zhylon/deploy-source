@@ -5,26 +5,7 @@
     </div>
 
     <div class="row g-4">
-        @can('create', App\Models\Execution::class)
-            <div class="col-lg-6">
-                @if($canDeploy)
-                    <x-vue name="ActionList" :props="[
-                        'actions' => $actions,
-                        'selected' => old('environment', request('environment')),
-                        'defaultView' => config('deployment.view'),
-                        'url' => route('deploy'),
-                        'token' => csrf_token(),
-                    ]" />
-                @else
-                    <div class="alert alert-warning">
-                        {{ __('can not deploy today') }}<br>
-                        {{ \App\Support\Deployer::allowedDays()->implode(', ') }}
-                    </div>
-                @endif
-            </div>
-        @endcan
-
-        <div @class(['col-lg-6' => auth()->user()->can('create', App\Models\Execution::class), 'col-12'])>
+        <div class="col-12">
             <x-vue name="CommitList" :props="[
                 'commits' => $commits,
                 'page' => $currentPage,

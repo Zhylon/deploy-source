@@ -24,7 +24,7 @@ class ActivityLogTest extends TestCase
     public function test_successful_actions_are_logged(): void
     {
         $this->expectScript('deploy.sh staging');
-        $this->signIn()->post('/', ['environment' => 'staging']);
+        $this->signIn()->execute('staging');
 
         $this->assertLogged([
             [ActivityType::ActionStarted, 'Action "staging" started'],
@@ -36,7 +36,7 @@ class ActivityLogTest extends TestCase
     public function test_failed_actions_are_logged(): void
     {
         $this->expectScript('deploy.sh staging', false);
-        $this->signIn()->post('/', ['environment' => 'staging']);
+        $this->signIn()->execute('staging');
 
         $this->assertLogged([
             [ActivityType::ActionStarted, 'Action "staging" started'],

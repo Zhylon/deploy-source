@@ -3,11 +3,13 @@
 namespace Tests\Feature;
 
 use App\Enums\ExecutionStatus;
+use App\Jobs\ProcessWebhookPush;
 use App\Models\Execution;
+use App\Models\Script;
 use App\Models\Webhook;
-use App\Support\Deployer;
 use App\Support\OutputRecorder;
 use App\Support\ScriptRunner;
+use App\Webhooks\PushData;
 use Mockery\MockInterface;
 use Symfony\Component\Process\Exception\ProcessTimedOutException;
 use Symfony\Component\Process\Process;
@@ -23,7 +25,7 @@ class HistoryTest extends TestCase
     public function test_executions_of_users_are_recorded(): void
     {
         $this->expectScript('deploy.sh staging');
-        $this->signIn()->post('/', ['environment' => 'staging']);
+        $this->signIn()->execute('staging');
 
         $execution = Execution::sole();
         $this->assertSame(['staging', ExecutionStatus::Succeeded, 'Jane Doe'], [$execution->action, $execution->status, $execution->user->name]);
@@ -37,7 +39,7 @@ class HistoryTest extends TestCase
         $this->expectScript('deploy.sh staging', false);
         $webhook = Webhook::factory()->create(['name' => 'GitHub main', 'action' => 'staging']);
 
-        $this->assertFalse(Deployer::runAction('staging', $webhook));
+        ProcessWebhookPush::dispatch($webhook, new PushData('push', 'zhylon/deploy-source', 'main'));
 
         $this->signIn()->get('/history')->assertSeeInOrder(['Staging', 'GitHub main', 'Failed']);
     }
@@ -47,7 +49,7 @@ class HistoryTest extends TestCase
         $exception = new ProcessTimedOutException(new Process(['deploy.sh']), ProcessTimedOutException::TYPE_GENERAL);
         $this->mock(ScriptRunner::class, fn (MockInterface $mock) => $mock->shouldReceive('run')->andThrow($exception));
 
-        $this->signIn()->post('/', ['environment' => 'staging'])->assertSessionHasErrors('deploy');
+        $this->signIn()->execute('staging');
 
         $this->assertSame(ExecutionStatus::Failed, Execution::sole()->status);
         $this->assertStringContainsString('exceeded the timeout', Execution::sole()->output);
@@ -65,9 +67,9 @@ class HistoryTest extends TestCase
 
     public function test_the_complete_output_is_stored(): void
     {
-        config(['deployment.scripts' => 'staging:sh tests/Fixtures/output.sh']);
+        Script::firstWhere('name', 'staging')->update(['command' => 'sh tests/Fixtures/output.sh']);
 
-        $this->assertFalse(Deployer::runAction('staging'));
+        $this->signIn()->execute('staging');
 
         $execution = Execution::sole();
         $this->assertSame(3, $execution->exit_code);

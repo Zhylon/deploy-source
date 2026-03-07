@@ -74,7 +74,7 @@ class SocialLoginController
 
         Auth::login($user);
         $request->session()->regenerate();
-        LoginSession::start($request, $provider->name());
+        LoginSession::start($provider->name());
         Log::channel('logins')->info('Login succeeded', $context);
         LoginSucceeded::dispatch($user, $provider->name(), $request->ip());
 

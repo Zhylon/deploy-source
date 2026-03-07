@@ -58,7 +58,7 @@ class TargetStatusTest extends TestCase
         Webhook::factory()->create(['last_push' => (new PushData('push', 'repository', 'main', 'abc1234'))->toCommit(), 'last_push_at' => now()->subDay()]);
         $this->expectScript('deploy.sh staging');
 
-        $this->signIn()->post('/', ['environment' => 'staging']);
+        $this->signIn()->execute('staging');
 
         $this->assertSame('def5678', Execution::sole()->commit['sha']);
         $this->assertTrue($this->staging()->isCurrent());

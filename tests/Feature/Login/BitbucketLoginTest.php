@@ -119,7 +119,7 @@ class BitbucketLoginTest extends LoginTestCase
 
         $this->get('/login/callback/bitbucket')->assertRedirect('/admin');
         $this->get('/')->assertForbidden();
-        $this->post('/', ['environment' => 'staging'])->assertForbidden();
+        $this->get('/admin/deploy')->assertForbidden();
 
         $this->artisan('user:approve', ['email' => 'jane@example.com'])->assertSuccessful();
         auth()->user()->refresh();

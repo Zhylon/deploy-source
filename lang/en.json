@@ -1,7 +1,4 @@
 {
-    "Deploy Job executed": "Your deploy Job was executed.",
-    "Deploy Job failed": "Your deploy Job could not be executed.",
-    "can not deploy today": "You can not deploy your source today. Allowed days are:",
     "The fastest way to update": "The fastest way to update :app_name.",
     "Update Sources": "Update :app_name Sources"
 }
