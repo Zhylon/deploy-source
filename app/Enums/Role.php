@@ -2,13 +2,15 @@
 
 namespace App\Enums;
 
-enum Role: string
+use Filament\Support\Contracts\HasLabel;
+
+enum Role: string implements HasLabel
 {
     case Admin = 'admin';
     case Developer = 'developer';
     case Reader = 'reader';
 
-    public function label(): string
+    public function getLabel(): string
     {
         return __(ucfirst($this->value));
     }

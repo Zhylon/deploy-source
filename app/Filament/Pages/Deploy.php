@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Resources\Executions\ExecutionResource;
 use App\Login\LoginSession;
 use App\Models\Execution;
 use App\Models\Script;
@@ -59,10 +60,10 @@ class Deploy extends Page
                 $execution->refresh();
 
                 Notification::make()
-                    ->title("$script->label: ".$execution->status->label())
-                    ->color($execution->status->color())
+                    ->title("$script->label: ".$execution->status->getLabel())
+                    ->color($execution->status->getColor())
                     ->send();
-                $this->redirect(route('history.show', $execution));
+                $this->redirect(ExecutionResource::getUrl('view', ['record' => $execution]));
             });
     }
 

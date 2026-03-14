@@ -1,23 +1,15 @@
 import '../css/app.css';
 import { Toast } from 'bootstrap';
 import { createApp } from 'vue';
-import './forms';
 import './theme';
 import ActivityLog from './components/ActivityLog.vue';
 import CommitList from './components/CommitList.vue';
-import ConfirmForms from './components/ConfirmForms.vue';
-import ExecutionOutput from './components/ExecutionOutput.vue';
 
 document.querySelectorAll('.toast').forEach((element) => Toast.getOrCreateInstance(element).show());
 
-const components = { ActivityLog, CommitList, ExecutionOutput };
+const components = { ActivityLog, CommitList };
 
 // <x-vue name="CommitList" :props="[...]" /> renders the placeholder of a component.
 document.querySelectorAll('[data-vue]').forEach((element) => {
     createApp(components[element.dataset.vue], JSON.parse(element.dataset.props)).mount(element);
 });
-
-// Ask before forms with the attribute "data-confirm" are submitted.
-if (document.querySelector('form[data-confirm]')) {
-    createApp(ConfirmForms).mount(document.body.appendChild(document.createElement('div')));
-}

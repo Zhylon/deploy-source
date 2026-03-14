@@ -1,37 +1,56 @@
 <?php
 
-namespace Tests\Feature;
+namespace Tests\Feature\Filament;
 
 use App\Enums\ActivityType;
 use App\Enums\Role;
+use App\Filament\Resources\Users\Pages\ListUsers;
 use App\Models\ActivityLog;
 use App\Models\User;
+use Filament\Actions\Testing\TestAction;
+use Livewire\Features\SupportTesting\Testable;
+use Livewire\Livewire;
 use Tests\TestCase;
 
-class UserManagementTest extends TestCase
+class UserResourceTest extends TestCase
 {
+    /**
+     * @param  array<string, mixed>  $data
+     * @return Testable<ListUsers>
+     */
+    private function callUserAction(string $name, User $user, array $data = []): Testable
+    {
+        return Livewire::test(ListUsers::class)->callAction(TestAction::make($name)->table($user), $data);
+    }
+
     public function test_admins_see_all_users(): void
     {
         User::factory()->create(['name' => 'John Doe', 'approved_at' => null]);
 
-        $this->signIn()->get('/settings/users')->assertSeeInOrder(['Jane Doe', 'Deactivate', 'John Doe', 'Pending', 'Approve']);
+        $this->signIn()->get('/admin/users')->assertSeeInOrder(['Jane Doe', 'Active', 'Deactivate', 'John Doe', 'Pending', 'Approve']);
     }
 
     public function test_a_recent_login_is_required(): void
     {
-        $user = User::factory()->create();
         $this->signIn();
         $this->travel(16)->minutes();
 
-        $this->post("/settings/users/$user->id/role", ['role' => 'admin'])->assertRedirect('/admin/confirm-login');
-        $this->assertSame(Role::Reader, $user->refresh()->role);
+        $this->get('/admin/users')->assertRedirect('/admin/confirm-login');
+    }
+
+    public function test_only_admins_manage_users(): void
+    {
+        foreach ([Role::Developer, Role::Reader] as $role) {
+            $this->signIn(role: $role)->get('/admin/users')->assertForbidden();
+            Livewire::test(ListUsers::class)->assertForbidden();
+        }
     }
 
     public function test_the_role_can_be_changed_and_is_logged(): void
     {
         $user = User::factory()->create(['name' => 'John Doe']);
 
-        $this->signIn()->post("/settings/users/$user->id/role", ['role' => 'developer'])->assertRedirect('/settings/users')->assertSessionHas('success');
+        $this->signIn()->callUserAction('role', $user, ['role' => Role::Developer]);
 
         $this->assertSame(Role::Developer, $user->refresh()->role);
         $log = ActivityLog::sole();
@@ -45,8 +64,8 @@ class UserManagementTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->signIn()->post("/settings/users/$user->id/role", ['role' => 'reader']);
-        $this->post("/settings/users/$user->id/role", ['role' => 'root'])->assertSessionHasErrors('role');
+        $this->signIn()->callUserAction('role', $user, ['role' => Role::Reader]);
+        $this->callUserAction('role', $user, ['role' => 'root'])->assertHasFormErrors(['role']);
 
         $this->assertDatabaseCount('activity_logs', 0);
     }
@@ -57,8 +76,8 @@ class UserManagementTest extends TestCase
         $admin = User::sole();
         User::factory()->create(['email' => 'inactive@example.com'])->forceFill(['role' => 'admin', 'deactivated_at' => now()])->save();
 
-        $this->post("/settings/users/$admin->id/role", ['role' => 'reader'])->assertSessionHasErrors('user');
-        $this->post("/settings/users/$admin->id/deactivate")->assertSessionHasErrors('user');
+        $this->callUserAction('role', $admin, ['role' => Role::Reader])->assertNotified('The last admin can not be removed.');
+        $this->callUserAction('deactivate', $admin)->assertNotified('The last admin can not be removed.');
         $this->artisan('user:role', ['email' => $admin->email, 'role' => 'reader'])->assertFailed();
 
         $this->assertTrue($admin->refresh()->isActive() && $admin->hasRole(Role::Admin));
@@ -71,21 +90,21 @@ class UserManagementTest extends TestCase
         $this->signIn();
         $admin = User::firstWhere('email', 'jane@example.com');
 
-        $this->post("/settings/users/$admin->id/role", ['role' => 'reader'])->assertSessionHasNoErrors();
+        $this->callUserAction('role', $admin, ['role' => Role::Reader])->assertRedirect('/admin');
 
         $this->assertSame(Role::Reader, $admin->refresh()->role);
-        $this->actingAs($admin)->get('/settings/users')->assertForbidden();
+        $this->actingAs($admin)->get('/admin/users')->assertForbidden();
     }
 
     public function test_deactivated_users_lose_access_immediately(): void
     {
         $user = User::factory()->create(['email' => 'john@example.com', 'name' => 'John Doe']);
 
-        $this->signIn()->post("/settings/users/$user->id/deactivate");
+        $this->signIn()->callUserAction('deactivate', $user);
         $this->assertDatabaseHas('activity_logs', ['type' => 'user_deactivated', 'message' => 'John Doe was deactivated']);
         $this->signIn('john@example.com')->get('/')->assertForbidden()->assertSee('Your account has been deactivated.');
 
-        $this->signIn()->post("/settings/users/$user->id/activate");
+        $this->signIn()->callUserAction('activate', $user);
         $this->assertDatabaseHas('activity_logs', ['type' => 'user_activated']);
         $this->signIn('john@example.com')->get('/')->assertOk();
     }
@@ -94,7 +113,7 @@ class UserManagementTest extends TestCase
     {
         $user = User::factory()->create(['approved_at' => null]);
 
-        $this->signIn()->post("/settings/users/$user->id/activate");
+        $this->signIn()->callUserAction('activate', $user);
 
         $this->assertTrue($user->refresh()->isActive());
     }

@@ -116,8 +116,8 @@ finished. Use the `database` connection for longer scripts and keep a worker run
 php artisan queue:work --timeout=360
 ```
 
-The page "Activity" lists all actions, webhooks, logins and changes of users. It can be filtered and searched, admins and
-developers can export the result as CSV file.
+The page "Activity" lists all actions, webhooks, logins and changes of users and scripts. It can be filtered and searched, admins and
+developers can export the result as CSV file. Only admins see the commands of changed scripts.
 
 The start page compares the deployed commit of every script with the latest commit that was pushed to a webhook of
 this script. Webhooks deploy the commit they received. For executions by users, the application assumes that your
@@ -129,7 +129,7 @@ instructed to ask for the credentials, other providers may confirm an existing s
 
 ## Webhooks
 
-Admins create webhooks on the page "Webhooks" of the application. It shows the URL and the generated secret for the settings
+Admins create webhooks on the page "Webhooks" of the admin panel. It shows the URL and the generated secret for the settings
 of your repository provider. The secret is only shown once, generate a new one if you lost it. The page of a webhook
 also lists the latest deliveries and why nothing happened: requests with an invalid signature are "rejected", events
 and branches that do not match the settings are "ignored".
@@ -482,6 +482,8 @@ file with `.env.example`.
   `DEPLOY_LIMITATION` are not used anymore and can be removed afterwards. Commands that need a shell are wrapped in `sh -c '...'`. Webhooks keep working, because the names do not change.
 - Users sign in at `/admin/login`. The callback URLs did not change, there is nothing to do in the settings of your login
   providers.
+- The pages `/history`, `/activity/log`, `/settings/webhooks` and `/settings/users` moved to the admin panel, update your
+  bookmarks.
 - The interface moved to an admin panel at `/admin`, change the path with `FILAMENT_PATH`. Its assets are published by
   `composer install`.
 

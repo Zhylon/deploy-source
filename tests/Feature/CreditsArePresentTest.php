@@ -24,41 +24,18 @@ class CreditsArePresentTest extends TestCase
 
     public function test_the_admin_panel_shows_the_credits(): void
     {
-        foreach (['/admin', '/admin/deploy', '/admin/scripts'] as $page) {
-            $this->assertCredits($this->signIn()->get($page)->assertOk()->getContent());
+        $webhook = Webhook::factory()->create();
+        $execution = Execution::create(['action' => 'staging', 'status' => ExecutionStatus::Succeeded, 'started_at' => now()]);
+        $this->signIn();
+
+        foreach (['', '/deploy', '/scripts', '/history', "/history/$execution->id", '/activity', '/webhooks', '/webhooks/create', "/webhooks/$webhook->id", "/webhooks/$webhook->id/edit", '/users'] as $page) {
+            $this->assertCredits($this->get("/admin$page")->assertOk()->getContent());
         }
     }
 
     public function test_the_deploy_page_shows_the_credits(): void
     {
         $this->assertCredits($this->signIn()->get('/')->assertOk()->getContent());
-    }
-
-    public function test_the_history_shows_the_credits(): void
-    {
-        $execution = Execution::create(['action' => 'staging', 'status' => ExecutionStatus::Succeeded, 'started_at' => now()]);
-
-        $this->assertCredits($this->signIn()->get('/history')->assertOk()->getContent());
-        $this->assertCredits($this->get("/history/$execution->id")->assertOk()->getContent());
-    }
-
-    public function test_the_activity_log_shows_the_credits(): void
-    {
-        $this->assertCredits($this->signIn()->get('/activity/log')->assertOk()->getContent());
-    }
-
-    public function test_the_webhook_settings_show_the_credits(): void
-    {
-        $webhook = Webhook::factory()->create();
-
-        foreach (['', '/create', "/$webhook->id"] as $page) {
-            $this->assertCredits($this->signIn()->get('/settings/webhooks'.$page)->assertOk()->getContent());
-        }
-    }
-
-    public function test_the_user_management_shows_the_credits(): void
-    {
-        $this->assertCredits($this->signIn()->get('/settings/users')->assertOk()->getContent());
     }
 
     public function test_the_confirmation_page_shows_the_credits(): void

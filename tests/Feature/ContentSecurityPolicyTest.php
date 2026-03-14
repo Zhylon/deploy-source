@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Enums\ExecutionStatus;
 use App\Models\Execution;
+use App\Models\Webhook;
 use Illuminate\Testing\TestResponse;
 use Tests\TestCase;
 
@@ -30,19 +31,17 @@ class ContentSecurityPolicyTest extends TestCase
     {
         $this->assertPolicy($this->get('/does-not-exist')->assertNotFound());
 
-        Execution::create(['action' => 'staging', 'status' => ExecutionStatus::Succeeded, 'started_at' => now()]);
-        $this->signIn();
-        foreach (['/', '/activity/log', '/history', '/history/1', '/settings/webhooks', '/settings/webhooks/create', '/settings/users'] as $url) {
-            $this->assertPolicy($this->get($url)->assertOk());
-        }
+        $this->assertPolicy($this->signIn()->get('/')->assertOk());
     }
 
     public function test_the_admin_panel_only_has_the_documented_exceptions(): void
     {
         $this->assertPanelPolicy($this->get('/admin/login')->assertOk());
 
+        Execution::create(['action' => 'staging', 'status' => ExecutionStatus::Succeeded, 'started_at' => now()]);
+        Webhook::factory()->create();
         $this->signIn();
-        foreach (['/admin', '/admin/deploy', '/admin/scripts', '/admin/scripts/create', '/admin/confirm-login'] as $url) {
+        foreach (['/admin', '/admin/deploy', '/admin/scripts', '/admin/scripts/create', '/admin/history', '/admin/history/1', '/admin/activity', '/admin/webhooks', '/admin/webhooks/create', '/admin/webhooks/1', '/admin/users', '/admin/confirm-login'] as $url) {
             $this->assertPanelPolicy($this->get($url)->assertOk());
         }
     }

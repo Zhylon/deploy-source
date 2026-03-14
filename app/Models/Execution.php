@@ -66,6 +66,14 @@ class Execution extends Model
     }
 
     /**
+     * The name of the webhook or the user.
+     */
+    public function executor(): string
+    {
+        return $this->webhook->name ?? $this->user->name ?? '-';
+    }
+
+    /**
      * @return BelongsTo<User, $this>
      */
     public function user(): BelongsTo

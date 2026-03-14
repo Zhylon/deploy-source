@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ActivityType;
+use App\Enums\Role;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\MassPrunable;
 use Illuminate\Database\Eloquent\Model;
@@ -43,6 +44,21 @@ class ActivityLog extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Only admins may see the commands of the scripts.
+     *
+     * @return array<string, mixed>
+     */
+    public function detailsFor(User $user): array
+    {
+        $details = $this->context ?? [];
+        if (! $user->hasRole(Role::Admin)) {
+            unset($details['changes']);
+        }
+
+        return $details;
     }
 
     /**

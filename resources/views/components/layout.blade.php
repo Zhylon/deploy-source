@@ -34,13 +34,13 @@
                     @can('create', App\Models\Execution::class)
                         <x-nav-item route="filament.admin.pages.deploy" icon="play">{{ __('Deploy') }}</x-nav-item>
                     @endcan
-                    <x-nav-item route="history" active="history*" icon="clock-history">{{ __('History') }}</x-nav-item>
-                    <x-nav-item route="activity.index" icon="list-check">{{ __('Activity') }}</x-nav-item>
+                    <x-nav-item route="filament.admin.resources.history.index" icon="clock-history">{{ __('History') }}</x-nav-item>
+                    <x-nav-item route="filament.admin.resources.activity.index" icon="list-check">{{ __('Activity') }}</x-nav-item>
                     @can('viewAny', App\Models\Webhook::class)
-                        <x-nav-item route="webhooks.index" active="webhooks.*" icon="broadcast">{{ __('Webhooks') }}</x-nav-item>
+                        <x-nav-item route="filament.admin.resources.webhooks.index" icon="broadcast">{{ __('Webhooks') }}</x-nav-item>
                     @endcan
                     @can('viewAny', App\Models\User::class)
-                        <x-nav-item route="users.index" icon="people">{{ __('Users') }}</x-nav-item>
+                        <x-nav-item route="filament.admin.resources.users.index" icon="people">{{ __('Users') }}</x-nav-item>
                     @endcan
                 @endauth
             </ul>

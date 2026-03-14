@@ -1,8 +1,10 @@
 <?php
 
-namespace Tests\Feature;
+namespace Tests\Feature\Filament;
 
 use App\Enums\ExecutionStatus;
+use App\Filament\Resources\Executions\Pages\ListExecutions;
+use App\Filament\Resources\Executions\Pages\ViewExecution;
 use App\Jobs\ProcessWebhookPush;
 use App\Models\Execution;
 use App\Models\Script;
@@ -10,16 +12,17 @@ use App\Models\Webhook;
 use App\Support\OutputRecorder;
 use App\Support\ScriptRunner;
 use App\Webhooks\PushData;
+use Livewire\Livewire;
 use Mockery\MockInterface;
 use Symfony\Component\Process\Exception\ProcessTimedOutException;
 use Symfony\Component\Process\Process;
 use Tests\TestCase;
 
-class HistoryTest extends TestCase
+class ExecutionResourceTest extends TestCase
 {
     public function test_guests_can_not_see_the_history(): void
     {
-        $this->get('/history')->assertRedirect('/login');
+        $this->get('/admin/history')->assertRedirect('/admin/login');
     }
 
     public function test_executions_of_users_are_recorded(): void
@@ -31,7 +34,7 @@ class HistoryTest extends TestCase
         $this->assertSame(['staging', ExecutionStatus::Succeeded, 'Jane Doe'], [$execution->action, $execution->status, $execution->user->name]);
         $this->assertNotNull($execution->finished_at);
 
-        $this->get('/history')->assertOk()->assertSeeInOrder(['Staging', 'Jane Doe', 'Succeeded']);
+        $this->get('/admin/history')->assertOk()->assertSeeInOrder(['Staging', 'Succeeded', 'Jane Doe']);
     }
 
     public function test_executions_of_webhooks_are_recorded(): void
@@ -41,7 +44,7 @@ class HistoryTest extends TestCase
 
         ProcessWebhookPush::dispatch($webhook, new PushData('push', 'zhylon/deploy-source', 'main'));
 
-        $this->signIn()->get('/history')->assertSeeInOrder(['Staging', 'GitHub main', 'Failed']);
+        $this->signIn()->get('/admin/history')->assertSeeInOrder(['Staging', 'Failed', 'GitHub main']);
     }
 
     public function test_a_timeout_is_recorded_as_failure(): void
@@ -61,8 +64,13 @@ class HistoryTest extends TestCase
             Execution::create(['action' => "action-$number", 'status' => ExecutionStatus::Succeeded, 'started_at' => now()->subHours(100 - $number)]);
         }
 
-        $this->signIn()->get('/history')->assertSee('action-30')->assertSee('action-6')->assertDontSee('action-5<', false);
-        $this->get('/history?page=2')->assertSee('action-5')->assertDontSee('action-30');
+        $this->signIn();
+        $executions = Execution::latest('id')->get();
+        Livewire::test(ListExecutions::class)
+            ->assertCanSeeTableRecords($executions->take(25), inOrder: true)
+            ->assertCanNotSeeTableRecords($executions->skip(25))
+            ->call('gotoPage', 2)
+            ->assertCanSeeTableRecords($executions->skip(25));
     }
 
     public function test_the_complete_output_is_stored(): void
@@ -75,19 +83,33 @@ class HistoryTest extends TestCase
         $this->assertSame(3, $execution->exit_code);
         $this->assertStringContainsString("green\n<b>ü</b>\n", $execution->output);
         $this->assertStringContainsString('problem', $execution->output);
-        $this->signIn()->get("/history/$execution->id")->assertSee('Exit code')->assertDontSee('<b>ü</b>', false);
+        $this->signIn()->get("/admin/history/$execution->id")->assertSee('Exit code')->assertDontSee('<b>ü</b>', false);
     }
 
     public function test_the_output_can_be_followed(): void
     {
         $execution = Execution::create(['action' => 'staging', 'status' => ExecutionStatus::Running, 'started_at' => now(), 'output' => "Größe\n"]);
 
-        $response = $this->signIn()->getJson("/history/$execution->id/output")->assertJson(['output' => "Größe\n", 'offset' => 6, 'finished' => false]);
+        $this->signIn();
+        $page = Livewire::test(ViewExecution::class, ['record' => $execution->id])
+            ->assertSee('Größe')
+            ->call('outputSince', 0)->assertReturned(['output' => "Größe\n", 'offset' => 6, 'status' => 'running', 'finished' => false]);
+
         $execution->update(['output' => "Größe\nfertig"]);
         $execution->finish(true, 0);
 
-        $this->getJson("/history/$execution->id/output?offset=".$response->json('offset'))
-            ->assertExactJson(['output' => 'fertig', 'offset' => 12, 'finished' => true, 'status' => 'Succeeded', 'color' => 'success']);
+        $page->call('outputSince', 6)->assertReturned(['output' => 'fertig', 'offset' => 12, 'status' => 'succeeded', 'finished' => true])
+            ->call('$refresh')->assertSee('Succeeded');
+    }
+
+    public function test_the_history_can_be_filtered(): void
+    {
+        [$failed, $succeeded] = array_map(fn (string $action, ExecutionStatus $status) => Execution::create(['action' => $action, 'status' => $status, 'started_at' => now()]),
+            ['staging', 'production'], [ExecutionStatus::Failed, ExecutionStatus::Succeeded]);
+        $this->signIn();
+
+        Livewire::test(ListExecutions::class)->filterTable('status', 'failed')->assertCanSeeTableRecords([$failed])->assertCanNotSeeTableRecords([$succeeded]);
+        Livewire::test(ListExecutions::class)->filterTable('action', 'production')->assertCanSeeTableRecords([$succeeded])->assertCanNotSeeTableRecords([$failed]);
     }
 
     public function test_the_output_is_saved_while_the_script_is_running(): void
@@ -107,7 +129,7 @@ class HistoryTest extends TestCase
     {
         $execution = Execution::create(['action' => 'staging', 'status' => ExecutionStatus::Succeeded, 'started_at' => now()]);
 
-        $this->get("/history/$execution->id")->assertRedirect('/login');
-        $this->getJson("/history/$execution->id/output")->assertUnauthorized();
+        $this->get("/admin/history/$execution->id")->assertRedirect('/admin/login');
+        Livewire::test(ViewExecution::class, ['record' => $execution->id])->assertForbidden();
     }
 }

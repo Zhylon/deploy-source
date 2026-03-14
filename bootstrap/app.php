@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Middleware\ContentSecurityPolicy;
-use App\Http\Middleware\EnsureLoginIsRecent;
 use App\Http\Middleware\EnsureSessionIsFresh;
 use App\Http\Middleware\EnsureUserIsApproved;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
@@ -21,7 +20,6 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->prependToPriorityList(before: AuthenticatesRequests::class, prepend: EnsureUserIsApproved::class);
         $middleware->alias([
             'approved' => EnsureUserIsApproved::class,
-            'login.recent' => EnsureLoginIsRecent::class,
             'session.fresh' => EnsureSessionIsFresh::class,
         ]);
         $middleware->validateCsrfTokens(except: ['webhooks/*']);

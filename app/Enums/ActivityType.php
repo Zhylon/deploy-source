@@ -2,7 +2,10 @@
 
 namespace App\Enums;
 
-enum ActivityType: string
+use Filament\Support\Contracts\HasColor;
+use Filament\Support\Contracts\HasLabel;
+
+enum ActivityType: string implements HasColor, HasLabel
 {
     case ActionStarted = 'action_started';
     case ActionFinished = 'action_finished';
@@ -20,9 +23,14 @@ enum ActivityType: string
     case ScriptRestored = 'script_restored';
     case ScriptsReordered = 'scripts_reordered';
 
-    public function label(): string
+    public function getLabel(): string
     {
         return __(ucfirst(str_replace('_', ' ', $this->value)));
+    }
+
+    public function getColor(): string
+    {
+        return $this->color() === 'secondary' ? 'gray' : $this->color();
     }
 
     /**

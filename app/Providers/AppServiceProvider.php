@@ -4,7 +4,6 @@ namespace App\Providers;
 
 use App\Login\OidcProvider;
 use App\Webhooks\WebhookManager;
-use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
@@ -30,8 +29,6 @@ class AppServiceProvider extends ServiceProvider
     {
         Event::listen(SocialiteWasCalled::class, [GiteaExtendSocialite::class, 'handle']);
         Event::listen(SocialiteWasCalled::class, [MicrosoftExtendSocialite::class, 'handle']);
-
-        Paginator::useBootstrapFive();
 
         // The templates of Filament contain inline scripts and styles. Only tags that are written in
         // a template get the nonce, everything that is added to the page at runtime stays blocked.

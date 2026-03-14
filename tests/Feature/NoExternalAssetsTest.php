@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Enums\ExecutionStatus;
 use App\Models\Execution;
+use App\Models\Webhook;
 use DOMDocument;
 use DOMElement;
 use Exception;
@@ -36,8 +37,9 @@ class NoExternalAssetsTest extends TestCase
         $this->assertNoExternalAssets($this->get('/admin/login')->assertOk()->getContent());
 
         Execution::create(['action' => 'staging', 'status' => ExecutionStatus::Succeeded, 'started_at' => now()]);
+        Webhook::factory()->create();
         $this->signIn();
-        foreach (['/', '/admin', '/admin/deploy', '/admin/scripts', '/admin/scripts/create', '/activity/log', '/history', '/history/1', '/settings/webhooks', '/settings/webhooks/create', '/settings/users', '/admin/confirm-login'] as $url) {
+        foreach (['/', '/admin', '/admin/deploy', '/admin/scripts', '/admin/scripts/create', '/admin/history', '/admin/history/1', '/admin/activity', '/admin/webhooks', '/admin/webhooks/create', '/admin/webhooks/1', '/admin/users', '/admin/confirm-login'] as $url) {
             $this->assertNoExternalAssets($this->get($url)->assertOk()->getContent());
         }
     }

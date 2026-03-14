@@ -2,25 +2,25 @@
 
 namespace App\Enums;
 
-enum ExecutionStatus: string
+use Filament\Support\Contracts\HasColor;
+use Filament\Support\Contracts\HasLabel;
+
+enum ExecutionStatus: string implements HasColor, HasLabel
 {
     case Queued = 'queued';
     case Running = 'running';
     case Succeeded = 'succeeded';
     case Failed = 'failed';
 
-    public function label(): string
+    public function getLabel(): string
     {
         return __(ucfirst($this->value));
     }
 
-    /**
-     * The contextual color of Bootstrap.
-     */
-    public function color(): string
+    public function getColor(): string
     {
         return match ($this) {
-            self::Queued => 'secondary',
+            self::Queued => 'gray',
             self::Running => 'info',
             self::Succeeded => 'success',
             self::Failed => 'danger',

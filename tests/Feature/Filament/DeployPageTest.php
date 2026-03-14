@@ -32,7 +32,7 @@ class DeployPageTest extends TestCase
     public function test_scripts_are_executed_by_the_queue(): void
     {
         Queue::fake();
-        $this->signIn()->execute('staging')->assertRedirect('/history/1');
+        $this->signIn()->execute('staging')->assertRedirect('/admin/history/1');
 
         $execution = Execution::sole();
         $this->assertSame([ExecutionStatus::Queued, 'staging', 'Jane Doe'], [$execution->status, $execution->action, $execution->user->name]);

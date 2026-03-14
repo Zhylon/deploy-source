@@ -6,8 +6,10 @@ use App\Enums\ExecutionStatus;
 use App\Enums\Role;
 use App\Filament\Pages\Deploy;
 use App\Models\Execution;
+use App\Models\Script;
 use App\Models\User;
 use App\Models\Webhook;
+use Filament\Http\Middleware\Authenticate;
 use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Route as Router;
 use Livewire\Livewire;
@@ -33,22 +35,21 @@ class RolesTest extends TestCase
             'index' => ['GET', '/', self::ALL],
             'commits' => ['GET', '/commits', self::ALL],
             'activity' => ['GET', '/activity', self::ALL],
-            'activity.index' => ['GET', '/activity/log', self::ALL],
-            'activity.export' => ['GET', '/activity/log/export', self::DEPLOY],
-            'history' => ['GET', '/history', self::ALL],
-            'history.show' => ['GET', '/history/{execution}', self::ALL],
-            'history.output' => ['GET', '/history/{execution}/output', self::ALL],
-            'webhooks.index' => ['GET', '/settings/webhooks', self::ADMIN],
-            'webhooks.create' => ['GET', '/settings/webhooks/create', self::ADMIN],
-            'webhooks.store' => ['POST', '/settings/webhooks', self::ADMIN],
-            'webhooks.show' => ['GET', '/settings/webhooks/{webhook}', self::ADMIN],
-            'webhooks.secret' => ['POST', '/settings/webhooks/{webhook}/secret', self::ADMIN],
-            'webhooks.toggle' => ['POST', '/settings/webhooks/{webhook}/toggle', self::ADMIN],
-            'users.index' => ['GET', '/settings/users', self::ADMIN],
-            'users.role' => ['POST', '/settings/users/{user}/role', self::ADMIN],
-            'users.activate' => ['POST', '/settings/users/{user}/activate', self::ADMIN],
-            'users.deactivate' => ['POST', '/settings/users/{user}/deactivate', self::ADMIN],
-            'webhooks.destroy' => ['DELETE', '/settings/webhooks/{webhook}', self::ADMIN],
+            'filament.admin.auth.confirm' => ['GET', '/admin/confirm-login', self::ALL],
+            'filament.admin.auth.logout' => ['POST', '/admin/logout', self::ALL],
+            'filament.admin.pages.dashboard' => ['GET', '/admin', self::ALL],
+            'filament.admin.pages.deploy' => ['GET', '/admin/deploy', self::DEPLOY],
+            'filament.admin.resources.history.index' => ['GET', '/admin/history', self::ALL],
+            'filament.admin.resources.history.view' => ['GET', '/admin/history/{execution}', self::ALL],
+            'filament.admin.resources.activity.index' => ['GET', '/admin/activity', self::ALL],
+            'filament.admin.resources.scripts.index' => ['GET', '/admin/scripts', self::ADMIN],
+            'filament.admin.resources.scripts.create' => ['GET', '/admin/scripts/create', self::ADMIN],
+            'filament.admin.resources.scripts.edit' => ['GET', '/admin/scripts/{script}/edit', self::ADMIN],
+            'filament.admin.resources.webhooks.index' => ['GET', '/admin/webhooks', self::ADMIN],
+            'filament.admin.resources.webhooks.create' => ['GET', '/admin/webhooks/create', self::ADMIN],
+            'filament.admin.resources.webhooks.view' => ['GET', '/admin/webhooks/{webhook}', self::ADMIN],
+            'filament.admin.resources.webhooks.edit' => ['GET', '/admin/webhooks/{webhook}/edit', self::ADMIN],
+            'filament.admin.resources.users.index' => ['GET', '/admin/users', self::ADMIN],
         ];
     }
 
@@ -60,9 +61,9 @@ class RolesTest extends TestCase
     {
         foreach (self::ALL as $role) {
             $webhook = Webhook::factory()->create();
-            $user = User::factory()->create();
+            $script = Script::firstOrFail();
             $execution = Execution::create(['action' => 'staging', 'status' => ExecutionStatus::Succeeded, 'started_at' => now()]);
-            $response = $this->signIn(role: $role)->call($method, strtr($url, ['{webhook}' => $webhook->id, '{user}' => $user->id, '{execution}' => $execution->id]));
+            $response = $this->signIn(role: $role)->call($method, strtr($url, ['{webhook}' => $webhook->id, '{script}' => $script->id, '{execution}' => $execution->id]));
 
             in_array($role, $allowed, true) ? $this->assertContains($response->getStatusCode(), [200, 302], $role->value) : $response->assertForbidden();
         }
@@ -71,7 +72,7 @@ class RolesTest extends TestCase
     public function test_every_route_with_a_login_is_covered(): void
     {
         $routes = collect(Router::getRoutes()->getRoutes())
-            ->filter(fn (Route $route) => in_array('auth', $route->gatherMiddleware(), true))
+            ->filter(fn (Route $route) => array_intersect(['auth', Authenticate::class], $route->gatherMiddleware()) !== [])
             ->map(fn (Route $route) => $route->getName());
 
         $this->assertSame([], $routes->diff(array_keys(self::routes()))->values()->all());
@@ -96,9 +97,9 @@ class RolesTest extends TestCase
 
     public function test_the_start_page_only_links_permitted_pages(): void
     {
-        $this->signIn(role: Role::Reader)->get('/')->assertSee('CommitList')->assertDontSee('/admin/deploy')->assertDontSee('/settings/webhooks');
-        $this->signIn(role: Role::Developer)->get('/')->assertSee('/admin/deploy')->assertDontSee('/settings/webhooks');
-        $this->signIn(role: Role::Admin)->get('/')->assertSee('/admin/deploy')->assertSee('/settings/webhooks');
+        $this->signIn(role: Role::Reader)->get('/')->assertSee('CommitList')->assertDontSee('/admin/deploy')->assertDontSee('/admin/webhooks');
+        $this->signIn(role: Role::Developer)->get('/')->assertSee('/admin/deploy')->assertDontSee('/admin/webhooks');
+        $this->signIn(role: Role::Admin)->get('/')->assertSee('/admin/deploy')->assertSee('/admin/webhooks');
     }
 
     public function test_the_role_can_be_changed_on_the_command_line(): void

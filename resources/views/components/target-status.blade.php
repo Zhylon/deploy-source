@@ -16,7 +16,7 @@
                         <dd>
                             @if($target->deployment)
                                 <x-commit :commit="$target->deployment->commit" /><br>
-                                <small class="text-body-secondary">{{ $target->deployment->started_at->format('Y-m-d H:i:s') }}, {{ $target->deployment->webhook->name ?? $target->deployment->user->name ?? '-' }}</small>
+                                <small class="text-body-secondary">{{ $target->deployment->started_at->format('Y-m-d H:i:s') }}, {{ $target->deployment->executor() }}</small>
                             @else
                                 <span class="text-body-secondary">{{ __('never') }}</span>
                             @endif
