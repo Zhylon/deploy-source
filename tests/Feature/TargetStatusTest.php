@@ -4,10 +4,12 @@ namespace Tests\Feature;
 
 use App\Enums\ExecutionStatus;
 use App\Enums\Role;
+use App\Filament\Widgets\ScriptStatus;
 use App\Models\Execution;
 use App\Models\Webhook;
 use App\Support\TargetStatus;
 use App\Webhooks\PushData;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class TargetStatusTest extends TestCase
@@ -35,8 +37,9 @@ class TargetStatusTest extends TestCase
         $this->push(Webhook::factory()->create(['provider' => 'gitlab', 'name' => 'GitLab']), 'abc1234def');
 
         $this->assertTrue($this->staging()->isCurrent());
-        $this->signIn(role: Role::Reader)->get('/')
-            ->assertSeeInOrder(['Staging', 'up to date', 'Deployed', 'abc1234', 'Fix the header', 'John Doe', 'GitLab', 'Latest push', 'abc1234'])
+        $this->signIn(role: Role::Reader);
+        Livewire::test(ScriptStatus::class)
+            ->assertSeeInOrder(['Deployed', 'Latest push', 'Staging', 'up to date', 'abc1234 Fix the header', 'John Doe', 'GitLab', 'abc1234', 'main'])
             ->assertDontSee('Details');
     }
 
@@ -49,7 +52,8 @@ class TargetStatusTest extends TestCase
         $this->push($webhook, 'def5678abc');
 
         $this->assertFalse($this->staging()->isCurrent());
-        $this->signIn()->get('/')->assertSeeInOrder(['outdated', 'Deployed', 'abc1234', 'Latest push', 'def5678']);
+        $this->signIn();
+        Livewire::test(ScriptStatus::class)->assertSeeInOrder(['outdated', 'abc1234', 'def5678']);
     }
 
     public function test_users_deploy_the_latest_push(): void
@@ -67,10 +71,11 @@ class TargetStatusTest extends TestCase
     public function test_the_status_is_unknown_without_commits(): void
     {
         $this->assertNull($this->staging()->isCurrent());
-        $this->signIn()->get('/')->assertSeeInOrder(['Deployed', 'never', 'Latest push', 'unknown']);
+        $this->signIn();
+        Livewire::test(ScriptStatus::class)->assertSeeInOrder(['Staging', 'never', 'unknown']);
 
         Execution::create(['action' => 'staging', 'status' => ExecutionStatus::Succeeded, 'started_at' => now()]);
         $this->assertNull($this->staging()->isCurrent());
-        $this->get('/')->assertOk();
+        Livewire::test(ScriptStatus::class)->assertDontSee('up to date');
     }
 }

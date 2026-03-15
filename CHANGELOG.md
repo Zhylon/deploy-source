@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Page "Deploy" in the admin panel, scripts are executed by the queue
 - Scripts can create a flag file for another process
 - Webhooks can be edited
+- Dashboard with the status of every script, the recent activity and the latest commits
 
 ### Changed
 
@@ -27,6 +28,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - Support for PHP 8.2
 - Scripts in the environment file (`DEPLOY_SOURCES`, `DEPLOY_SCRIPTS`, `DEPLOY_DESCRIPTIONS`, `DEPLOY_VIEW`, `DEPLOY_CRITICAL_ACTIONS`, `DEPLOY_LIMITATION`)
+
+### Fixed
+
+- The page is still shown if Bitbucket is not reachable
 
 ### Security
 

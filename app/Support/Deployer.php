@@ -3,7 +3,6 @@
 namespace App\Support;
 
 use Exception;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 
@@ -46,8 +45,21 @@ class Deployer
         });
     }
 
-    public static function getCommits(): Collection
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    public static function getCommits(int $page): array
     {
-        return Bitbucket::getCommits();
+        $deployed = self::getRemoteVersion();
+
+        return Bitbucket::getCommits($page)->map(fn ($commit): array => [
+            'sha' => $commit->hash,
+            'message' => trim($commit->message),
+            'author' => $commit->author->user->display_name ?? $commit->author->raw,
+            'date' => $commit->date,
+            'url' => $commit->links->html->href,
+            'merge' => count($commit->parents) > 1,
+            'deployed' => $deployed !== '' && str_starts_with($commit->hash, $deployed),
+        ])->values()->all();
     }
 }

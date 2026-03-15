@@ -16,7 +16,7 @@ class DeployController
     {
         return view('deploy', [
             'activities' => ActivityController::latest(),
-            'commits' => $this->formatCommits(),
+            'commits' => Deployer::getCommits(Deployer::currentPage()),
             'targets' => TargetStatus::all(),
             'currentPage' => Deployer::currentPage(),
         ]);
@@ -24,7 +24,7 @@ class DeployController
 
     public function commits(): JsonResponse
     {
-        return response()->json(['data' => $this->formatCommits()]);
+        return response()->json(['data' => Deployer::getCommits(Deployer::currentPage())]);
     }
 
     public function manifest(): JsonResponse
@@ -41,23 +41,5 @@ class DeployController
             'start_url' => './?homescreen=1',
             'display' => 'standalone',
         ]);
-    }
-
-    /**
-     * @return array<int, array<string, mixed>>
-     */
-    private function formatCommits(): array
-    {
-        $deployed = Deployer::getRemoteVersion();
-
-        return Deployer::getCommits()->map(fn ($commit) => [
-            'sha' => $commit->hash,
-            'message' => trim($commit->message),
-            'author' => $commit->author->user->display_name ?? $commit->author->raw,
-            'date' => $commit->date,
-            'url' => $commit->links->html->href,
-            'merge' => count($commit->parents) > 1,
-            'deployed' => $deployed !== '' && str_starts_with($commit->hash, $deployed),
-        ])->values()->all();
     }
 }

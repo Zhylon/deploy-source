@@ -119,9 +119,10 @@ php artisan queue:work --timeout=360
 The page "Activity" lists all actions, webhooks, logins and changes of users and scripts. It can be filtered and searched, admins and
 developers can export the result as CSV file. Only admins see the commands of changed scripts.
 
-The start page compares the deployed commit of every script with the latest commit that was pushed to a webhook of
+The dashboard shows the latest activity and compares the deployed commit of every script with the latest commit that was pushed to a webhook of
 this script. Webhooks deploy the commit they received. For executions by users, the application assumes that your
-script checks out the latest pushed commit.
+script checks out the latest pushed commit. The latest commits are listed as well if
+`DEPLOY_BITBUCKET_USERNAME` and `DEPLOY_BITBUCKET_REPONAME` are configured.
 
 Scripts with the option "Requires confirmation" can only be executed shortly after a login. If the login is older than
 `AUTH_CONFIRMATION_TIMEOUT`, you have to sign in with your provider again. Microsoft and OpenID Connect providers are

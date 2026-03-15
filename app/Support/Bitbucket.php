@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -13,9 +14,8 @@ class Bitbucket
 {
     const ENDPOINT = 'https://api.bitbucket.org/2.0/repositories';
 
-    public static function getCommits(): Collection
+    public static function getCommits(int $page): Collection
     {
-        $page = Deployer::currentPage();
         $commits = Cache::get('commits'.$page);
 
         if (! $commits instanceof Collection) {
@@ -32,9 +32,16 @@ class Bitbucket
 
     private static function fetchCommits(int $page): Collection
     {
-        $response = Http::acceptJson()
-            ->withBasicAuth((string) config('deployment.repository.auth_username'), (string) config('deployment.repository.auth_password'))
-            ->get(self::getPath($page))->object();
+        try {
+            $response = Http::acceptJson()
+                ->withBasicAuth((string) config('deployment.repository.auth_username'), (string) config('deployment.repository.auth_password'))
+                ->get(self::getPath($page))->object();
+        } catch (ConnectionException $exception) {
+            // The other parts of the page do not need Bitbucket.
+            report($exception);
+
+            return collect();
+        }
 
         return collect($response->values ?? []);
     }
