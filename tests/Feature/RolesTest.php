@@ -32,9 +32,6 @@ class RolesTest extends TestCase
     public static function routes(): array
     {
         return [
-            'index' => ['GET', '/', self::ALL],
-            'commits' => ['GET', '/commits', self::ALL],
-            'activity' => ['GET', '/activity', self::ALL],
             'filament.admin.auth.confirm' => ['GET', '/admin/confirm-login', self::ALL],
             'filament.admin.auth.logout' => ['POST', '/admin/logout', self::ALL],
             'filament.admin.pages.dashboard' => ['GET', '/admin', self::ALL],
@@ -72,7 +69,7 @@ class RolesTest extends TestCase
     public function test_every_route_with_a_login_is_covered(): void
     {
         $routes = collect(Router::getRoutes()->getRoutes())
-            ->filter(fn (Route $route) => array_intersect(['auth', Authenticate::class], $route->gatherMiddleware()) !== [])
+            ->filter(fn (Route $route) => in_array(Authenticate::class, $route->gatherMiddleware(), true))
             ->map(fn (Route $route) => $route->getName());
 
         $this->assertSame([], $routes->diff(array_keys(self::routes()))->values()->all());
@@ -95,11 +92,33 @@ class RolesTest extends TestCase
         $this->assertDatabaseCount('executions', 1);
     }
 
-    public function test_the_start_page_only_links_permitted_pages(): void
+    /**
+     * @param  string[]  $visible
+     * @param  string[]  $hidden
+     */
+    #[DataProvider('menus')]
+    public function test_the_menu_only_contains_permitted_pages(Role $role, array $visible, array $hidden): void
     {
-        $this->signIn(role: Role::Reader)->get('/')->assertSee('CommitList')->assertDontSee('/admin/deploy')->assertDontSee('/admin/webhooks');
-        $this->signIn(role: Role::Developer)->get('/')->assertSee('/admin/deploy')->assertDontSee('/admin/webhooks');
-        $this->signIn(role: Role::Admin)->get('/')->assertSee('/admin/deploy')->assertSee('/admin/webhooks');
+        $response = $this->signIn(role: $role)->get('/admin')->assertOk();
+
+        foreach ($visible as $page) {
+            $response->assertSee("/admin/$page");
+        }
+        foreach ($hidden as $page) {
+            $response->assertDontSee("/admin/$page");
+        }
+    }
+
+    /**
+     * @return array<string, array{Role, string[], string[]}>
+     */
+    public static function menus(): array
+    {
+        return [
+            'reader' => [Role::Reader, ['history', 'activity'], ['deploy', 'scripts', 'webhooks', 'users']],
+            'developer' => [Role::Developer, ['deploy', 'history', 'activity'], ['scripts', 'webhooks', 'users']],
+            'admin' => [Role::Admin, ['deploy', 'history', 'activity', 'scripts', 'webhooks', 'users'], []],
+        ];
     }
 
     public function test_the_role_can_be_changed_on_the_command_line(): void

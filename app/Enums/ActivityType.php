@@ -30,18 +30,10 @@ enum ActivityType: string implements HasColor, HasLabel
 
     public function getColor(): string
     {
-        return $this->color() === 'secondary' ? 'gray' : $this->color();
-    }
-
-    /**
-     * The contextual color of Bootstrap.
-     */
-    public function color(): string
-    {
         return match ($this) {
             self::ActionFinished => 'success',
             self::ActionFailed, self::WebhookRejected, self::LoginRejected => 'danger',
-            default => 'secondary',
+            default => 'gray',
         };
     }
 }

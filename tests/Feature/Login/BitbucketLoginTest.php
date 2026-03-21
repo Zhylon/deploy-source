@@ -118,19 +118,19 @@ class BitbucketLoginTest extends LoginTestCase
         $this->fakeIdentity();
 
         $this->get('/login/callback/bitbucket')->assertRedirect('/admin');
-        $this->get('/')->assertForbidden();
+        $this->get('/admin')->assertForbidden();
         $this->get('/admin/deploy')->assertForbidden();
 
         $this->artisan('user:approve', ['email' => 'jane@example.com'])->assertSuccessful();
         auth()->user()->refresh();
-        $this->get('/')->assertOk();
+        $this->get('/admin')->assertOk();
 
         $this->artisan('user:approve', ['email' => 'nobody@example.com'])->assertFailed();
     }
 
     public function test_users_can_sign_out(): void
     {
-        $this->signIn()->post('/logout')->assertRedirect('/admin/login');
+        $this->signIn()->post('/admin/logout')->assertRedirect('/admin/login');
 
         $this->assertGuest();
     }

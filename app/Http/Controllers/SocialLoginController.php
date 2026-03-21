@@ -81,15 +81,6 @@ class SocialLoginController
         return redirect()->intended(Filament::getUrl());
     }
 
-    public function logout(Request $request): RedirectResponse
-    {
-        Auth::logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-
-        return redirect()->to(Filament::getLoginUrl());
-    }
-
     private function provider(string $name): LoginProvider
     {
         return $this->providers->find($name) ?? abort(404);

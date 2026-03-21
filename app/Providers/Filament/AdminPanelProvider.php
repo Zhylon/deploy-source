@@ -20,6 +20,7 @@ use Filament\Support\Colors\Color;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\HtmlString;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -45,6 +46,7 @@ class AdminPanelProvider extends PanelProvider
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->pages([Dashboard::class])
+            ->renderHook(PanelsRenderHook::HEAD_START, fn (): HtmlString => new HtmlString('<link rel="manifest" href="'.e(route('manifest')).'">'))
             ->renderHook(PanelsRenderHook::FOOTER, fn (): View => view('filament.credits'))
             ->middleware([
                 'web',

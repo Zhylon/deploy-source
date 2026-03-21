@@ -43,7 +43,7 @@ class ContentSecurityPolicy
             "script-src 'self' 'nonce-$nonce'".($isPanel ? " 'unsafe-eval'" : '').$dev,
             "style-src 'self' $style$dev",
             ...($isPanel ? ["style-src-attr 'unsafe-inline'"] : []),
-            // Bootstrap embeds the icons of its components as data URLs.
+            // Bootstrap and the generated avatars use data URLs.
             "img-src 'self' data:$dev",
             "font-src 'self'$dev",
             "connect-src 'self'$dev".str_replace(' http', ' ws', $dev),

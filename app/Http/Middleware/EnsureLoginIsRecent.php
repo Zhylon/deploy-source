@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Login\LoginSession;
 use Closure;
+use Filament\Facades\Filament;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -22,7 +23,7 @@ class EnsureLoginIsRecent
         }
 
         // Only pages can be opened again after the login.
-        redirect()->setIntendedUrl($request->isMethod('GET') ? $request->fullUrl() : url()->previous(route('index')));
+        redirect()->setIntendedUrl($request->isMethod('GET') ? $request->fullUrl() : url()->previous((string) Filament::getUrl()));
 
         return redirect()->route('filament.admin.auth.confirm');
     }

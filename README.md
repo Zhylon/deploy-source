@@ -7,8 +7,8 @@ A small Laravel web UI to trigger deployments on a remote machine.
 ## Description
 
 This tool is helpful if you need to update your source code on a remote machine and have no access to a
-shell on that server. An authorized user selects an environment and the application executes the script you
-configured for it. Scripts can also be triggered by a webhook of your repository provider.
+shell on that server. An authorized user presses a button in the admin panel and the application executes the script
+you configured for it. Scripts can also be triggered by a webhook of your repository provider.
 
 **The application executes shell commands. Make sure only authorized users have access to it.**
 If you need more than that, have a look at [Forge](https://forge.laravel.com/),
@@ -22,7 +22,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - Manage webhooks and inspect their latest deliveries
 - Searchable activity log of actions, webhooks, logins and changes of users with CSV export
 - See who executed which script and follow its output in the browser
-- Responsive interface with light and dark mode
+- Admin panel built with [Filament](https://filamentphp.com/), responsive with light and dark mode
 - Roles for admins, developers and readers
 - Limit scripts to certain roles and weekdays
 - Require a recent login for critical actions
@@ -69,6 +69,7 @@ of Laravel, which needs a cron entry:
 |----------|-------------|---------|
 | `APP_TIMEZONE` | Timezone of all dates and of the weekdays of the scripts, e.g. `Europe/Berlin` | `UTC` |
 | `FILAMENT_PATH` | Path of the admin panel | `admin` |
+| `LANDING_PAGE_ENABLED` | Show a public page with a login button on `/`, otherwise visitors are redirected to the login | `true` |
 | `DEPLOY_SCRIPT_TIMEOUT` | Maximum runtime of a script in seconds | `300` |
 | `WEBHOOK_GITHUB_ALLOW_SHA1` | Accept the SHA-1 signature of old GitHub Enterprise servers | `false` |
 | `AUTH_REQUIRE_APPROVAL` | New users have to be approved by an admin or with `php artisan user:approve <email>` | `false` |
@@ -98,6 +99,9 @@ of Laravel, which needs a cron entry:
 | `DEPLOY_BITBUCKET_AUTH_PASSWORD` | App password for the Bitbucket API | |
 
 ## Usage
+
+The public page `/` only contains a login button, everything else requires a login. Signed-in users are redirected to the
+admin panel at `/admin`.
 
 Admins manage the scripts on the page "Scripts" of the admin panel. A script either executes a command or creates a flag
 file for another process, e.g. a cron job of the root user. The settings define who may execute it and on which weekdays,
@@ -483,8 +487,11 @@ file with `.env.example`.
   `DEPLOY_LIMITATION` are not used anymore and can be removed afterwards. Commands that need a shell are wrapped in `sh -c '...'`. Webhooks keep working, because the names do not change.
 - Users sign in at `/admin/login`. The callback URLs did not change, there is nothing to do in the settings of your login
   providers.
-- The pages `/history`, `/activity/log`, `/settings/webhooks` and `/settings/users` moved to the admin panel, update your
-  bookmarks.
+- The pages `/history`, `/activity/log`, `/settings/webhooks` and `/settings/users` as well as the JSON endpoints `/commits`
+  and `/activity` were removed, update your bookmarks.
+- `/` is a public landing page without any data. Set `LANDING_PAGE_ENABLED=false` to redirect visitors to the login.
+- Vue was removed and the views were replaced. Your own changes have to be ported to Filament.
+- Longer scripts need a queue worker, otherwise the browser waits for them. See [Usage](#usage).
 - The interface moved to an admin panel at `/admin`, change the path with `FILAMENT_PATH`. Its assets are published by
   `composer install`.
 

@@ -31,7 +31,7 @@ class ContentSecurityPolicyTest extends TestCase
     {
         $this->assertPolicy($this->get('/does-not-exist')->assertNotFound());
 
-        $this->assertPolicy($this->signIn()->get('/')->assertOk());
+        $this->assertPolicy($this->get('/')->assertOk());
     }
 
     public function test_the_admin_panel_only_has_the_documented_exceptions(): void

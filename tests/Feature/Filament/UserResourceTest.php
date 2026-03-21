@@ -102,11 +102,11 @@ class UserResourceTest extends TestCase
 
         $this->signIn()->callUserAction('deactivate', $user);
         $this->assertDatabaseHas('activity_logs', ['type' => 'user_deactivated', 'message' => 'John Doe was deactivated']);
-        $this->signIn('john@example.com')->get('/')->assertForbidden()->assertSee('Your account has been deactivated.');
+        $this->signIn('john@example.com')->get('/admin')->assertForbidden()->assertSee('Your account has been deactivated.');
 
         $this->signIn()->callUserAction('activate', $user);
         $this->assertDatabaseHas('activity_logs', ['type' => 'user_activated']);
-        $this->signIn('john@example.com')->get('/')->assertOk();
+        $this->signIn('john@example.com')->get('/admin')->assertOk();
     }
 
     public function test_pending_users_can_be_approved(): void

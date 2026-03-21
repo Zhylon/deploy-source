@@ -1,5 +1,8 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
-@import 'bootstrap-icons/font/bootstrap-icons.min.css';
+
+.landing-text {
+    max-width: 36rem;
+}
 
 .zhylon-credits svg {
     vertical-align: -0.125em;

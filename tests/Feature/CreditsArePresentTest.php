@@ -33,9 +33,9 @@ class CreditsArePresentTest extends TestCase
         }
     }
 
-    public function test_the_deploy_page_shows_the_credits(): void
+    public function test_the_landing_page_shows_the_credits(): void
     {
-        $this->assertCredits($this->signIn()->get('/')->assertOk()->getContent());
+        $this->assertCredits($this->get('/')->assertOk()->getContent());
     }
 
     public function test_the_confirmation_page_shows_the_credits(): void

@@ -16,15 +16,6 @@ class Deployer
         return asset((string) config('deployment.app_logo'));
     }
 
-    public static function currentPage(): int
-    {
-        if (is_numeric(request()->get('page'))) {
-            return (int) request()->get('page');
-        }
-
-        return 1;
-    }
-
     public static function getRemoteVersion(): string
     {
         return Cache::get('prodCommit', function () {

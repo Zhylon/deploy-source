@@ -5,7 +5,7 @@
 #
 set -euo pipefail
 
-allowed='www\.w3\.org|(icons\.)?getbootstrap\.com|popper\.js\.org|github\.com|vuejs\.org'
+allowed='www\.w3\.org|getbootstrap\.com|github\.com'
 
 if [ ! -d public/build ]; then
     echo 'Run "npm run build" first.'

@@ -12,10 +12,10 @@ class SessionTest extends TestCase
         $this->signIn();
 
         $this->travel(59)->minutes();
-        $this->get('/')->assertOk();
+        $this->get('/admin')->assertOk();
 
         $this->travel(2)->minutes();
-        $this->get('/')->assertRedirect('/admin/login')->assertSessionHasErrors('login');
+        $this->get('/admin')->assertRedirect('/admin/login')->assertSessionHasErrors('login');
         $this->assertGuest();
     }
 
@@ -26,12 +26,12 @@ class SessionTest extends TestCase
 
         $this->travel(1)->year();
 
-        $this->get('/')->assertOk();
+        $this->get('/admin')->assertOk();
     }
 
     public function test_sessions_without_a_login_time_are_ended(): void
     {
-        $this->signIn()->withSession(['login.at' => null])->get('/')->assertRedirect('/admin/login');
+        $this->signIn()->withSession(['login.at' => null])->get('/admin')->assertRedirect('/admin/login');
     }
 
     public function test_the_confirmation_page_forces_a_new_login(): void
@@ -51,7 +51,7 @@ class SessionTest extends TestCase
         $this->signIn();
         $this->travel(1)->day();
 
-        $this->followingRedirects()->get('/')->assertOk()->assertSee('Your session has expired.')->assertSee('Sign in with Bitbucket');
+        $this->followingRedirects()->get('/admin')->assertOk()->assertSee('Your session has expired.')->assertSee('Sign in with Bitbucket');
     }
 
     public function test_signed_in_users_skip_the_login_page(): void

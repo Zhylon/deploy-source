@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [8.0.0] - 2026-03-21
+
 ### Added
 
 - Admin panel with Filament 5 (`FILAMENT_PATH`)
@@ -17,17 +19,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Scripts can create a flag file for another process
 - Webhooks can be edited
 - Dashboard with the status of every script, the recent activity and the latest commits
+- Public landing page (`LANDING_PAGE_ENABLED`)
 
 ### Changed
 
 - The login page is part of the admin panel
 - Commands are executed without a shell
 - The history, the activity log, the webhooks and the users moved to the admin panel
+- Signed-in users are redirected to the admin panel
 
 ### Removed
 
 - Support for PHP 8.2
 - Scripts in the environment file (`DEPLOY_SOURCES`, `DEPLOY_SCRIPTS`, `DEPLOY_DESCRIPTIONS`, `DEPLOY_VIEW`, `DEPLOY_CRITICAL_ACTIONS`, `DEPLOY_LIMITATION`)
+- The previous user interface, its JSON endpoints and Vue
 
 ### Fixed
 

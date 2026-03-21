@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'landing_page' => env('LANDING_PAGE_ENABLED', true),
     'panel_path' => env('FILAMENT_PATH', 'admin'),
     'app_logo' => env('DEPLOY_LOGO') ?: 'images/logo.svg',
     'remote_version_url' => env('DEPLOY_REMOTE_VERSION_URL'),

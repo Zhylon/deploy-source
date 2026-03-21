@@ -34,12 +34,13 @@ class NoExternalAssetsTest extends TestCase
 
     public function test_the_pages_only_load_local_assets(): void
     {
+        $this->assertNoExternalAssets($this->get('/')->assertOk()->getContent());
         $this->assertNoExternalAssets($this->get('/admin/login')->assertOk()->getContent());
 
         Execution::create(['action' => 'staging', 'status' => ExecutionStatus::Succeeded, 'started_at' => now()]);
         Webhook::factory()->create();
         $this->signIn();
-        foreach (['/', '/admin', '/admin/deploy', '/admin/scripts', '/admin/scripts/create', '/admin/history', '/admin/history/1', '/admin/activity', '/admin/webhooks', '/admin/webhooks/create', '/admin/webhooks/1', '/admin/users', '/admin/confirm-login'] as $url) {
+        foreach (['/admin', '/admin/deploy', '/admin/scripts', '/admin/scripts/create', '/admin/history', '/admin/history/1', '/admin/activity', '/admin/webhooks', '/admin/webhooks/create', '/admin/webhooks/1', '/admin/users', '/admin/confirm-login'] as $url) {
             $this->assertNoExternalAssets($this->get($url)->assertOk()->getContent());
         }
     }
