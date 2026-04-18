@@ -17,7 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(ContentSecurityPolicy::class);
         // Users without access get a message instead of the generic error of Filament.
         $middleware->prependToPriorityList(before: AuthenticatesRequests::class, prepend: EnsureUserIsApproved::class);
-        $middleware->validateCsrfTokens(except: ['webhooks/*']);
+        $middleware->preventRequestForgery(except: ['webhooks/*']);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

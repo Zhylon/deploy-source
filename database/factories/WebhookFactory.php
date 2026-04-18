@@ -2,10 +2,11 @@
 
 namespace Database\Factories;
 
+use App\Models\Webhook;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<\App\Models\Webhook>
+ * @extends Factory<Webhook>
  */
 class WebhookFactory extends Factory
 {

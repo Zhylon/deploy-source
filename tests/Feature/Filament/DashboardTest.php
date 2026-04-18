@@ -11,6 +11,7 @@ use App\Filament\Widgets\ScriptStatus;
 use App\Models\ActivityLog;
 use App\Models\Execution;
 use Filament\Actions\Testing\TestAction;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -66,6 +67,9 @@ class DashboardTest extends TestCase
             ->assertSee('Oldest')->assertDontSee('Previous')
             ->callAction(TestAction::make('newer')->table())
             ->assertSee('Previous')->assertDontSee('Oldest');
+
+        // Objects would not be restored from the cache.
+        $this->assertSame('abc1234def', Cache::get('commits1')[0]['hash']);
     }
 
     public function test_a_failed_request_does_not_break_the_dashboard(): void

@@ -1,5 +1,14 @@
 <?php
 
+use App\Login\Providers\BitbucketLogin;
+use App\Login\Providers\GiteaLogin;
+use App\Login\Providers\GitHubLogin;
+use App\Login\Providers\GitLabLogin;
+use App\Login\Providers\GoogleLogin;
+use App\Login\Providers\MicrosoftLogin;
+use App\Login\Providers\OidcLogin;
+use App\Login\Providers\SlackLogin;
+
 return [
 
     /*
@@ -58,7 +67,7 @@ return [
     'providers' => [
 
         'bitbucket' => [
-            'class' => App\Login\Providers\BitbucketLogin::class,
+            'class' => BitbucketLogin::class,
             'label' => 'Bitbucket',
             'icon' => 'bucket',
             'enabled' => env('AUTH_BITBUCKET_ENABLED', true),
@@ -67,7 +76,7 @@ return [
         ],
 
         'github' => [
-            'class' => App\Login\Providers\GitHubLogin::class,
+            'class' => GitHubLogin::class,
             'label' => 'GitHub',
             'icon' => 'github',
             'enabled' => env('AUTH_GITHUB_ENABLED', false),
@@ -78,7 +87,7 @@ return [
         ],
 
         'gitlab' => [
-            'class' => App\Login\Providers\GitLabLogin::class,
+            'class' => GitLabLogin::class,
             'label' => 'GitLab',
             'icon' => 'gitlab',
             'enabled' => env('AUTH_GITLAB_ENABLED', false),
@@ -88,7 +97,7 @@ return [
         ],
 
         'microsoft' => [
-            'class' => App\Login\Providers\MicrosoftLogin::class,
+            'class' => MicrosoftLogin::class,
             'label' => 'Microsoft',
             'icon' => 'microsoft',
             'enabled' => env('AUTH_MICROSOFT_ENABLED', false),
@@ -98,7 +107,7 @@ return [
         ],
 
         'google' => [
-            'class' => App\Login\Providers\GoogleLogin::class,
+            'class' => GoogleLogin::class,
             'label' => 'Google',
             'icon' => 'google',
             'enabled' => env('AUTH_GOOGLE_ENABLED', false),
@@ -107,7 +116,7 @@ return [
         ],
 
         'gitea' => [
-            'class' => App\Login\Providers\GiteaLogin::class,
+            'class' => GiteaLogin::class,
             'label' => env('AUTH_GITEA_LABEL', 'Gitea'),
             'icon' => 'git',
             'enabled' => env('AUTH_GITEA_ENABLED', false),
@@ -117,7 +126,7 @@ return [
         ],
 
         'oidc' => [
-            'class' => App\Login\Providers\OidcLogin::class,
+            'class' => OidcLogin::class,
             'label' => env('AUTH_OIDC_LABEL', 'Single Sign-On'),
             'icon' => 'shield-lock',
             'enabled' => env('AUTH_OIDC_ENABLED', false),
@@ -129,7 +138,7 @@ return [
         ],
 
         'keycloak' => [
-            'class' => App\Login\Providers\OidcLogin::class,
+            'class' => OidcLogin::class,
             'label' => 'Keycloak',
             'icon' => 'shield-lock',
             'enabled' => env('AUTH_KEYCLOAK_ENABLED', false),
@@ -141,7 +150,7 @@ return [
         ],
 
         'authentik' => [
-            'class' => App\Login\Providers\OidcLogin::class,
+            'class' => OidcLogin::class,
             'label' => 'authentik',
             'icon' => 'shield-lock',
             'enabled' => env('AUTH_AUTHENTIK_ENABLED', false),
@@ -153,7 +162,7 @@ return [
         ],
 
         'slack' => [
-            'class' => App\Login\Providers\SlackLogin::class,
+            'class' => SlackLogin::class,
             'label' => 'Slack',
             'icon' => 'slack',
             'enabled' => env('AUTH_SLACK_ENABLED', false),

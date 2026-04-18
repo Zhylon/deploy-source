@@ -43,14 +43,14 @@ class Deployer
     {
         $deployed = self::getRemoteVersion();
 
-        return Bitbucket::getCommits($page)->map(fn ($commit): array => [
-            'sha' => $commit->hash,
-            'message' => trim($commit->message),
-            'author' => $commit->author->user->display_name ?? $commit->author->raw,
-            'date' => $commit->date,
-            'url' => $commit->links->html->href,
-            'merge' => count($commit->parents) > 1,
-            'deployed' => $deployed !== '' && str_starts_with($commit->hash, $deployed),
-        ])->values()->all();
+        return array_map(fn (array $commit): array => [
+            'sha' => $commit['hash'],
+            'message' => trim($commit['message']),
+            'author' => $commit['author']['user']['display_name'] ?? $commit['author']['raw'],
+            'date' => $commit['date'],
+            'url' => $commit['links']['html']['href'],
+            'merge' => count($commit['parents']) > 1,
+            'deployed' => $deployed !== '' && str_starts_with($commit['hash'], $deployed),
+        ], Bitbucket::getCommits($page));
     }
 }

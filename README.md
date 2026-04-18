@@ -34,7 +34,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 ## Requirements
 
 - PHP 8.3, 8.4 or 8.5 with the extensions `intl` and `sodium`
-- Laravel 12 (installed by Composer)
+- Laravel 13 (installed by Composer)
 - A database supported by Laravel (SQLite is sufficient)
 - Node.js 20, 22 or 24 to build the assets
 
@@ -471,6 +471,10 @@ SLACK_REDIRECT_URI="${APP_URL}/login/callback/slack"
 See the [changelog](CHANGELOG.md). Update the code, run `composer install --no-dev`,
 `npm ci && npm run build`, `php artisan migrate --force` and compare your `.env`
 file with `.env.example`.
+
+### From 8.x to 9.0
+
+- Laravel 13 is required, PHP 8.3 is still the minimum. Run `composer install --no-dev && php artisan migrate --force`.
 
 ### From 7.x to 8.0
 
