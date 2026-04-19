@@ -6,6 +6,7 @@ use App\Enums\ScriptRoles;
 use App\Enums\ScriptType;
 use App\Observers\ScriptObserver;
 use Database\Factories\ScriptFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -27,6 +28,7 @@ use Illuminate\Support\Carbon;
  * @property int $sort_order
  * @property Carbon|null $deleted_at
  */
+#[Fillable(['name', 'label', 'description', 'type', 'command', 'flag_path', 'allowed_roles', 'allowed_weekdays', 'requires_confirmation', 'is_active', 'sort_order'])]
 #[ObservedBy(ScriptObserver::class)]
 class Script extends Model
 {
@@ -36,11 +38,6 @@ class Script extends Model
     use SoftDeletes;
 
     public const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7];
-
-    protected $fillable = [
-        'name', 'label', 'description', 'type', 'command', 'flag_path', 'allowed_roles', 'allowed_weekdays',
-        'requires_confirmation', 'is_active', 'sort_order',
-    ];
 
     protected $attributes = [
         'type' => 'execute',

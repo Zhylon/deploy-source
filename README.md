@@ -36,7 +36,7 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 - PHP 8.3, 8.4 or 8.5 with the extensions `intl` and `sodium`
 - Laravel 13 (installed by Composer)
 - A database supported by Laravel (SQLite is sufficient)
-- Node.js 20, 22 or 24 to build the assets
+- Node.js 20.19, 22.12, 24 or newer to build the assets
 
 ## Installation
 
@@ -475,6 +475,10 @@ file with `.env.example`.
 ### From 8.x to 9.0
 
 - Laravel 13 is required, PHP 8.3 is still the minimum. Run `composer install --no-dev && php artisan migrate --force`.
+- Vite 8 needs Node.js 20.19, 22.12 or newer. Run `npm ci && npm run build`.
+- All users have to sign in again: the session cookie was renamed and sessions are stored as JSON. Set `SESSION_COOKIE`,
+  `CACHE_PREFIX` and `REDIS_PREFIX` if other tools depend on the previous names.
+- `POSTMARK_TOKEN` was renamed to `POSTMARK_API_KEY`.
 
 ### From 7.x to 8.0
 

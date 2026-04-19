@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\DeliveryStatus;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 
@@ -15,11 +16,10 @@ use Illuminate\Support\Carbon;
  * @property string|null $commit
  * @property Carbon $created_at
  */
+#[Fillable(['status', 'event', 'repository', 'branch', 'commit'])]
 class WebhookDelivery extends Model
 {
     public const UPDATED_AT = null;
-
-    protected $fillable = ['status', 'event', 'repository', 'branch', 'commit'];
 
     /**
      * @return array<string, string>

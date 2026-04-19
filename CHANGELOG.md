@@ -7,9 +7,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [9.0.0] - 2026-04-19
+
 ### Changed
 
 - Upgrade to Laravel 13
+- Adopt the configuration of Laravel 13, all users have to sign in again
+- Build the assets with Vite 8, Node.js 20.19, 22.12 or newer is required
+
+### Security
+
+- Sessions and the cache no longer restore PHP objects
 
 ## [8.0.0] - 2026-03-21
 

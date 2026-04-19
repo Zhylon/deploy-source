@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ExecutionStatus;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -21,11 +22,10 @@ use Illuminate\Support\Carbon;
  * @property Script|null $script
  * @property Webhook|null $webhook
  */
+#[Fillable(['action', 'user_id', 'webhook_id', 'status', 'commit', 'output', 'exit_code', 'started_at', 'finished_at'])]
 class Execution extends Model
 {
     public $timestamps = false;
-
-    protected $fillable = ['action', 'user_id', 'webhook_id', 'status', 'commit', 'output', 'exit_code', 'started_at', 'finished_at'];
 
     /**
      * @return array<string, string>

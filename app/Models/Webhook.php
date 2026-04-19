@@ -4,6 +4,8 @@ namespace App\Models;
 
 use App\Enums\DeliveryStatus;
 use App\Webhooks\PushData;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -24,15 +26,13 @@ use Illuminate\Support\Str;
  * @property Carbon|null $last_push_at
  * @property WebhookDelivery|null $latestDelivery
  */
+#[Fillable(['provider', 'name', 'secret', 'repository', 'branch', 'action', 'active', 'last_push', 'last_push_at'])]
+#[Hidden(['secret'])]
 class Webhook extends Model
 {
     use HasFactory;
 
     private const KEEP_DELIVERIES = 50;
-
-    protected $fillable = ['provider', 'name', 'secret', 'repository', 'branch', 'action', 'active', 'last_push', 'last_push_at'];
-
-    protected $hidden = ['secret'];
 
     /**
      * @return array<string, string>

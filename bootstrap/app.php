@@ -13,12 +13,12 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-    ->withMiddleware(function (Middleware $middleware) {
+    ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(ContentSecurityPolicy::class);
         // Users without access get a message instead of the generic error of Filament.
         $middleware->prependToPriorityList(before: AuthenticatesRequests::class, prepend: EnsureUserIsApproved::class);
         $middleware->preventRequestForgery(except: ['webhooks/*']);
     })
-    ->withExceptions(function (Exceptions $exceptions) {
+    ->withExceptions(function (Exceptions $exceptions): void {
         //
     })->create();

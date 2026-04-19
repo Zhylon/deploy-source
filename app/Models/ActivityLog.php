@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\ActivityType;
 use App\Enums\Role;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\MassPrunable;
 use Illuminate\Database\Eloquent\Model;
@@ -19,13 +20,12 @@ use Illuminate\Support\Carbon;
  * @property Carbon $created_at
  * @property User|null $user
  */
+#[Fillable(['type', 'message', 'user_id', 'context'])]
 class ActivityLog extends Model
 {
     use MassPrunable;
 
     public const UPDATED_AT = null;
-
-    protected $fillable = ['type', 'message', 'user_id', 'context'];
 
     /**
      * @return array<string, string>
