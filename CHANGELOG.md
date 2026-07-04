@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [9.1.0] - 2026-07-04
+
+### Added
+
+- Verify the signature of GitLab webhooks with a signing token (GitLab 19.0 and newer)
+
 ## [9.0.0] - 2026-04-19
 
 ### Changed

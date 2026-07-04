@@ -84,6 +84,21 @@ class WebhookResourceTest extends TestCase
         $page->assertSee($webhook->secret);
     }
 
+    public function test_the_signing_token_of_gitlab_can_be_entered(): void
+    {
+        $token = 'whsec_'.base64_encode(random_bytes(32));
+        $gitlab = Webhook::factory()->create(['provider' => 'gitlab']);
+        $github = Webhook::factory()->create(['provider' => 'github']);
+        $this->signIn();
+
+        Livewire::test(ViewWebhook::class, ['record' => $github->id])->assertActionHidden('signingToken');
+        Livewire::test(ViewWebhook::class, ['record' => $gitlab->id])->callAction('signingToken', ['token' => 'secret'])->assertHasFormErrors(['token']);
+        $this->assertSame('secret', $gitlab->refresh()->secret);
+
+        Livewire::test(ViewWebhook::class, ['record' => $gitlab->id])->callAction('signingToken', ['token' => $token])->assertHasNoFormErrors()->assertDontSee($token);
+        $this->assertSame($token, $gitlab->refresh()->secret);
+    }
+
     public function test_a_webhook_can_be_disabled_and_deleted(): void
     {
         $webhook = Webhook::factory()->create();

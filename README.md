@@ -175,6 +175,11 @@ GitHub signs every request (`X-Hub-Signature-256`) and sends a ping that is answ
 Create the webhook with the provider `gitlab`. Then add it in *Settings → Webhooks* of the project (GitLab.com or
 self-managed) with the printed URL, the printed secret as "Secret token" and the trigger "Push events".
 
+GitLab 19.0 and newer can sign the requests, which is more secure than the secret token. Select *Generate signing token*
+in the settings of the webhook, save it, and enter the token with the button "Enter signing token" on the page of the
+webhook in the admin panel. From then on, only signed requests that are not older than five minutes are accepted and you
+can remove the secret token in GitLab. On the command line, use `--secret=whsec_...`.
+
 ### Gitea
 
 Create the webhook with the provider `gitea`. Then add a webhook of the type "Gitea" in *Settings → Webhooks* of the

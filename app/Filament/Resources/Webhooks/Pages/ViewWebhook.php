@@ -7,8 +7,10 @@ use App\Models\Webhook;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\IconEntry;
 use Filament\Infolists\Components\TextEntry;
+use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -65,6 +67,21 @@ class ViewWebhook extends ViewRecord
                 ->action(function (Webhook $record) {
                     $record->update(['secret' => Webhook::generateSecret()]);
                     $this->secret = $record->secret;
+                }),
+            Action::make('signingToken')
+                ->label(__('Enter signing token'))
+                ->color('gray')
+                ->authorize('update')
+                ->visible(fn (Webhook $record): bool => $record->provider === 'gitlab')
+                ->modalDescription(__('GitLab generates the signing token in the settings of the webhook. It replaces the current secret.'))
+                ->schema([
+                    TextInput::make('token')->label(__('Signing token'))->password()->revealable()->required()->maxLength(255)
+                        ->regex('/^whsec_[A-Za-z0-9+\/]{16,}={0,2}$/'),
+                ])
+                ->action(function (Webhook $record, array $data) {
+                    $record->update(['secret' => $data['token']]);
+                    $this->secret = null;
+                    Notification::make()->title(__('The signing token was saved.'))->success()->send();
                 }),
             Action::make('toggle')
                 ->label(fn (Webhook $record): string => $record->active ? __('Disable') : __('Enable'))
