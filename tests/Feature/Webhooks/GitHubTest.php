@@ -24,7 +24,7 @@ class GitHubTest extends ProviderTestCase
 
         $this->deliver($body, $this->headers($body))->assertStatus(202)->assertJson(['message' => 'Accepted']);
 
-        Queue::assertPushed(fn (ProcessWebhookPush $job) => $job->push->repository === 'Zhylon/deploy-source'
+        Queue::assertPushed(fn (ProcessWebhookPush $job): bool => $job->push->repository === 'Zhylon/deploy-source'
             && $job->push->branch === 'main'
             && $job->push->commit === '0d1a26e67d8f5eaf1f6ba5c57fc3c7d91ac0fd1c'
             && $job->push->message === 'Fix the build'

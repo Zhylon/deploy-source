@@ -20,7 +20,7 @@ class DashboardTest extends TestCase
 {
     private function fakeCommits(): void
     {
-        $commit = fn (string $hash, string $message, int $parents) => [
+        $commit = fn (string $hash, string $message, int $parents): array => [
             'hash' => $hash, 'message' => $message, 'date' => '2022-04-01T10:00:00+00:00', 'parents' => array_fill(0, $parents, []),
             'author' => ['raw' => 'Jane'], 'links' => ['html' => ['href' => "https://bitbucket.org/commit/$hash"]],
         ];

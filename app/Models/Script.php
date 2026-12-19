@@ -67,6 +67,6 @@ class Script extends Model
      */
     public function isAllowedOn(Carbon $date): bool
     {
-        return in_array($date->copy()->setTimezone((string) config('app.timezone'))->isoWeekday(), array_map('intval', $this->allowed_weekdays), true);
+        return in_array($date->copy()->setTimezone((string) config('app.timezone'))->isoWeekday(), array_map(intval(...), $this->allowed_weekdays), true);
     }
 }

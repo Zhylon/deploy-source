@@ -49,8 +49,8 @@ class SourceHut implements WebhookProvider
         $repository = $request->json('data.webhook.repository');
 
         return collect($request->json('data.webhook.updates'))
-            ->filter(fn ($update) => Str::startsWith((string) data_get($update, 'ref.name'), 'refs/heads/') && data_get($update, 'new.id'))
-            ->map(fn ($update) => new PushData(
+            ->filter(fn ($update): bool => Str::startsWith((string) data_get($update, 'ref.name'), 'refs/heads/') && data_get($update, 'new.id'))
+            ->map(fn ($update): PushData => new PushData(
                 event: 'GIT_POST_RECEIVE',
                 repository: data_get($repository, 'owner.canonicalName').'/'.data_get($repository, 'name'),
                 branch: Str::after(data_get($update, 'ref.name'), 'refs/heads/'),

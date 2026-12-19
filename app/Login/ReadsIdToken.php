@@ -20,6 +20,6 @@ trait ReadsIdToken
         $token = $user instanceof ManagerUser ? ($user->accessTokenResponseBody['id_token'] ?? '') : '';
         $payload = explode('.', (string) $token)[1] ?? '';
 
-        return json_decode((string) base64_decode(strtr($payload, '-_', '+/')), true) ?: [];
+        return json_decode(base64_decode(strtr($payload, '-_', '+/')), true) ?: [];
     }
 }

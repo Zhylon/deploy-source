@@ -45,7 +45,7 @@ class Deploy extends Page
             ->requiresConfirmation(fn (array $arguments): bool => $this->script($arguments)->requires_confirmation)
             ->modalHeading(fn (array $arguments): string => __('Deploy :name?', ['name' => $this->script($arguments)->label]))
             ->modalDescription(__('This action is critical. Do you really want to execute it?'))
-            ->action(function (array $arguments, ScriptExecutor $executor) {
+            ->action(function (array $arguments, ScriptExecutor $executor): void {
                 $script = $this->script($arguments);
                 Gate::authorize('execute', $script);
 

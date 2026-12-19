@@ -32,7 +32,7 @@ class Webhook extends Model
 {
     use HasFactory;
 
-    private const KEEP_DELIVERIES = 50;
+    private const int KEEP_DELIVERIES = 50;
 
     /**
      * @return array<string, string>

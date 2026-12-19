@@ -14,7 +14,7 @@ use Tests\TestCase;
 
 class WebhookResourceTest extends TestCase
 {
-    private const DATA = ['name' => 'GitHub main', 'provider' => 'github', 'action' => 'staging', 'repository' => 'zhylon/deploy-source', 'branch' => 'main'];
+    private const array DATA = ['name' => 'GitHub main', 'provider' => 'github', 'action' => 'staging', 'repository' => 'zhylon/deploy-source', 'branch' => 'main'];
 
     public function test_only_admins_manage_webhooks(): void
     {

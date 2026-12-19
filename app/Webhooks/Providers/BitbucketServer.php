@@ -39,8 +39,8 @@ class BitbucketServer extends HmacProvider
         $commit = $request->json('toCommit');
 
         return collect($request->json('changes'))
-            ->filter(fn ($change) => data_get($change, 'ref.type') === 'BRANCH' && data_get($change, 'type') !== 'DELETE')
-            ->map(fn ($change) => new PushData(
+            ->filter(fn ($change): bool => data_get($change, 'ref.type') === 'BRANCH' && data_get($change, 'type') !== 'DELETE')
+            ->map(fn ($change): PushData => new PushData(
                 event: 'repo:refs_changed',
                 repository: Str::lower($request->json('repository.project.key').'/'.$request->json('repository.slug')),
                 branch: (string) data_get($change, 'ref.displayId'),

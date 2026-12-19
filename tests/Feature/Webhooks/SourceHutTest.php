@@ -35,7 +35,7 @@ class SourceHutTest extends ProviderTestCase
         $this->send($this->fixture('push'))->assertStatus(202);
 
         Queue::assertPushed(ProcessWebhookPush::class, 1);
-        Queue::assertPushed(fn (ProcessWebhookPush $job) => $job->push->toCommit() === [
+        Queue::assertPushed(fn (ProcessWebhookPush $job): bool => $job->push->toCommit() === [
             'sha' => 'da1560886d4f094c3e6c9ef40349f7d38b5d27d7', 'message' => 'Fix the build', 'author' => 'Jane Doe <jane@example.com>', 'branch' => 'main',
         ] && $job->push->repository === '~zhylon/deploy-source');
     }

@@ -48,7 +48,7 @@ abstract class ProviderTestCase extends TestCase
     protected function assertPushed(string $commit, string $message = 'Fix the build', string $author = 'Jane Doe <jane@example.com>'): void
     {
         Queue::assertPushed(ProcessWebhookPush::class, 1);
-        Queue::assertPushed(function (ProcessWebhookPush $job) use ($commit, $message, $author) {
+        Queue::assertPushed(function (ProcessWebhookPush $job) use ($commit, $message, $author): true {
             $this->assertInstanceOf(PushData::class, $job->push);
             $this->assertSame(['zhylon/deploy-source', 'main', $commit, $message, $author], [
                 $job->push->repository, $job->push->branch, $job->push->commit, $job->push->message, $job->push->author,

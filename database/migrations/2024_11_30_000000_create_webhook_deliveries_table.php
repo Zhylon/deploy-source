@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('webhook_deliveries', function (Blueprint $table) {
+        Schema::create('webhook_deliveries', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('webhook_id')->constrained()->cascadeOnDelete();
             $table->string('status');

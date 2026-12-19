@@ -124,7 +124,7 @@ abstract class LoginProvider
     {
         $groups = [];
         foreach (preg_split('/[;,]/', (string) config('login.role_mapping')) ?: [] as $item) {
-            [$group, $role] = array_map('trim', explode('=', $item, 2) + ['', '']);
+            [$group, $role] = array_map(trim(...), explode('=', $item, 2) + ['', '']);
             if (Str::startsWith($group, $this->name.':') && Role::tryFrom($role)) {
                 $groups[Str::lower(Str::after($group, ':'))] = Role::from($role);
             }

@@ -64,7 +64,7 @@ class ViewWebhook extends ViewRecord
                 ->authorize('update')
                 ->requiresConfirmation()
                 ->modalDescription(__('The current secret becomes invalid. Continue?'))
-                ->action(function (Webhook $record) {
+                ->action(function (Webhook $record): void {
                     $record->update(['secret' => Webhook::generateSecret()]);
                     $this->secret = $record->secret;
                 }),
@@ -78,7 +78,7 @@ class ViewWebhook extends ViewRecord
                     TextInput::make('token')->label(__('Signing token'))->password()->revealable()->required()->maxLength(255)
                         ->regex('/^whsec_[A-Za-z0-9+\/]{16,}={0,2}$/'),
                 ])
-                ->action(function (Webhook $record, array $data) {
+                ->action(function (Webhook $record, array $data): void {
                     $record->update(['secret' => $data['token']]);
                     $this->secret = null;
                     Notification::make()->title(__('The signing token was saved.'))->success()->send();

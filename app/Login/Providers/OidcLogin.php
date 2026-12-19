@@ -25,7 +25,7 @@ class OidcLogin extends LoginProvider
 
     protected function restrictions(): array
     {
-        return $this->list('allowed_groups') ? [fn (SocialiteUser $user) => collect($this->list('allowed_groups'))->contains(fn (string $group) => $this->isMemberOf($user, $group))] : [];
+        return $this->list('allowed_groups') ? [fn (SocialiteUser $user) => collect($this->list('allowed_groups'))->contains(fn (string $group): bool => $this->isMemberOf($user, $group))] : [];
     }
 
     /**
@@ -34,8 +34,8 @@ class OidcLogin extends LoginProvider
     protected function isMemberOf(SocialiteUser $user, string $group): bool
     {
         $groups = array_map(
-            fn ($group) => ltrim(strtolower((string) $group), '/'),
-            array_filter((array) Arr::get($user->getRaw(), $this->config['groups_claim'] ?? 'groups'), 'is_scalar')
+            fn (int|float|string|bool $group): string => ltrim(strtolower((string) $group), '/'),
+            array_filter((array) Arr::get($user->getRaw(), $this->config['groups_claim'] ?? 'groups'), is_scalar(...))
         );
 
         return in_array(ltrim($group, '/'), $groups, true);

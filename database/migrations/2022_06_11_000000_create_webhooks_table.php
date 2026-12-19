@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('webhooks', function (Blueprint $table) {
+        Schema::create('webhooks', function (Blueprint $table): void {
             $table->id();
             $table->string('provider');
             $table->string('name');

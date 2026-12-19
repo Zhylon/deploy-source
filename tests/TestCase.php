@@ -27,7 +27,7 @@ abstract class TestCase extends BaseTestCase
         parent::setUp();
 
         if ($this->createScripts) {
-            Script::withoutEvents(function () {
+            Script::withoutEvents(function (): void {
                 Script::factory()->create(['name' => 'staging', 'label' => 'Staging', 'command' => 'deploy.sh staging', 'sort_order' => 1]);
                 Script::factory()->create(['name' => 'production', 'label' => 'Production', 'command' => 'deploy.sh https://example.com', 'sort_order' => 2]);
             });
@@ -75,7 +75,7 @@ abstract class TestCase extends BaseTestCase
         ]);
 
         $this->mock(ScriptRunner::class, fn (MockInterface $mock) => $mock->shouldReceive('run')->once()
-            ->withArgs(fn (Script $script) => $script->command === $command)
+            ->withArgs(fn (Script $script): bool => $script->command === $command)
             ->andReturnUsing(function (Script $script, callable $onOutput) use ($process) {
                 $onOutput('done');
 

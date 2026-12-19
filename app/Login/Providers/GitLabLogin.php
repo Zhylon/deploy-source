@@ -27,7 +27,7 @@ class GitLabLogin extends LoginProvider
             return [];
         }
 
-        return [fn (SocialiteUser $user) => array_intersect($this->list('allowed_groups'), $this->groups($user)) !== []];
+        return [fn (SocialiteUser $user): bool => array_intersect($this->list('allowed_groups'), $this->groups($user)) !== []];
     }
 
     protected function isMemberOf(SocialiteUser $user, string $group): bool
@@ -45,6 +45,6 @@ class GitLabLogin extends LoginProvider
         $host = rtrim(config('services.gitlab.host') ?: 'https://gitlab.com', '/');
         $response = Http::acceptJson()->withToken($user->token)->timeout(10)->get("$host/oauth/userinfo");
 
-        return $response->successful() ? array_map('strtolower', (array) $response->json('groups')) : [];
+        return $response->successful() ? array_map(strtolower(...), (array) $response->json('groups')) : [];
     }
 }

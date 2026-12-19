@@ -42,6 +42,6 @@ class ActivityLogExport
      */
     private function line($file, array $values): void
     {
-        fputcsv($file, array_map(fn (string $value) => preg_match('/^[=+\-@\t\r]/', $value) ? "'$value" : $value, $values), escape: '');
+        fputcsv($file, array_map(fn (string $value): string => preg_match('/^[=+\-@\t\r]/', $value) ? "'$value" : $value, $values), escape: '');
     }
 }

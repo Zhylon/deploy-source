@@ -18,11 +18,11 @@ use Tests\TestCase;
 
 class RolesTest extends TestCase
 {
-    private const ALL = [Role::Admin, Role::Developer, Role::Reader];
+    private const array ALL = [Role::Admin, Role::Developer, Role::Reader];
 
-    private const DEPLOY = [Role::Admin, Role::Developer];
+    private const array DEPLOY = [Role::Admin, Role::Developer];
 
-    private const ADMIN = [Role::Admin];
+    private const array ADMIN = [Role::Admin];
 
     /**
      * Every route that requires a login and the roles that may use it.
@@ -69,7 +69,7 @@ class RolesTest extends TestCase
     public function test_every_route_with_a_login_is_covered(): void
     {
         $routes = collect(Router::getRoutes()->getRoutes())
-            ->filter(fn (Route $route) => in_array(Authenticate::class, $route->gatherMiddleware(), true))
+            ->filter(fn (Route $route): bool => in_array(Authenticate::class, $route->gatherMiddleware(), true))
             ->map(fn (Route $route) => $route->getName());
 
         $this->assertSame([], $routes->diff(array_keys(self::routes()))->values()->all());

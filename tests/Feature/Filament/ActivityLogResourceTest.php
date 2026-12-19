@@ -85,9 +85,9 @@ class ActivityLogResourceTest extends TestCase
             $page->filterTable($name, $value);
         }
         $page->callAction('export')->assertFileDownloaded('activity-2025-06-10.csv');
-        $content = (string) base64_decode($page->effects['download']['content']);
+        $content = base64_decode($page->effects['download']['content']);
 
-        return array_map(fn ($line) => str_getcsv($line, escape: ''), explode("\n", trim($content)));
+        return array_map(fn ($line): array => str_getcsv($line, escape: ''), explode("\n", trim($content)));
     }
 
     public function test_the_filtered_log_can_be_exported(): void
@@ -134,6 +134,6 @@ class ActivityLogResourceTest extends TestCase
 
     public function test_pruning_is_scheduled(): void
     {
-        $this->assertTrue(collect(app(Schedule::class)->events())->contains(fn (Event $event) => str_contains((string) $event->command, 'model:prune')));
+        $this->assertTrue(collect(app(Schedule::class)->events())->contains(fn (Event $event): bool => str_contains((string) $event->command, 'model:prune')));
     }
 }

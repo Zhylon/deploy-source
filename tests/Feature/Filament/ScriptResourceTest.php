@@ -61,7 +61,7 @@ class ScriptResourceTest extends TestCase
 
         $script = Script::firstWhere('name', 'staging');
         $this->assertSame([ScriptRoles::AdminAndDeveloper, true, true, 5], [$script->allowed_roles, $script->requires_confirmation, $script->is_active, $script->sort_order]);
-        $this->assertSame([1, 2], array_map('intval', $script->allowed_weekdays));
+        $this->assertSame([1, 2], array_map(intval(...), $script->allowed_weekdays));
 
         $log = ActivityLog::latest('id')->first();
         $this->assertSame(['The script "Staging" was created', 'Jane Doe'], [$log->message, $log->user->name]);

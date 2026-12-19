@@ -2,6 +2,7 @@
 
 namespace App\Webhooks;
 
+use App\Webhooks\Contracts\WebhookProvider;
 use App\Webhooks\Providers\AzureDevOps;
 use App\Webhooks\Providers\Bitbucket;
 use App\Webhooks\Providers\BitbucketServer;
@@ -16,7 +17,7 @@ use Illuminate\Support\Manager;
 use InvalidArgumentException;
 
 /**
- * @method \App\Webhooks\Contracts\WebhookProvider driver(string|null $driver = null)
+ * @method WebhookProvider driver(string|null $driver = null)
  */
 class WebhookManager extends Manager
 {

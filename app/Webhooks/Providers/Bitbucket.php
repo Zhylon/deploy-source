@@ -36,8 +36,8 @@ class Bitbucket extends HmacProvider
         }
 
         return collect($request->json('push.changes'))
-            ->filter(fn ($change) => data_get($change, 'new.type') === 'branch')
-            ->map(fn ($change) => new PushData(
+            ->filter(fn ($change): bool => data_get($change, 'new.type') === 'branch')
+            ->map(fn ($change): PushData => new PushData(
                 event: 'repo:push',
                 repository: (string) $request->json('repository.full_name'),
                 branch: (string) data_get($change, 'new.name'),

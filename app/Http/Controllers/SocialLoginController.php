@@ -21,7 +21,7 @@ use Throwable;
  */
 class SocialLoginController
 {
-    public function __construct(private LoginProviders $providers) {}
+    public function __construct(private readonly LoginProviders $providers) {}
 
     /**
      * The login page is part of the admin panel, the previous URL is still used by bookmarks.

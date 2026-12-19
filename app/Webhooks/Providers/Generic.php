@@ -12,7 +12,7 @@ use Illuminate\Support\Str;
  */
 class Generic extends HmacProvider
 {
-    private const ALGORITHMS = ['sha1', 'sha256', 'sha512'];
+    private const array ALGORITHMS = ['sha1', 'sha256', 'sha512'];
 
     public function verify(Request $request, Webhook $webhook): bool
     {

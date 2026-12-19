@@ -92,7 +92,7 @@ class OidcProvider extends AbstractProvider implements ProviderInterface
     private function validate(string $token): array
     {
         $payload = explode('.', $token)[1] ?? '';
-        $claims = json_decode((string) base64_decode(strtr($payload, '-_', '+/')), true) ?: [];
+        $claims = json_decode(base64_decode(strtr($payload, '-_', '+/')), true) ?: [];
 
         $valid = ($claims['iss'] ?? null) === $this->configuration()['issuer']
             && in_array($this->clientId, (array) ($claims['aud'] ?? []), true)

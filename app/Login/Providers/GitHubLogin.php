@@ -28,12 +28,12 @@ class GitHubLogin extends LoginProvider
 
     private function isInOrganization(SocialiteUser $user): bool
     {
-        return collect($this->list('allowed_organizations'))->contains(fn (string $organization) => $this->isMemberOf($user, $organization));
+        return collect($this->list('allowed_organizations'))->contains(fn (string $organization): bool => $this->isMemberOf($user, $organization));
     }
 
     private function isInTeam(SocialiteUser $user): bool
     {
-        return collect($this->list('allowed_teams'))->contains(fn (string $team) => Str::contains($team, '/') && $this->isMemberOf($user, $team));
+        return collect($this->list('allowed_teams'))->contains(fn (string $team): bool => Str::contains($team, '/') && $this->isMemberOf($user, $team));
     }
 
     /**
@@ -45,7 +45,7 @@ class GitHubLogin extends LoginProvider
             return $this->isActive($user, 'user/memberships/orgs/'.rawurlencode($group));
         }
 
-        [$organization, $slug] = array_map('rawurlencode', explode('/', $group, 2));
+        [$organization, $slug] = array_map(rawurlencode(...), explode('/', $group, 2));
 
         return $this->isActive($user, "orgs/$organization/teams/$slug/memberships/".rawurlencode((string) $user->getNickname()));
     }

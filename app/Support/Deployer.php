@@ -26,7 +26,7 @@ class Deployer
                 if (isset($response['commit'])) {
                     $currentCommit = $response['commit'];
                 }
-            } catch (Exception $exception) {
+            } catch (Exception) {
                 // Ooops....
             }
 

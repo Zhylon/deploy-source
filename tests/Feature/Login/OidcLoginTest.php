@@ -71,7 +71,7 @@ class OidcLoginTest extends LoginTestCase
     {
         $this->login()->assertRedirect('/admin/login')->assertSessionHasErrors('login');
         $this->assertGuest();
-        Http::assertSent(fn (Request $request) => $request->url() === 'https://id.example.com/token');
+        Http::assertSent(fn (Request $request): bool => $request->url() === 'https://id.example.com/token');
     }
 
     public function test_the_user_is_redirected_to_the_discovered_endpoint(): void
@@ -89,7 +89,7 @@ class OidcLoginTest extends LoginTestCase
     {
         $this->assertAccepted();
 
-        Http::assertSent(fn (Request $request) => $request->url() === 'https://id.example.com/token'
+        Http::assertSent(fn (Request $request): bool => $request->url() === 'https://id.example.com/token'
             && $request['code'] === 'code' && $request['code_verifier'] !== '');
     }
 

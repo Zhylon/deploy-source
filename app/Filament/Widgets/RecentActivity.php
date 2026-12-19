@@ -10,7 +10,7 @@ use Filament\Widgets\TableWidget;
 
 class RecentActivity extends TableWidget
 {
-    private const LIMIT = 10;
+    private const int LIMIT = 10;
 
     protected static ?int $sort = 2;
 

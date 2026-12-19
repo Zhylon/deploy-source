@@ -16,7 +16,7 @@ class GiteaLogin extends LoginProvider
     protected function hasVerifiedEmail(SocialiteUser $user): bool
     {
         return collect($this->api($user)->get('user/emails')->throw()->json())->contains(
-            fn ($email) => Str::lower($email['email']) === Str::lower((string) $user->getEmail()) && $email['verified']
+            fn ($email): bool => Str::lower($email['email']) === Str::lower((string) $user->getEmail()) && $email['verified']
         );
     }
 

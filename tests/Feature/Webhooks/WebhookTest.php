@@ -20,7 +20,7 @@ class WebhookTest extends TestCase
 
         config(['webhooks.providers' => ['fake' => 'Fake']]);
 
-        $this->app->make(WebhookManager::class)->extend('fake', fn () => new class implements WebhookProvider
+        $this->app->make(WebhookManager::class)->extend('fake', fn (): WebhookProvider => new class implements WebhookProvider
         {
             public function verify(Request $request, Webhook $webhook): bool
             {
@@ -39,7 +39,7 @@ class WebhookTest extends TestCase
 
             public function toPushes(Request $request): array
             {
-                return array_map(fn ($branch) => new PushData('push', 'Zhylon/deploy-source', $branch), $request->input('branches', []));
+                return array_map(fn ($branch): PushData => new PushData('push', 'Zhylon/deploy-source', $branch), $request->input('branches', []));
             }
         });
     }
@@ -59,7 +59,7 @@ class WebhookTest extends TestCase
 
         $this->postJson($webhook->url(), ['secret' => 'secret', 'branches' => ['main']])->assertStatus(202);
 
-        Queue::assertPushed(ProcessWebhookPush::class, fn ($job) => $job->webhook->is($webhook) && $job->push->branch === 'main');
+        Queue::assertPushed(ProcessWebhookPush::class, fn ($job): bool => $job->webhook->is($webhook) && $job->push->branch === 'main');
     }
 
     public function test_other_branches_and_repositories_are_ignored(): void

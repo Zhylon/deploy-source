@@ -37,10 +37,10 @@ class MicrosoftLogin extends LoginProvider
 
     protected function restrictions(): array
     {
-        $restrictions = [fn (SocialiteUser $user) => $this->hasVerifiedEmail($user)];
+        $restrictions = [$this->hasVerifiedEmail(...)];
 
         if ($groups = $this->list('allowed_groups')) {
-            $restrictions[] = fn (SocialiteUser $user) => array_intersect($groups, $this->groups($user)) !== [];
+            $restrictions[] = fn (SocialiteUser $user): bool => array_intersect($groups, $this->groups($user)) !== [];
         }
 
         return $restrictions;
@@ -56,6 +56,6 @@ class MicrosoftLogin extends LoginProvider
      */
     private function groups(SocialiteUser $user): array
     {
-        return array_map('strtolower', (array) ($this->idTokenClaims($user)['groups'] ?? []));
+        return array_map(strtolower(...), (array) ($this->idTokenClaims($user)['groups'] ?? []));
     }
 }

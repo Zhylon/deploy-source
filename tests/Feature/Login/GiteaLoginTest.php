@@ -20,7 +20,7 @@ class GiteaLoginTest extends LoginTestCase
     {
         $this->fakeHttp([
             'git.example.com/api/v1/user/emails' => Http::response([['email' => 'jane@example.com', 'verified' => $verified, 'primary' => true]]),
-            'git.example.com/api/v1/user/orgs*' => Http::response(array_map(fn ($name) => ['username' => $name], $organizations)),
+            'git.example.com/api/v1/user/orgs*' => Http::response(array_map(fn ($name): array => ['username' => $name], $organizations)),
         ]);
     }
 

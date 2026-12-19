@@ -14,7 +14,7 @@ class ImportScripts extends Command
 
     protected $description = 'Copy the scripts from the environment file to the database';
 
-    private const WEEKDAYS = ['mon' => 1, 'tue' => 2, 'wed' => 3, 'thu' => 4, 'fri' => 5, 'sat' => 6, 'sun' => 7];
+    private const array WEEKDAYS = ['mon' => 1, 'tue' => 2, 'wed' => 3, 'thu' => 4, 'fri' => 5, 'sat' => 6, 'sun' => 7];
 
     public function handle(): int
     {
@@ -27,7 +27,7 @@ class ImportScripts extends Command
 
         $labels = $this->map('sources');
         $descriptions = $this->map('descriptions');
-        $weekdays = $this->list('limitation')->map(fn (string $day) => self::WEEKDAYS[Str::lower($day)] ?? null)->filter()->unique()->sort()->values()->all();
+        $weekdays = $this->list('limitation')->map(fn (string $day): ?int => self::WEEKDAYS[Str::lower($day)] ?? null)->filter()->unique()->sort()->values()->all();
         $position = (int) Script::max('sort_order');
 
         // The order of the labels was the order in the user interface.
@@ -74,9 +74,9 @@ class ImportScripts extends Command
     private function map(string $key): Collection
     {
         return collect(explode(';', (string) config("deployment.import.$key")))
-            ->map(fn (string $item) => explode(':', $item, 2))
-            ->filter(fn (array $item) => count($item) === 2)
-            ->mapWithKeys(fn (array $item) => [trim($item[0]) => trim($item[1])]);
+            ->map(fn (string $item): array => explode(':', $item, 2))
+            ->filter(fn (array $item): bool => count($item) === 2)
+            ->mapWithKeys(fn (array $item): array => [trim($item[0]) => trim($item[1])]);
     }
 
     /**
@@ -84,6 +84,6 @@ class ImportScripts extends Command
      */
     private function list(string $key): Collection
     {
-        return collect(explode(',', (string) config("deployment.import.$key")))->map(fn (string $item) => trim($item));
+        return collect(explode(',', (string) config("deployment.import.$key")))->map(fn (string $item): string => trim($item));
     }
 }

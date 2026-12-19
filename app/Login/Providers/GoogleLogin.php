@@ -39,6 +39,6 @@ class GoogleLogin extends LoginProvider
             return [];
         }
 
-        return [fn (SocialiteUser $user) => in_array(Str::lower((string) ($user->getRaw()['hd'] ?? '')), $domains, true)];
+        return [fn (SocialiteUser $user): bool => in_array(Str::lower((string) ($user->getRaw()['hd'] ?? '')), $domains, true)];
     }
 }

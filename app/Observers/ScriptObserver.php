@@ -17,7 +17,7 @@ class ScriptObserver
     {
         $values = Arr::except($script->attributesToArray(), ['id', 'created_at', 'updated_at']);
 
-        $this->dispatch($script, ActivityType::ScriptCreated, array_map(fn (mixed $value) => ['old' => null, 'new' => $value], $values));
+        $this->dispatch($script, ActivityType::ScriptCreated, array_map(fn (mixed $value): array => ['old' => null, 'new' => $value], $values));
     }
 
     public function updated(Script $script): void

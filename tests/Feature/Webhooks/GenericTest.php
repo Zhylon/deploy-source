@@ -8,7 +8,7 @@ class GenericTest extends ProviderTestCase
 {
     protected string $provider = 'generic';
 
-    private const COMMIT = '5f3a2c1d9b8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a';
+    private const string COMMIT = '5f3a2c1d9b8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a';
 
     public function test_a_push_is_accepted(): void
     {

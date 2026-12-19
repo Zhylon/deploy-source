@@ -10,7 +10,7 @@ use InvalidArgumentException;
  */
 class CommandLine
 {
-    private const PART = '\\\\.|"(?:[^"\\\\]|\\\\.)*"|\'[^\']*\'|[^\s"\'\\\\]';
+    private const string PART = '\\\\.|"(?:[^"\\\\]|\\\\.)*"|\'[^\']*\'|[^\s"\'\\\\]';
 
     /**
      * @return non-empty-list<string>

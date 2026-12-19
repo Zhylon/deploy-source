@@ -28,7 +28,7 @@ class TargetStatus
      */
     public static function all(): Collection
     {
-        return Script::where('is_active', true)->orderBy('sort_order')->get()->toBase()->map(fn (Script $script) => new self(
+        return Script::where('is_active', true)->orderBy('sort_order')->get()->toBase()->map(fn (Script $script): TargetStatus => new self(
             $script->label,
             Execution::summary()->with(['user', 'webhook'])->where(['action' => $script->name, 'status' => ExecutionStatus::Succeeded])->latest('id')->first(),
             self::latestSource($script->name),

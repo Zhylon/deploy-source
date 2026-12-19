@@ -19,7 +19,7 @@ class GitLab implements WebhookProvider
     public const SIGNING_TOKEN_PREFIX = 'whsec_';
 
     /** The maximum age of a signed request in seconds, older requests may be replayed. */
-    private const TOLERANCE = 300;
+    private const int TOLERANCE = 300;
 
     public function verify(Request $request, Webhook $webhook): bool
     {

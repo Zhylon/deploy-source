@@ -18,7 +18,7 @@ class ActivityLogTest extends TestCase
      */
     private function assertLogged(array $expected): void
     {
-        $this->assertSame($expected, ActivityLog::orderBy('id')->get()->map(fn (ActivityLog $log) => [$log->type, $log->message])->all());
+        $this->assertSame($expected, ActivityLog::orderBy('id')->get()->map(fn (ActivityLog $log): array => [$log->type, $log->message])->all());
     }
 
     public function test_successful_actions_are_logged(): void

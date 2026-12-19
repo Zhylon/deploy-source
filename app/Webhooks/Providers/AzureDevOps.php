@@ -45,9 +45,9 @@ class AzureDevOps implements WebhookProvider
         $commits = collect($request->json('resource.commits'));
 
         return collect($request->json('resource.refUpdates'))
-            ->filter(fn ($update) => Str::startsWith((string) data_get($update, 'name'), 'refs/heads/')
+            ->filter(fn ($update): bool => Str::startsWith((string) data_get($update, 'name'), 'refs/heads/')
                 && trim((string) data_get($update, 'newObjectId'), '0') !== '')
-            ->map(function ($update) use ($request, $commits) {
+            ->map(function ($update) use ($request, $commits): PushData {
                 $commit = $commits->firstWhere('commitId', data_get($update, 'newObjectId'));
 
                 return new PushData(

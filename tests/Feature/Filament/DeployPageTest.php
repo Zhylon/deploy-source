@@ -36,7 +36,7 @@ class DeployPageTest extends TestCase
 
         $execution = Execution::sole();
         $this->assertSame([ExecutionStatus::Queued, 'staging', 'Jane Doe'], [$execution->status, $execution->action, $execution->user->name]);
-        Queue::assertPushed(ExecuteScript::class, fn (ExecuteScript $job) => $job->script->name === 'staging' && $job->tries === 1 && $job->timeout > 300);
+        Queue::assertPushed(ExecuteScript::class, fn (ExecuteScript $job): bool => $job->script->name === 'staging' && $job->tries === 1 && $job->timeout > 300);
     }
 
     public function test_the_result_is_recorded(): void

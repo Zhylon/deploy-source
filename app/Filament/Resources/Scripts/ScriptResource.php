@@ -62,7 +62,7 @@ class ScriptResource extends Resource
                 TextInput::make('command')->maxLength(5000)->columnSpanFull()
                     ->visible(fn (Get $get): bool => $get('type') === ScriptType::Execute)
                     ->required()
-                    ->rule(fn (): Closure => function (string $attribute, mixed $value, Closure $fail) {
+                    ->rule(fn (): Closure => function (string $attribute, mixed $value, Closure $fail): void {
                         try {
                             CommandLine::parse((string) $value);
                         } catch (InvalidArgumentException $exception) {
@@ -96,7 +96,7 @@ class ScriptResource extends Resource
                 TextColumn::make('allowed_weekdays')->label(__('Weekdays'))
                     ->state(fn (Script $script): string => count($script->allowed_weekdays) === 7
                         ? __('Every day')
-                        : collect(self::weekdays())->only($script->allowed_weekdays)->map(fn (string $day) => substr($day, 0, 3))->implode(', ')),
+                        : collect(self::weekdays())->only($script->allowed_weekdays)->map(fn (string $day): string => substr($day, 0, 3))->implode(', ')),
                 IconColumn::make('requires_confirmation')->label(__('Confirmation'))->boolean(),
                 IconColumn::make('is_active')->label(__('Active'))->boolean(),
             ])

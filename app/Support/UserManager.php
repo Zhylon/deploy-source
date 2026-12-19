@@ -23,7 +23,7 @@ class UserManager
             return;
         }
 
-        $this->update($user, function (User $user) use ($role) {
+        $this->update($user, function (User $user) use ($role): void {
             $user->role = $role;
         });
         $this->dispatch($user, ActivityType::RoleChanged, ['from' => $previous->value, 'to' => $role->value]);
@@ -35,7 +35,7 @@ class UserManager
             return;
         }
 
-        $this->update($user, function (User $user) {
+        $this->update($user, function (User $user): void {
             $user->deactivated_at = now();
         });
         $this->dispatch($user, ActivityType::UserDeactivated);
@@ -61,7 +61,7 @@ class UserManager
      */
     private function update(User $user, Closure $change): void
     {
-        DB::transaction(function () use ($user, $change) {
+        DB::transaction(function () use ($user, $change): void {
             // The lock prevents that two admins remove each other at the same time.
             $admins = User::active()->where('role', Role::Admin)->lockForUpdate()->pluck('id')->all();
             $change($user);

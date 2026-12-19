@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('executions', function (Blueprint $table) {
+        Schema::table('executions', function (Blueprint $table): void {
             $table->longText('output')->nullable();
             $table->smallInteger('exit_code')->nullable();
         });
@@ -16,7 +16,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('executions', function (Blueprint $table) {
+        Schema::table('executions', function (Blueprint $table): void {
             $table->dropColumn(['output', 'exit_code']);
         });
     }
