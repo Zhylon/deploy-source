@@ -7,9 +7,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [10.0.0] - 2026-12-20
+
 ### Changed
 
 - Modernize the code with Rector and Pint
+- Require PHP 8.6
+- Build the assets with Node.js 24 or newer
+- Update dependencies
+
+### Removed
+
+- Support for PHP 8.3, 8.4 and 8.5, only the latest PHP and Laravel versions are supported from now on
 
 ## [9.1.1] - 2026-09-19
 

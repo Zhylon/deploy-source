@@ -11,6 +11,7 @@ class LoginProviders
      */
     public function enabled(): Collection
     {
+        /** @var Collection<string, LoginProvider> $providers */
         $providers = new Collection;
 
         foreach (config('login.providers') as $name => $config) {

@@ -17,7 +17,7 @@
         "email": "git@zhylon.net"
     },
     "require": {
-        "php": "^8.3",
+        "php": "^8.6",
         "ext-intl": "*",
         "ext-sodium": "*",
         "filament/filament": "^5.0",

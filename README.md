@@ -33,10 +33,10 @@ If you need more than that, have a look at [Forge](https://forge.laravel.com/),
 
 ## Requirements
 
-- PHP 8.3, 8.4 or 8.5 with the extensions `intl` and `sodium`
+- PHP 8.6 or newer with the extensions `intl`, `mbstring` and `sodium`
 - Laravel 13 (installed by Composer)
 - A database supported by Laravel (SQLite is sufficient)
-- Node.js 20.19, 22.12, 24 or newer to build the assets
+- Node.js 24, 26 or newer to build the assets
 
 ## Installation
 
@@ -476,6 +476,13 @@ SLACK_REDIRECT_URI="${APP_URL}/login/callback/slack"
 See the [changelog](CHANGELOG.md). Update the code, run `composer install --no-dev`,
 `npm ci && npm run build`, `php artisan migrate --force` and compare your `.env`
 file with `.env.example`.
+
+### From 9.x to 10.0
+
+- PHP 8.6 is required, support for PHP 8.3, 8.4 and 8.5 was removed. Laravel 13 is still required. Update PHP for the web
+  server, the queue worker and the scheduler, then run `composer install --no-dev && php artisan migrate --force`.
+- Only the latest PHP and Laravel versions are supported from now on. Use version 9 if you can not update PHP yet.
+- Build the assets with Node.js 24 or newer, older versions are no longer supported by Node.js or not tested anymore.
 
 ### From 8.x to 9.0
 
