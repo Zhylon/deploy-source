@@ -12,7 +12,7 @@ you configured for it. Scripts can also be triggered by a webhook of your reposi
 
 **The application executes shell commands. Make sure only authorized users have access to it.**
 If you need more than that, have a look at [Forge](https://forge.laravel.com/),
-[Envoyer](https://envoyer.io/) or [Zhylon](https://zhylon.de/).
+[Envoyer](https://envoyer.io/) or [Zhylon](https://zhylon.net/).
 
 ## Features
 
@@ -583,7 +583,7 @@ A custom logo has to be stored in the `public` directory.
 
 ## Support
 
-- Built with ❤ by [Zhylon Systems](https://zhylon-systems.de)
+- Built with ❤ by [Zhylon Systems](https://zhylon.net)
 - [Sponsor on GitHub](https://github.com/sponsors/TobyMaxham)
 - [Buy me a coffee](https://buymeacoffee.com/tobymaxham)
 

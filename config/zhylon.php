@@ -13,7 +13,7 @@ return [
     */
 
     'credits' => [
-        'website' => 'https://zhylon-systems.de',
+        'website' => 'https://zhylon.net',
         'sponsor' => 'https://github.com/sponsors/TobyMaxham',
         'coffee' => 'https://buymeacoffee.com/tobymaxham',
     ],

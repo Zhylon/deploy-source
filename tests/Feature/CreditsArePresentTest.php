@@ -12,7 +12,7 @@ class CreditsArePresentTest extends TestCase
 {
     private function assertCredits(string $html): void
     {
-        $this->assertStringContainsString('href="https://zhylon-systems.de"', $html);
+        $this->assertStringContainsString('href="https://zhylon.net"', $html);
         $this->assertStringContainsString('href="https://github.com/sponsors/TobyMaxham"', $html);
         $this->assertStringContainsString('href="https://buymeacoffee.com/tobymaxham"', $html);
     }
